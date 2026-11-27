@@ -712,7 +712,7 @@ export function Contributors() {
   const G = ['공공기관', '학교', '민간기업', '현장과 시민사회'];
   return (
     <section className="dg-sec" id="used">
-      <Txt badge="Contributors" title={['기획과 화면을 함께 다듬어 주신 분들']} sub={['서면 자문과 면담, 공개 화면 직접 사용으로 의견을 주신 분들입니다.']} />
+      <Txt badge="Contributors" title={['기획과 화면을 함께 다듬어 주신 분들']} sub={['언제 무엇을 보고 어떤 점을 짚어 주셨는지, 그 의견으로 무엇을 바꿨는지 함께 적었습니다.']} />
       {G.map((g) => (
         <div key={g} className="ct-g">
           <p className="dg-sub-h">{g}</p>
@@ -721,7 +721,9 @@ export function Contributors() {
               <div key={h.n + h.t} className="ct-c">
                 <b className="ct-n">{h.n}</b>
                 {h.t ? <span className="ct-t">{h.t}</span> : null}
-                {h.q ? <p className="ct-q">“{h.q}”</p> : <p className="ct-h">{h.h}</p>}
+                {h.ctx ? <p className="ct-ctx">{h.ctx}</p> : null}
+                {h.q ? <p className="ct-q">“{h.q}”</p> : null}
+                {h.good ? <p className="ct-good"><em>확인해 준 점</em>{h.good}</p> : null}
                 {h.r ? <p className="ct-r"><em>반영</em>{h.r}</p> : null}
               </div>
             ))}

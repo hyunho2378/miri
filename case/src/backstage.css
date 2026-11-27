@@ -1085,3 +1085,16 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
 .rp-sd { gap: 12px; }
 @media (min-width: 901px) { #network { padding-top: 128px !important; } #deliver { padding-bottom: 110px !important; } }
 @media (max-width: 900px) { #network { padding-top: 64px !important; } }
+/* 도움 주신 분: 맥락, 인용, 확인해 준 점, 반영 */
+.ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px !important; }
+@media (max-width: 760px) { .ct-grid { grid-template-columns: 1fr !important; } }
+.ct-c { display: flex; flex-direction: column; gap: 12px; }
+.ct-n { font-size: var(--fs-card) !important; }
+.ct-t { margin-top: -6px; font-size: var(--fs-label) !important; font-weight: 700; color: var(--dg-b) !important; }
+.ct-ctx { font-size: var(--fs-label); line-height: 1.6; color: #3A3A3C; word-break: keep-all; }
+.ct-q { font-size: var(--fs-card) !important; font-weight: 800 !important; line-height: 1.5 !important; color: #111 !important; word-break: keep-all; }
+.ct-good, .ct-r { font-size: var(--fs-body) !important; line-height: 1.65 !important; color: #111 !important; word-break: keep-all; margin-top: 0 !important; padding-top: 0 !important; }
+.ct-good em, .ct-r em { display: block; margin-bottom: 4px; font-style: normal; font-size: var(--fs-label); font-weight: 800; color: var(--dg-b); }
+.ct-r { margin-top: auto !important; padding-top: 12px !important; box-shadow: 0 -1px 0 #E5E5E5; }
+.ct-r { box-shadow: none !important; padding-top: 4px !important; }
+@media (min-width: 1280px) { .ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
