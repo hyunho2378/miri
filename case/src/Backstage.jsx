@@ -6,7 +6,7 @@ import {
   Landmark, Users, Building2, BedDouble, Accessibility, HandHelping, PersonStanding, Ambulance, Bus, Car,
   Check, X, ArrowRight, FileText, ShieldCheck, UserCheck, EyeOff, ScanSearch, FileSearch, Ban, CloudOff, KeyRound, Clock, Layers,
 } from './icons.jsx';
-import { HELPERS, FEATURES, SITUATION, ROLES, ASIS, LOGIC2, AI2, FLOW, ACCESS, ARCH, REDESIGN, DSQA, IMPACT } from './caseCopy4.js';
+import { HELPERS, FEATURES, SITUATION, ROLES, ASIS, LOGIC2, AI2, FLOW, ACCESS, ARCH, REDESIGN, DSQA, IMPACT, FIRST, SAYDO, WHYS, REAL } from './caseCopy4.js';
 
 const ICON = {
   monitor: Monitor, phone: Smartphone, mic: Mic, siren: Siren, person: User, lock: Lock, server: Server, db: Database,
@@ -143,6 +143,79 @@ export function Situation() {
 }
 
 // ───────── 02 Define: 사용자와 역할(기기별 묶음) ─────────
+// 처음 세운 가설: 데스크 리서치에서 본 사실과 그때의 문제 정의
+export function FirstProblem() {
+  const F = FIRST;
+  return (
+    <section className="dg-sec rp-first" id="first">
+      <Txt badge={F.badge} title={F.title} />
+      <div className="rp-two">
+        <div className="dg-blk rp-card"><em className="rp-k">{F.desk.k}</em><b>{F.desk.t}</b><span>{F.desk.s}</span></div>
+        <div className="dg-blk rp-card"><em className="rp-k">{F.hyp.k}</em><b>{F.hyp.t}</b></div>
+      </div>
+      <p className="rp-next">{F.next}</p>
+    </section>
+  );
+}
+
+// 말과 행동의 차이: 현장의 말과 실제 행동, 기록을 나란히
+export function SayDo() {
+  const D = SAYDO;
+  return (
+    <section className="dg-sec bg-bk rp-say" id="saydo">
+      <Txt badge={D.badge} title={D.title} light />
+      <div className="rp-sd">
+        <div className="rp-sd-h"><span>{D.cols[0]}</span><span>{D.cols[1]}</span></div>
+        {D.pairs.map((p) => (
+          <div key={p.say} className="rp-sd-r">
+            <div className="dg-blk dark"><b>{p.say}</b><span>{p.sayWho}</span></div>
+            <div className="dg-blk rp-act"><b>{p.act}</b><span>{p.actWho}</span></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// 5 Whys: 굵은 세로선 위에 번호 원 다섯 개
+export function FiveWhys() {
+  const W = WHYS;
+  return (
+    <section className="dg-sec rp-why" id="whys">
+      <Txt badge={W.badge} title={W.title} />
+      <ol className="rp-wl">
+        {W.items.map((it, i) => (
+          <li key={it.q}><span className="rp-n">{String(i + 1).padStart(2, '0')}</span><div><b>{it.q}</b><p>{it.a}</p></div></li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+// 진짜 문제 정의: 처음 생각한 문제와 진짜 문제, POV와 HMW
+export function RealProblem() {
+  const R = REAL;
+  return (
+    <section className="dg-sec bg-bk rp-real" id="problem">
+      <Txt badge={R.badge} title={R.title} light />
+      <div className="rp-vs">
+        <div className="dg-blk dark rp-before"><em className="rp-k">{R.before.k}</em><b>{R.before.t}</b></div>
+        <div className="dg-blk rp-after"><em className="rp-k">{R.after.k}</em><b>{R.after.t}</b><span>{R.after.s}</span></div>
+      </div>
+      <div className="rp-ph">
+        <div className="rp-pov">
+          <p className="dg-cap">POV</p>
+          {R.pov.map((p) => <div key={p.k} className="rp-pv"><em>{p.k}</em><b>{p.v}</b></div>)}
+        </div>
+        <div className="rp-hmw">
+          <p className="dg-cap">HMW</p>
+          {R.hmw.map((h, i) => <div key={h} className="rp-hm"><span className="rp-n">{String(i + 1).padStart(2, '0')}</span><b>{h}</b></div>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Roles() {
   const R = ROLES.rows;
   const groups = [

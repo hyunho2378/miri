@@ -21,7 +21,7 @@ import {
   DIAMOND, CHAPTER, RESEARCH_N, HMW, BLUEPRINT, LOGIC, PIPE, NETWORK, SCREENS, PHOTOS, FIRES, USED, BP2,
 } from './caseCopy3.js';
 import { AutoScreen } from './Autoplay.jsx';
-import { Contributors, PartnerMap, Situation, Roles, AsIsToBe, LogicLab, AILab, DispatchFlow, Access, Architecture, Redesign, Impact } from './Backstage.jsx';
+import { FirstProblem, SayDo, FiveWhys, RealProblem, Contributors, PartnerMap, Situation, Roles, AsIsToBe, LogicLab, AILab, DispatchFlow, Access, Architecture, Redesign, Impact } from './Backstage.jsx';
 import './backstage.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -842,6 +842,7 @@ export default function CaseV3() {
 
       {/* 01 Discover */}
       <Chapter id="discover" photo={PHOTOS.chapter1} />
+      <FirstProblem />
 
       <section className="con3" id="context">
         <div className="bg"><span /></div>
@@ -904,13 +905,9 @@ export default function CaseV3() {
         <div className="map-wrap"><StakeholderMap /></div>
       </section>
 
-      <section className="bg-bk con-def" id="problem">
-        <Txt badge={DEFINE.badge} title={DEFINE.title} light />
-        <div className="hmw item-wrap">
-          <p className="hmw-k">{HMW.badge}</p>
-          {HMW.items.map((h, i) => <div key={h} className="item hmw-it"><span>{String(i + 1).padStart(2, '0')}</span><p>{h}</p></div>)}
-        </div>
-      </section>
+      <SayDo />
+      <FiveWhys />
+      <RealProblem />
 
       <AsIsToBe />
       <Roles />
