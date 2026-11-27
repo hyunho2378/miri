@@ -154,7 +154,7 @@ export const DS = {
   badge: 'Design System',
   title: ['범정부 UI/UX 디자인 시스템(KRDS)에 맞춰', '화면을 만들었습니다.'],
   sub: [
-    '글꼴은 KRDS 표준인 Pretendard GOV를 씁니다. 코드와 피그마는 같은 이름의 값과 부품을 씁니다.',
+    'KRDS 표준 서체 Pretendard GOV 적용',
   ],
   font: { name: 'Pretendard GOV', note: 'KRDS 표준 서체' },
   weights: [

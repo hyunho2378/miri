@@ -27,6 +27,12 @@ if (role) sessionStorage.setItem('miri:demo-role', role);
 history.replaceState(null, '', route);
 
 const parentWin = window.parent !== window ? window.parent : null;
+
+// 케이스 페이지 안에 띄웠을 때 화면 속 입력 칸이 초점을 받아도 바깥 페이지가 그쪽으로 끌려가지 않게 한다
+if (parentWin) {
+  const f0 = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function focus(opts) { return f0.call(this, { ...(opts || {}), preventScroll: true }); };
+}
 const tell = (type, extra = {}) => parentWin?.postMessage({ miri: type, id: q.get('id'), ...extra }, location.origin);
 
 // 휠: 화면을 한 번 눌러 쓰는 중이고 안쪽에 더 내릴 곳이 있을 때만 안쪽이 움직인다. 그 밖에는 케이스 페이지가 내려간다

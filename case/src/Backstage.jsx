@@ -12,6 +12,8 @@ const ICON = {
   monitor: Monitor, phone: Smartphone, mic: Mic, siren: Siren, person: User, lock: Lock, server: Server, db: Database,
   scan: ScanText, cpu: Cpu, box: Package, globe: Globe, route: Route, landmark: Landmark, users: Users, building: Building2,
 };
+// 쉼표로 이은 값을 쉼표 없이 낱말 칸으로 나눈다
+const parts = (t) => String(t || '').split(/,\s*/).map((p, i) => <i key={i} className="pt">{p}</i>);
 const GRADE_ICON = { 침상: BedDouble, 휠체어: Accessibility, 부축: HandHelping, 도보: PersonStanding };
 const CAR_ICON = { 침상: Ambulance, 휠체어: Accessibility, 부축: Car, 도보: Bus };
 
@@ -498,25 +500,25 @@ export function Architecture() {
       <div className="ar-map" ref={box}>
         <div className="ar-users">
           <p className="dg-cap">사용자</p>
-          {A.users.map((u) => { const I = ICON[u.icon]; return <div key={u.id} className="dg-blk" data-w={u.id}><Tile icon={I} /><div><b>{u.k}</b><span>{u.s}</span></div></div>; })}
+          {A.users.map((u) => { const I = ICON[u.icon]; return <div key={u.id} className="dg-blk" data-w={u.id}><Tile icon={I} /><div><b>{u.k}</b><span>{parts(u.s)}</span></div></div>; })}
         </div>
         <div className="ar-cloud">
           <p className="ar-label"><span className="nv">N</span>NAVER CLOUD 한국 VPC</p>
           <div className="ar-in">
             <div className="ar-server">
-              <p className="ar-sl"><Server size={16} strokeWidth={2.2} />{A.server.k}<em>{A.server.s}</em></p>
-              {A.server.stack.map((s) => { const I = ICON[s.icon]; return <div key={s.id} className="dg-blk" data-w={s.id}><Tile icon={I} tone="deep" /><div><b>{s.k}</b><span>{s.s}</span></div></div>; })}
+              <p className="ar-sl"><Server size={16} strokeWidth={2.2} />{A.server.k}<em>{parts(A.server.s)}</em></p>
+              {A.server.stack.map((s) => { const I = ICON[s.icon]; return <div key={s.id} className="dg-blk" data-w={s.id}><Tile icon={I} tone="deep" /><div><b>{s.k}</b><span>{parts(s.s)}</span></div></div>; })}
             </div>
             <div className="ar-ai">
               <p className="ar-sl"><Cpu size={16} strokeWidth={2.2} />CLOVA AI</p>
-              {A.ai.map((s) => { const I = ICON[s.icon]; return <div key={s.id} className="dg-blk" data-w={s.id}><Tile icon={I} tone="green" /><div><b>{s.k}</b><span>{s.s}</span></div></div>; })}
-              <div className="dg-blk ghost" data-w={A.store.id}><Tile icon={Package} tone="glass2" /><div><b>{A.store.k}</b><span>{A.store.s}</span></div></div>
+              {A.ai.map((s) => { const I = ICON[s.icon]; return <div key={s.id} className="dg-blk" data-w={s.id}><Tile icon={I} tone="green" /><div><b>{s.k}</b><span>{parts(s.s)}</span></div></div>; })}
+              <div className="dg-blk ghost" data-w={A.store.id}><Tile icon={Package} tone="glass2" /><div><b>{A.store.k}</b><span>{parts(A.store.s)}</span></div></div>
             </div>
           </div>
         </div>
         <div className="ar-ext">
           <p className="dg-cap">바깥 자료</p>
-          {A.ext.map((x) => { const I = ICON[x.icon]; return <div key={x.id} className="dg-blk" data-w={x.id}><Tile icon={I} tone="glass2" /><div><b>{x.k}</b><span>{x.s}</span></div></div>; })}
+          {A.ext.map((x) => { const I = ICON[x.icon]; return <div key={x.id} className="dg-blk" data-w={x.id}><Tile icon={I} tone="glass2" /><div><b>{x.k}</b><span>{parts(x.s)}</span></div></div>; })}
         </div>
         <Wires box={box} links={links} />
       </div>
@@ -551,7 +553,7 @@ export function Redesign() {
     <section className="dg-sec" id="redesign">
       <Txt badge={REDESIGN.badge} title={REDESIGN.title} />
       <div className="rd">
-        <div className="rd-h"><span>과업</span><span>재설계 전</span><span /><span>재설계 후</span></div>
+        <div className="rd-h"><span>과업</span><span>재설계 전</span><span>재설계 후</span></div>
         {REDESIGN.rows.map((r) => (
           <div key={r.k} className="rd-r"><b>{r.k}</b><p className="a">{r.a}</p><p className="b">{r.b}</p></div>
         ))}

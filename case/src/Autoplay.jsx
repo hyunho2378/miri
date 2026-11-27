@@ -58,7 +58,7 @@ async function typeInto(el, text, alive) {
   const win = el.ownerDocument.defaultView;
   const proto = el.tagName === 'TEXTAREA' ? win.HTMLTextAreaElement.prototype : win.HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
-  el.focus();
+  el.focus({ preventScroll: true });
   let v = '';
   for (const ch of text) {
     if (!alive()) return;
@@ -69,7 +69,7 @@ async function typeInto(el, text, alive) {
   }
 }
 
-export function AutoScreen({ route, role, kind = 'desktop', poster, title, steps, hold = 3200, intro = 900, className = '' }) {
+export function AutoScreen({ route, role, kind = 'desktop', poster, title, steps, hold = 3200, intro = 250, className = '' }) {
   const live = useRef(null);
   const stage = useRef(null);
   const [cur, setCur] = useState(-1);
@@ -78,6 +78,7 @@ export function AutoScreen({ route, role, kind = 'desktop', poster, title, steps
   const [hand, setHand] = useState({ x: 50, y: 50, on: false, tap: 0 });
   const run = useRef(0);
   const visible = useRef(false);
+  const played = useRef(false);
 
   const getDoc = () => live.current?.frame()?.contentDocument || null;
   const scale = () => live.current?.scale() || 1;
@@ -98,7 +99,8 @@ export function AutoScreen({ route, role, kind = 'desktop', poster, title, steps
     const alive = () => run.current === id && visible.current;
     setMode('play'); setCur(-1); setZoom({ z: 1, ox: 50, oy: 50 }); setHand((h) => ({ ...h, on: false }));
     // 처음 상태로 다시 연다
-    if (live.current?.ready()) { try { getDoc()?.defaultView?.localStorage?.clear(); } catch { /* 무시 */ } await live.current.reset(); }
+    if (played.current && live.current?.ready()) { try { getDoc()?.defaultView?.localStorage?.clear(); } catch { /* 무시 */ } await live.current.reset(); }
+    played.current = true;
     for (let i = 0; i < 90 && !live.current?.ready(); i += 1) { if (!alive()) return; await wait(200); }
     await wait(intro);
     for (let i = 0; i < steps.length; i += 1) {
@@ -136,10 +138,12 @@ export function AutoScreen({ route, role, kind = 'desktop', poster, title, steps
   useEffect(() => {
     const el = stage.current;
     const io = new IntersectionObserver(([e]) => {
-      const on = e.intersectionRatio >= 0.45;
+      // 화면 틀이 창보다 커도 창 높이 기준 3분의 2가 보이면 시작한다
+      const seen = e.intersectionRect.height / Math.max(1, Math.min(e.boundingClientRect.height, window.innerHeight));
+      const on = e.isIntersecting && seen >= 0.66;
       if (on && !visible.current) { visible.current = true; if (mode !== 'user') play(); }
       if (!on && visible.current) { visible.current = false; run.current += 1; setMode((m) => (m === 'user' ? m : 'idle')); setZoom({ z: 1, ox: 50, oy: 50 }); setHand((h) => ({ ...h, on: false })); }
-    }, { threshold: [0, 0.45, 0.8] });
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
     io.observe(el);
     return () => io.disconnect();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -198,7 +202,7 @@ export function AutoScreen({ route, role, kind = 'desktop', poster, title, steps
       <ol className="auto-notes l">{left.map((x) => <Note key={x.st.say} {...x} />)}</ol>
       <div className="auto-stage" ref={stage}>
         <div className="auto-zoom" style={{ transform: `scale(${zoom.z})`, transformOrigin: `${zoom.ox}% ${zoom.oy}%` }}>
-          <LiveScreen ref={live} route={route} role={role} kind={kind} poster={poster} title={title} margin="80%" />
+          <LiveScreen ref={live} route={route} role={role} kind={kind} poster={poster} title={title} margin="160%" />
           <span className={`auto-hand${hand.on ? ' on' : ''}`} style={{ left: `${hand.x}%`, top: `${hand.y}%`, '--inv': 1 / zoom.z }}>
             <i key={hand.tap} className="auto-tap" />
           </span>
