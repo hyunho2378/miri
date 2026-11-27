@@ -957,7 +957,6 @@ export default function CaseV3() {
         <BigWord id="deliver" />
         <Txt badge="04 Deliver" title={[CHAPTER.deliver.lead]} light />
       </section>
-      <Redesign />
 
       <Network />
       <Contributors />

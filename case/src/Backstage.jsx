@@ -170,6 +170,7 @@ export function SayDo() {
           <div key={p.say} className="rp-sd-r">
             <div className="dg-blk dark"><b>{p.say}</b><span>{p.sayWho}</span></div>
             <div className="dg-blk rp-act"><b>{p.act}</b><span>{p.actWho}</span></div>
+            <p className="rp-gap">{p.gap}</p>
           </div>
         ))}
       </div>

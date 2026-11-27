@@ -222,7 +222,7 @@ export const DS = {
 
 export const CONSOLE = {
   badge: 'Web Console',
-  title: ['오늘 옮기지 못하는 사람을', '매일 아침 확인합니다.'],
+  title: ['현황판 맨 위에서 지금 차로', '옮기지 못하는 291명을 먼저 봅니다.'],
   sub: ['시와 동 재난 담당자가 매일 여는 현황판입니다.'],
   screens: [
     { id: '01', route: '/console', name: '현황판', cap: '오늘 옮기지 못하는 사람과 처리할 일' },
@@ -238,7 +238,7 @@ export const CONSOLE = {
 
 export const MOBILE = {
   badge: 'Helper Mobile',
-  title: ['불이 난 날', '도우미가 휴대폰으로 답합니다.'],
+  title: ['도우미는 배정 알림에서 만날 곳과 기한을 보고 수락하고', '출발과 도착, 인계를 단추 하나로 보고합니다.'],
   sub: ['배정 알림에서 수락하면 배정이 확정되고 불가를 누르면 다음 도우미에게 넘어갑니다. 왼쪽 단계를 누르면 실제 화면이 그 단계까지 움직입니다.'],
   steps: ['참여 동의', '배정 알림', '지금 차례'],
   relayTitle: '10분 동안 답이 없으면\n다음 도우미에게',
@@ -254,7 +254,7 @@ export const MOBILE = {
 
 export const AI = {
   badge: 'AI Reading',
-  title: ['AI는 서류를 읽고', '담당자가 확정합니다.'],
+  title: ['AI가 서류에서 이송 등급과 근거 문구를 찾아 오면', '담당자가 원본과 맞춰 보고 확정합니다.'],
   sub: ['동마다 서식이 다른 종이 서류를 네이버 클라우드 CLOVA OCR과 HyperCLOVA X가 읽습니다. 담당자가 원문과 대조해 승인해야 명단에 들어가고 계산과 배정은 정해진 규칙으로 처리합니다.'],
   items: [
     { k: '시험 서류', v: '40명 가운데 35명을 찾았고 31명이 정답과 같았습니다.' },
@@ -266,7 +266,7 @@ export const AI = {
 
 export const SHORTAGE = {
   badge: 'Shortage',
-  title: ['승용차를 몇 대 더 약속하면', '모두 옮길 수 있는지 계산합니다.'],
+  title: ['승용차 20대를 더 약속하면', '남는 사람이 291명에서 0명이 됩니다.'],
   sub: ['승용차를 한 대 더할 때마다 마을별로 남는 사람 수가 다시 계산됩니다.'],
   max: 30,
   ticks: [0, 5, 10, 15, 20, 25, 30],
@@ -276,7 +276,7 @@ export const SHORTAGE = {
 
 export const CARS = {
   badge: 'Promised Cars',
-  title: ['누가 어느 차에', '먼저 타는지 정합니다.'],
+  title: ['침상과 휠체어 대상자부터 차를 배정하고', '같은 등급이면 불이 먼저 닿는 마을부터 태웁니다.'],
   sub: ['차종별 정원과 침상, 리프트 여부로 배정 순서를 정합니다.'],
   cards: [
     { name: '침상 승합차', sub: '누워서 이동', c: '#1E6EF4' },
@@ -353,7 +353,7 @@ export const DIAMOND = {
 };
 
 export const CHAPTER = {
-  discover: { n: '01', en: 'Discover', ko: '발견', lead: '2022년 강릉 옥계에서 동해로 번진 산불 발생 당일 주민을 어떻게 대피시켰는지부터 조사했습니다.', cap: '2022년 3월 동해안 산불 연기 위성 영상, NASA MODIS' },
+  discover: { n: '01', en: 'Discover', ko: '발견', lead: '2022년 강릉 옥계에서 동해로 번진 산불 발생 당일 주민을 어떻게 대피시켰는지부터 조사했습니다.', cap: '2025년 3월 21일 경남 산청 산불, 출처: 경상남도(공공누리 제1유형)' },
   define: { n: '02', en: 'Define', ko: '정의', lead: '면담과 서면 답변에 나온 기관과 사람을 지도로 그려 산불 발생 당일 확인되지 않는 연결 세 곳을 찾았습니다.' },
   develop: { n: '03', en: 'Develop', ko: '전개', lead: '사람과 기관의 약속을 청사진과 계산 규칙으로 옮겼습니다.' },
   deliver: { n: '04', en: 'Deliver', ko: '전달', lead: '공개한 화면을 현장과 전문가가 직접 써 보고 남긴 의견으로 화면과 계산을 고쳤습니다.' },
@@ -453,7 +453,7 @@ const P = '[data-tour="dispatch-primary"]';
 export const SCREENS = [
   {
     id: 'dash', route: '/console', poster: '/v3/scr-01.webp', name: '현황판', en: 'Dashboard',
-    title: ['오늘 옮기지 못하는 사람을', '매일 아침 확인합니다.'],
+    title: ['현황판 맨 위에서 지금 차로', '옮기지 못하는 291명을 먼저 봅니다.'],
     steps: [
       { say: '기준 배정으로 옮기지 못하는 291명이 맨 위 결론 줄에 뜹니다.', t: { text: '기한 초과 우려', find: 'span, p, div, strong' }, zoom: 1.6, do: 'point', ms: 2200 },
       { say: '대피 대상 848명이 배정과 협약을 거쳐 몇 명으로 줄어드는지 차례로 보입니다.', t: { text: '대피 대상 인원', find: 'p' }, zoom: 1.45, do: 'point', ms: 2200 },
@@ -493,7 +493,7 @@ export const SCREENS = [
   },
   {
     id: 'intake', route: '/console/intake', poster: '/v3/scr-03.webp', name: '서류 읽기', en: 'AI Reading', dark: true,
-    title: ['AI는 서류를 읽고', '담당자가 확정합니다.'],
+    title: ['AI가 서류에서 이송 등급과 근거 문구를 찾아 오면', '담당자가 원본과 맞춰 보고 확정합니다.'],
     steps: [
       { say: '서류 올리기를 엽니다.', t: { text: '서류 올리기' }, do: 'click', zoom: 1.4 },
       { say: '개인정보가 없는 자료인지 먼저 확인합니다.', t: { text: '개인정보 없는 자료임을 확인', find: 'label' }, do: 'click', zoom: 1.6 },
@@ -508,7 +508,7 @@ export const SCREENS = [
   },
   {
     id: 'dispatch', route: '/console/dispatch', poster: '/v3/scr-07.webp', name: '발령과 소방 인계', en: 'Dispatch to Handover',
-    title: ['훈련 발령에서 소방 인계까지', '한 화면에서 이어집니다.'],
+    title: ['훈련 발령을 누르면 추천 배정표가 도우미 휴대폰으로 가고', '차가 모자란 인원은 소방 인계 목록으로 넘어갑니다.'],
     steps: [
       { say: '훈련 속도를 1시간을 15초로 맞춥니다.', t: { text: '1시간을 15초로' }, do: 'click', zoom: 1.4 },
       { say: '훈련 발령을 시작하면 마을별 도달 시각과 기한이 계산됩니다.', t: { sel: P }, do: 'click', zoom: 1.3 },
@@ -521,7 +521,7 @@ export const SCREENS = [
   },
   {
     id: 'helper', route: '/m/h/demo', kind: 'phone', poster: '/v3/phone-helper.webp', name: '도우미 휴대폰', en: 'Helper Mobile',
-    title: ['불이 난 날', '도우미가 휴대폰으로 답합니다.'],
+    title: ['도우미는 배정 알림에서 만날 곳과 기한을 보고 수락하고', '출발과 도착, 인계를 단추 하나로 보고합니다.'],
     steps: [
       { say: '평소에 참여 동의를 엽니다.', t: { text: '참여 동의하기' }, do: 'click' },
       { say: '할 수 있는 도움을 직접 고릅니다.', t: { text: '도보 지원' }, do: 'click', ms: 1200 },
@@ -535,7 +535,7 @@ export const SCREENS = [
   },
   {
     id: 'dong', route: '/m/f', role: 'dong', kind: 'phone', poster: '/v3/phone-dong.webp', name: '동 담당자 휴대폰', en: 'Field Mobile',
-    title: ['동 담당자는', '오늘 할 일부터 봅니다.'],
+    title: ['동 담당자는 휴대폰 첫 화면에서', '확인할 서류와 우리 동 이동 불가 인원을 봅니다.'],
     steps: [
       { say: '오늘 할 일과 우리 동의 이동 불가 인원이 첫 화면에 있습니다.', ms: 2400 },
       { say: '서류 확인을 누르면 확인할 서류가 모입니다.', t: { text: '서류 확인' }, do: 'click', ms: 2000 },
@@ -549,7 +549,7 @@ export const SCREENS = [
 
 // 실제 사진(출처와 이용 조건 확인 뒤 채움)
 export const PHOTOS = {
-  chapter1: '/v3/real/nasa.webp',
+  chapter1: '/v3/real/fire-sancheong.webp',
   fires: [
     { src: '/v3/real/fire2017.webp', t: '2017년 5월 강릉 산불 진화', cr: '사진: 최광모, CC BY-SA 4.0, 위키미디어 공용' },
     { src: '/v3/real/gn2019.webp', t: '2019년 4월 강릉 산불 피해지 위성 영상', cr: '한국항공우주연구원, 공공누리 제1유형' },
@@ -557,7 +557,7 @@ export const PHOTOS = {
   ],
   credits: '/v3/real/mukho-hill.webp',
   list: [
-    'Discover 표지: 2022년 3월 동해안 산불 연기 위성 영상, NASA GSFC MODIS Land Rapid Response Team, 퍼블릭 도메인',
+    'Discover 표지: 2025년 3월 21일 경남 산청 산불, 경상남도 산림관리과, 공공누리 제1유형',
     '2017년 5월 강릉 산불 진화: 사진 최광모, CC BY-SA 4.0, 위키미디어 공용',
     '2019년 4월 강릉 산불 피해지: 한국항공우주연구원, 공공누리 제1유형',
     '동해시 묵호항: 한국관광공사 포토코리아, 조윤권, 공공누리 제1유형',

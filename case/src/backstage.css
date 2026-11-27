@@ -996,3 +996,92 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
 .rp-hm { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px 24px 16px 16px; border-radius: var(--r-m); background: #fff; }
 .rp-hm b { font-size: var(--fs-card); font-weight: 800; line-height: 1.5; color: #111; word-break: keep-all; }
 @media (max-width: 900px) { .rp-two, .rp-sd-h, .rp-sd-r, .rp-vs, .rp-ph { grid-template-columns: 1fr; } .rp-sd-h { display: none; } }
+
+/* ===== 구간 여백 다시 계산 (2026-11-28): 바탕이 바뀌는 경계는 내용에서 128px, 같은 바탕끼리는 내용 사이 160px, 장 시작은 위 192px ===== */
+@media (min-width: 901px) {
+#process { padding-top: 128px !important; padding-bottom: 128px !important; }
+#first { padding-top: 128px !important; padding-bottom: 80px !important; }
+#context { padding-top: 80px !important; padding-bottom: 80px !important; }
+#situation { padding-top: 80px !important; padding-bottom: 80px !important; }
+#interview { padding-top: 80px !important; padding-bottom: 64px !important; }
+#research { padding-top: 80px !important; padding-bottom: 128px !important; }
+#define { padding-top: 192px !important; padding-bottom: 80px !important; }
+#saydo { padding-top: 80px !important; padding-bottom: 128px !important; }
+#whys { padding-top: 128px !important; padding-bottom: 128px !important; }
+#problem { padding-top: 128px !important; padding-bottom: 80px !important; }
+#asis { padding-top: 80px !important; padding-bottom: 110px !important; }
+#roles { padding-top: 128px !important; padding-bottom: 128px !important; }
+#develop { padding-top: 192px !important; padding-bottom: 10px !important; }
+#scr-dash { padding-top: 80px !important; padding-bottom: 133px !important; }
+#scr-map { padding-top: 128px !important; padding-bottom: 85px !important; }
+#scr-roster { padding-top: 80px !important; padding-bottom: 85px !important; }
+#scr-res { padding-top: 80px !important; padding-bottom: 85px !important; }
+#shortage { padding-top: 80px !important; padding-bottom: 128px !important; }
+#scr-intake { padding-top: 128px !important; padding-bottom: 133px !important; }
+#scr-dispatch { padding-top: 128px !important; padding-bottom: 85px !important; }
+#scr-helper { padding-top: 80px !important; padding-bottom: 72px !important; }
+#scr-dong { padding-top: 80px !important; padding-bottom: 120px !important; }
+#cars-sec { padding-top: 128px !important; padding-bottom: 49px !important; }
+#blueprint { padding-top: 128px !important; padding-bottom: 80px !important; }
+#logic { padding-top: 80px !important; padding-bottom: 128px !important; }
+#pipeline { padding-top: 128px !important; padding-bottom: 128px !important; }
+#flow { padding-top: 128px !important; padding-bottom: 128px !important; }
+#access { padding-top: 128px !important; padding-bottom: 128px !important; }
+#system { padding-top: 128px !important; padding-bottom: 128px !important; }
+#ds { padding-top: 128px !important; padding-bottom: 128px !important; }
+#deliver { padding-top: 192px !important; padding-bottom: 110px !important; }
+#redesign { padding-top: 128px !important; padding-bottom: 80px !important; }
+#network { padding-top: 80px !important; padding-bottom: 80px !important; }
+#used { padding-top: 80px !important; padding-bottom: 128px !important; }
+#impact { padding-top: 128px !important; padding-bottom: 128px !important; }
+}
+@media (max-width: 900px) {
+#process { padding-top: 64px !important; padding-bottom: 64px !important; }
+#first { padding-top: 64px !important; padding-bottom: 40px !important; }
+#context { padding-top: 40px !important; padding-bottom: 40px !important; }
+#situation { padding-top: 40px !important; padding-bottom: 40px !important; }
+#interview { padding-top: 40px !important; padding-bottom: 32px !important; }
+#research { padding-top: 40px !important; padding-bottom: 64px !important; }
+#define { padding-top: 96px !important; padding-bottom: 40px !important; }
+#saydo { padding-top: 40px !important; padding-bottom: 64px !important; }
+#whys { padding-top: 64px !important; padding-bottom: 64px !important; }
+#problem { padding-top: 64px !important; padding-bottom: 40px !important; }
+#asis { padding-top: 40px !important; padding-bottom: 55px !important; }
+#roles { padding-top: 64px !important; padding-bottom: 64px !important; }
+#develop { padding-top: 96px !important; padding-bottom: 5px !important; }
+#scr-dash { padding-top: 40px !important; padding-bottom: 67px !important; }
+#scr-map { padding-top: 64px !important; padding-bottom: 43px !important; }
+#scr-roster { padding-top: 40px !important; padding-bottom: 43px !important; }
+#scr-res { padding-top: 40px !important; padding-bottom: 43px !important; }
+#shortage { padding-top: 40px !important; padding-bottom: 64px !important; }
+#scr-intake { padding-top: 64px !important; padding-bottom: 67px !important; }
+#scr-dispatch { padding-top: 64px !important; padding-bottom: 43px !important; }
+#scr-helper { padding-top: 40px !important; padding-bottom: 36px !important; }
+#scr-dong { padding-top: 40px !important; padding-bottom: 60px !important; }
+#cars-sec { padding-top: 64px !important; padding-bottom: 25px !important; }
+#blueprint { padding-top: 64px !important; padding-bottom: 40px !important; }
+#logic { padding-top: 40px !important; padding-bottom: 64px !important; }
+#pipeline { padding-top: 64px !important; padding-bottom: 64px !important; }
+#flow { padding-top: 64px !important; padding-bottom: 64px !important; }
+#access { padding-top: 64px !important; padding-bottom: 64px !important; }
+#system { padding-top: 64px !important; padding-bottom: 64px !important; }
+#ds { padding-top: 64px !important; padding-bottom: 64px !important; }
+#deliver { padding-top: 96px !important; padding-bottom: 55px !important; }
+#redesign { padding-top: 64px !important; padding-bottom: 40px !important; }
+#network { padding-top: 40px !important; padding-bottom: 40px !important; }
+#used { padding-top: 40px !important; padding-bottom: 64px !important; }
+#impact { padding-top: 64px !important; padding-bottom: 64px !important; }
+}
+@media (min-width: 901px) {
+  #scr-dash { padding-bottom: 85px !important; }
+  section.sc.sc-line { padding-top: 67px !important; }
+}
+/* 머리 메뉴: 지금 단계는 밑줄 없이 파란 글자 */
+.stage-nav button i { display: none !important; }
+.stage-nav button.cur, .stage-nav button.cur em { color: var(--dg-b) !important; }
+/* 삭선 없이, 말과 행동 차이 줄 */
+.rp-before b { text-decoration: none !important; color: #fff !important; }
+.rp-gap { grid-column: 1 / -1; margin: 4px 4px 20px; font-size: var(--fs-card); font-weight: 800; line-height: 1.5; color: var(--dg-b); word-break: keep-all; }
+.rp-sd { gap: 12px; }
+@media (min-width: 901px) { #network { padding-top: 128px !important; } #deliver { padding-bottom: 110px !important; } }
+@media (max-width: 900px) { #network { padding-top: 64px !important; } }
