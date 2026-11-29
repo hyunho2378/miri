@@ -719,12 +719,14 @@ export function Contributors() {
           <div className="ct-grid">
             {HELPERS.filter((h) => h.g === g).map((h) => (
               <div key={h.n + h.t} className="ct-c">
-                <b className="ct-n">{h.n}</b>
-                {h.t ? <span className="ct-t">{h.t}</span> : null}
+                <div className="ct-who"><b className="ct-n">{h.n}</b>
+                {h.t ? <span className="ct-t">{h.t}</span> : null}</div>
+                <div className="ct-body">
                 {h.ctx ? <p className="ct-ctx">{h.ctx}</p> : null}
                 {h.q ? <p className="ct-q">“{h.q}”</p> : null}
                 {h.good ? <p className="ct-good"><em>확인해 준 점</em>{h.good}</p> : null}
                 {h.r ? <p className="ct-r"><em>반영</em>{h.r}</p> : null}
+                </div>
               </div>
             ))}
           </div>

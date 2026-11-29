@@ -1098,3 +1098,75 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
 .ct-r { margin-top: auto !important; padding-top: 12px !important; box-shadow: 0 -1px 0 #E5E5E5; }
 .ct-r { box-shadow: none !important; padding-top: 4px !important; }
 @media (min-width: 1280px) { .ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+/* 면담 인용: 상자 없이 큰 글자 */
+.iv3 { display: flex !important; flex-direction: column; justify-content: center; gap: 48px; position: static !important; height: auto !important; }
+.iv3-q { margin: 0; }
+.iv3-q p { font-size: var(--fs-h3); font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: #111; word-break: keep-all; }
+.iv3-q cite { display: block; margin-top: 12px; font-style: normal; font-size: var(--fs-label); font-weight: 800; color: var(--dg-b); }
+#interview { background: none !important; }
+
+/* ===== 상자 걷어내기 (2026-11-29, 비핸스 조사 기준: 상자 대신 단과 여백, 큰 글자) ===== */
+/* 처음 가설: 두 단 글자 */
+#first .rp-two { gap: 64px; }
+#first .rp-card { background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+#first .rp-card b { font-size: var(--fs-h3); }
+/* 말과 행동: 두 단 글자, 차이는 파란 굵은 글자 */
+#saydo .rp-sd { gap: 0; }
+#saydo .rp-sd-h { gap: 64px; padding-bottom: 8px; }
+#saydo .rp-sd-r { gap: 8px 64px; padding: 40px 0; box-shadow: 0 1px 0 #3A3A3C; }
+#saydo .rp-sd-r:last-child { box-shadow: none; }
+#saydo .rp-sd-r .dg-blk { background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+#saydo .rp-sd-r .dg-blk b { color: #fff !important; font-size: var(--fs-card); font-weight: 700; }
+#saydo .rp-sd-r .dg-blk.dark span { color: #C7C7CC !important; }
+#saydo .rp-sd-r .rp-act span { color: var(--dg-b) !important; }
+#saydo .rp-gap { margin: 16px 0 0; font-size: var(--fs-card); }
+/* 진짜 문제: 기존 문제는 라벨과 글, 진짜 문제는 큰 글자 단독 */
+#problem .rp-vs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 64px; align-items: start; }
+#problem .rp-vs .dg-blk { background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+#problem .rp-before b { font-size: var(--fs-card); font-weight: 700; color: #C7C7CC !important; }
+#problem .rp-before .rp-k { color: #C7C7CC !important; }
+#problem .rp-after .rp-k { color: var(--dg-b) !important; }
+#problem .rp-after b { font-size: clamp(26px, 2vw, 36px); line-height: 1.4; color: #fff !important; }
+#problem .rp-after span { color: #fff !important; font-size: var(--fs-sub); }
+#problem .rp-ph { gap: 64px; margin-top: 96px; }
+#problem .rp-pv { background: none !important; padding: 18px 0 !important; border-radius: 0 !important; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; box-shadow: 0 1px 0 #3A3A3C; }
+#problem .rp-pv:last-child { box-shadow: none; }
+#problem .rp-pv em { color: var(--dg-b) !important; }
+#problem .rp-pv b { margin-top: 0 !important; font-size: var(--fs-card); }
+#problem .rp-hm { background: none !important; padding: 14px 0 !important; border-radius: 0 !important; }
+#problem .rp-hm b { color: #fff !important; }
+/* 지금과 미리: 칩 대신 글자 색과 굵기 */
+.asis-a, .asis-b { background: none !important; box-shadow: none !important; padding: 6px 0 !important; border-radius: 0 !important; }
+.asis-b { color: var(--dg-b) !important; font-weight: 800 !important; }
+.asis-a { color: #C7C7CC !important; font-weight: 700 !important; }
+/* 역할: 칸 없이 세 단 */
+#roles .roles { gap: 64px !important; }
+#roles .role-g { background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+#roles .role-h { color: #111 !important; padding-bottom: 16px; box-shadow: 0 2px 0 #111; margin-bottom: 8px; }
+#roles .role-r { padding: 20px 0 !important; box-shadow: 0 1px 0 #E5E5E5 !important; border: 0 !important; }
+#roles .role-r:last-child { box-shadow: none !important; }
+#roles .role-r b { color: #111 !important; } #roles .role-r p { color: #3A3A3C !important; }
+/* 도움 주신 분: 상자 없는 2단 목록 */
+#used .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 64px !important; }
+#used .ct-c { background: none !important; box-shadow: none !important; padding: 32px 0 !important; border-radius: 0 !important; display: grid !important; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 24px; box-shadow: 0 1px 0 #E5E5E5 !important; }
+#used .ct-who { display: flex; flex-direction: column; gap: 6px; }
+#used .ct-who .ct-t { margin-top: 0 !important; }
+#used .ct-body { display: flex; flex-direction: column; gap: 10px; }
+#used .ct-q { font-size: var(--fs-card) !important; }
+#used .ct-good, #used .ct-r { font-size: var(--fs-body) !important; }
+#used .ct-r { margin-top: 0 !important; padding-top: 0 !important; }
+@media (max-width: 1100px) { #used .ct-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 600px) { #used .ct-c { grid-template-columns: 1fr; } }
+/* 기대효과와 다음 확장: 상자 없이 큰 제목과 목록 */
+#impact .im-who { gap: 64px !important; }
+#impact .im-w { background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+#impact .im-w b { font-size: var(--fs-h3) !important; }
+#impact .nx-g { gap: 48px !important; }
+#impact .nx-c { background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+#impact .nx-c b { font-size: var(--fs-card) !important; color: #fff !important; }
+#impact .nx-c p { color: #C7C7CC !important; }
+#impact .nx-c em { color: var(--dg-b) !important; }
+@media (min-width: 1101px) {
+  #used .ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 48px !important; }
+  #used .ct-c { grid-template-columns: 1fr !important; gap: 12px !important; padding: 28px 0 !important; }
+}

@@ -375,18 +375,15 @@ function Interview() {
   const [on, pick] = useCycle(INTERVIEW.chats.length, 3200, ref);
   return (
     <section className="con4 iv2" id="interview" ref={ref}>
-      <div className="iv2-bg" style={{ backgroundImage: 'url(/v3/real/mukho-hill.webp)' }} />
       <p className="iv2-word" aria-hidden="true"><span>User</span><span className="o">Research</span></p>
       <div className="iv2-row">
         <div className="iv2-l">
           <Txt badge={INTERVIEW.badge} title={INTERVIEW.title} sub={INTERVIEW.sub} />
           <div className="rm">{RESEARCH_N.map((x) => <div key={x.t} className="rm-r"><b>{x.t}</b><span>{x.who}</span><p>{x.got}</p></div>)}</div>
         </div>
-        <div className="iv2-r">
-          {INTERVIEW.chats.map((c, i) => (
-            <button type="button" key={c.q} className={`iv2-c c${i}${on === i ? ' on' : ''}`} onClick={() => pick(i)}>
-              <em>{c.who}</em><span>“{c.q}”</span>
-            </button>
+        <div className="iv2-r iv3">
+          {INTERVIEW.chats.map((c) => (
+            <blockquote key={c.q} className="iv3-q"><p>“{c.q}”</p><cite>{c.who}</cite></blockquote>
           ))}
         </div>
       </div>
