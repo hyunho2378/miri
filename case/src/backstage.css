@@ -1277,3 +1277,6 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
 .ct-card p, .ct-card span, .ct-card b { word-break: keep-all; text-wrap: pretty; }
 .map-svg .lk.r .ln-path { stroke: #BA1A1A !important; } .map-svg .lk.r .lb { fill: #BA1A1A !important; }
 #pipeline .ai-row, #pipeline .ai-band { padding-left: 0 !important; margin-left: 0 !important; }
+#pipeline .ai-band { display: none !important; }
+#pipeline .ai-st2 { box-shadow: none !important; background: #F3F5F8 !important; }
+#pipeline .ai-st2.on { background: var(--dg-b) !important; }
