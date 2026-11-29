@@ -682,7 +682,6 @@ function DesignSystem() {
         <div className="ds-cell ds-icons image">
           <p className="ds-k">04 Icon</p>
           <div className="ig">{DS_ICONS.map((I, i) => <span key={i}><I size={26} strokeWidth={DS.icons.stroke} /></span>)}</div>
-          <p className="ds-note">{DS.icons.set} 선 굵기 {DS.icons.stroke}, 크기 {DS.icons.sizes.join(', ')}</p>
         </div>
       </div>
     </section>

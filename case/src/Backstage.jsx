@@ -288,7 +288,7 @@ export function LogicLab() {
                 {L.target.grades.map((g, i) => { const GI = GRADE_ICON[g.k]; const CI = CAR_ICON[g.k]; return (
                   <div key={g.k} className="lg-pair">
                     <div className="dg-blk" data-w={`g${i}`}><span className={`dg-tile ${g.c}`}><GI size={22} strokeWidth={2} /></span><div><b>{g.k}</b><span>가중치 {g.w}</span></div></div>
-                    <div className="dg-blk" data-w={`c${i}`}><Tile icon={CI} /><div><b>{g.car}</b><span>{g.cap}, {g.crew}</span></div></div>
+                    <div className="dg-blk" data-w={`c${i}`}><Tile icon={CI} /><div><b>{g.car}</b><span>{g.cap}<br />{g.crew}</span></div></div>
                   </div>
                 ); })}
               </div>
@@ -422,7 +422,7 @@ export function AILab() {
             <div className="ai-detail" key={cur}>
               <p className="dg-cap">{String(cur + 1).padStart(2, '0')} {A.steps[cur].k}</p>
               <p className="d-t">{A.steps[cur].v}</p>
-              {A.steps[cur].f ? <p className="d-f"><Ban size={16} strokeWidth={2.4} />{A.steps[cur].f}</p> : null}
+              {A.steps[cur].f ? <p className="d-f"><em>예외 처리</em>{A.steps[cur].f}</p> : null}
             </div>
           </div>
         ) : null}
@@ -456,6 +456,7 @@ export function AILab() {
         {t === 3 ? (
           <div className="ai-test">
             <p className="dg-lead">{A.test.lead}</p>
+            {A.test.how ? <ol className="ai-how">{A.test.how.map((h, i) => <li key={h}><em>{String(i + 1).padStart(2, '0')}</em><span>{h}</span></li>)}</ol> : null}
             <div className="at-grid">
               <span />{A.test.cols.map((c) => <b key={c} className="at-ch">{c}</b>)}
               {A.test.rows.map((r) => (
@@ -518,7 +519,7 @@ export function DispatchFlow() {
             {F.steps.map((s, i) => {
               const a = Math.min(s.f, s.to); const b = Math.max(s.f, s.to); const self = s.f === s.to; const rev = s.to < s.f;
               return (
-                <button key={s.t} type="button" className={`fl-row${i === cur ? ' on' : ''}${i < cur ? ' past' : ''}`} onClick={() => { setAuto(false); setCur(i); }}>
+                <button key={s.t} type="button" className="fl-row on" onClick={() => { setAuto(false); setCur(i); }}>
                   <span className="fl-num">{String(i + 1).padStart(2, '0')}</span>
                   <span className={`fl-msg${self ? ' self' : ''}${rev ? ' rev' : ''}${s.to === 4 ? ' fire' : ''}`} style={{ left: `calc(${(a + 0.5) / n} * 100%)`, width: self ? undefined : `calc(${(b - a) / n} * 100%)` }}>
                     <b>{s.t}</b><i className="ln" />
@@ -530,8 +531,8 @@ export function DispatchFlow() {
           </div>
         </div>
         <div className="fl-side">
-          <p className="dg-cap">{String(cur + 1).padStart(2, '0')} 남는 기록</p>
-          <p className="fl-rec" key={cur}>{F.steps[cur].r}</p>
+          <p className="dg-cap">단계별로 서버에 남는 기록</p>
+          <ol className="fl-recs">{F.steps.map((st, i) => <li key={st.t}><em>{String(i + 1).padStart(2, '0')}</em><span>{st.r}</span></li>)}</ol>
         </div>
       </div>
       <div className="fl-firedata">
@@ -709,7 +710,7 @@ export function Contributors() {
   const G = ['공공기관', '학교', '민간기업', '현장과 시민사회'];
   return (
     <section className="dg-sec" id="used">
-      <Txt badge="Contributors" title={['기획과 화면을 함께 다듬어 주신 분들']} sub={['언제 무엇을 보고 어떤 점을 짚어 주셨는지, 그 의견으로 무엇을 바꿨는지 함께 적었습니다.']} />
+      <Txt badge="Contributors" title={['미리를 검토하고 자문한 전문가와 기관']} sub={['공공기관과 대학, 현장 전문가 35곳이 미리를 직접 검토했고 그 의견을 계산 규칙과 화면에 반영했습니다.']} />
       {G.map((g) => (
         <div key={g} className="ct-g">
           <p className="dg-sub-h">{g}</p>
@@ -719,7 +720,6 @@ export function Contributors() {
                 <header><b className="ct-n">{h.n}</b>{h.t ? <span className="ct-t">{h.t}</span> : null}</header>
                 {h.q ? <p className="ct-q">“{h.q}”</p> : null}
                 {h.r ? <p className="ct-r"><em>반영</em>{h.r}</p> : null}
-                {h.ctx ? <p className="ct-ctx">{h.ctx}</p> : null}
               </article>
             ))}
           </div>

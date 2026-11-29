@@ -1238,3 +1238,42 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
 #problem .rp-pv b { color: #111 !important; } #problem .rp-pv em { color: var(--dg-b) !important; }
 #impact .rd2 b { color: #111 !important; } #impact .rd2 span, #impact .nx-c p { color: #3A3A3C !important; }
 #impact .nx-c b, #impact .im-c b, #impact .im-w b, #impact .im-who b { color: #111 !important; }
+
+/* ===== 2026-11-30 지적 반영 ===== */
+/* 구간 구분: 선 없이 바탕 교대와 넉넉한 여백 */
+:root { --sec-y: clamp(120px, 10vw, 176px); }
+#first, #situation, #research, #problem, #roles, #scr-map, #scr-res, #scr-intake, #scr-helper, #blueprint, #pipeline, #system, #used { background: #FFFFFF !important; }
+@media (min-width: 901px) {
+  #process, #first, #context, #situation, #interview, #research, #saydo, #whys, #problem, #asis, #roles, #scr-dash, #scr-map, #scr-roster, #scr-res, #shortage, #scr-intake, #scr-dispatch, #scr-helper, #scr-dong, #blueprint, #logic, #pipeline, #flow, #access, #system, #ds, #network, #used, #impact { padding-top: var(--sec-y) !important; padding-bottom: var(--sec-y) !important; }
+  #context { padding-top: 0 !important; } #first { padding-bottom: 96px !important; }
+  #interview { padding-top: var(--sec-y) !important; }
+}
+/* 장 표지 높이 통일 */
+#discover, #define, #develop, #deliver { min-height: 100vh; }
+#deliver.ch-mini { display: flex; flex-direction: column; justify-content: center; }
+/* 제목은 넓은 화면에서 한 줄로 */
+.txt-title { max-width: none !important; }
+/* 진짜 문제 보조 문장 검정 */
+#problem .rp-after span { color: #111 !important; font-weight: 700; }
+/* 계산 결과 숫자 강조 없앰 */
+.lg-rr > p { font-size: var(--fs-body) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+.lg-rr > p small { font-size: 1em !important; margin-left: 0 !important; }
+/* 시험 방법 */
+.ai-how { list-style: none; margin: 16px 0 28px; padding: 0; display: grid; gap: 10px; }
+.ai-how li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; font-size: var(--fs-body); line-height: 1.6; color: #111; }
+.ai-how em { font-style: normal; font-weight: 800; color: var(--dg-b); }
+/* 예외 처리 표시 */
+.ai-detail .d-f em { font-style: normal; font-weight: 800; color: var(--dg-b) !important; margin-right: 8px; }
+/* 발령 흐름: 모두 보이게, 오른쪽 기록 목록 */
+.fl-recs { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+.fl-recs li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 6px; font-size: var(--fs-label); line-height: 1.55; color: #111; }
+.fl-recs em { font-style: normal; font-weight: 800; color: var(--dg-b); }
+.fl-rec { display: none !important; }
+/* 머리 메뉴 왼쪽 여백 */
+.stage-nav { padding-left: 14px !important; }
+/* 소방 기록 목록 시작선 */
+.fl-firedata { margin-left: 0 !important; padding-left: 0 !important; }
+/* 카드 안 줄바꿈 */
+.ct-card p, .ct-card span, .ct-card b { word-break: keep-all; text-wrap: pretty; }
+.map-svg .lk.r .ln-path { stroke: #BA1A1A !important; } .map-svg .lk.r .lb { fill: #BA1A1A !important; }
+#pipeline .ai-row, #pipeline .ai-band { padding-left: 0 !important; margin-left: 0 !important; }
