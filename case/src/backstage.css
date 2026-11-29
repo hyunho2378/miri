@@ -1170,3 +1170,6 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
   #used .ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 48px !important; }
   #used .ct-c { grid-template-columns: 1fr !important; gap: 12px !important; padding: 28px 0 !important; }
 }
+.con4.iv2, #interview { background: #F5F5F5 !important; background-image: none !important; }
+#interview::before, #interview::after { display: none !important; }
+.iv2-word .o { color: var(--dg-b) !important; -webkit-text-stroke: 0 !important; }
