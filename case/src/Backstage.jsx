@@ -162,8 +162,8 @@ export function FirstProblem() {
 export function SayDo() {
   const D = SAYDO;
   return (
-    <section className="dg-sec bg-bk rp-say" id="saydo">
-      <Txt badge={D.badge} title={D.title} light />
+    <section className="dg-sec rp-say" id="saydo">
+      <Txt badge={D.badge} title={D.title} />
       <ol className="rp-sd2">
         {D.pairs.map((p, i) => (
           <li key={p.say}>
@@ -198,8 +198,8 @@ export function FiveWhys() {
 export function RealProblem() {
   const R = REAL;
   return (
-    <section className="dg-sec bg-bk rp-real" id="problem">
-      <Txt badge={R.badge} title={R.title} light />
+    <section className="dg-sec rp-real" id="problem">
+      <Txt badge={R.badge} title={R.title} />
       <div className="rp-vs">
         <div className="dg-blk dark rp-before"><em className="rp-k">{R.before.k}</em><b>{R.before.t}</b></div>
         <div className="dg-blk rp-after"><em className="rp-k">{R.after.k}</em><b>{R.after.t}</b><span>{R.after.s}</span></div>
@@ -250,8 +250,8 @@ export function AsIsToBe() {
   const phase = ['불이 나기 전', '발령', '발령 뒤'];
   const to = [0, 1, 1];
   return (
-    <section className="dg-sec bg-bk" id="asis" ref={ref}>
-      <Txt badge={ASIS.badge} title={ASIS.title} light />
+    <section className="dg-sec" id="asis" ref={ref}>
+      <Txt badge={ASIS.badge} title={ASIS.title} />
       <div className={`asis${on ? ' on' : ''}`}>
         <div className="asis-row asis-axis"><span />{phase.map((p, i) => <b key={p} style={{ gridColumn: i * 2 + 2 }}>{p}</b>)}</div>
         {ASIS.rows.map((r, i) => (
@@ -396,8 +396,8 @@ export function AILab() {
     const id = setInterval(() => setCur((c) => (c + 1) % A.steps.length), 2200); return () => clearInterval(id);
   }, [auto, vis, A.steps.length]);
   return (
-    <section className="dg-sec bg-bk" id="pipeline" ref={ref}>
-      <Txt badge={A.badge} title={A.title} light />
+    <section className="dg-sec" id="pipeline" ref={ref}>
+      <Txt badge={A.badge} title={A.title} />
       {A.tabs.map((name, t) => (t !== 0 && t !== 3) ? null : (
       <div className="dg-sub" key={name}>
       <p className="dg-sub-h"><em>{String(t + 1).padStart(2, '0')}</em>{name}</p>
@@ -547,8 +547,8 @@ export function DispatchFlow() {
 export function Access() {
   const C = ACCESS; const box = useRef(null);
   return (
-    <section className="dg-sec bg-bk" id="access">
-      <Txt badge={C.badge} title={C.title} light />
+    <section className="dg-sec" id="access">
+      <Txt badge={C.badge} title={C.title} />
       <div className="ac-priv">
         {C.privacy.map((p) => <div key={p.k}><b><ShieldCheck size={18} strokeWidth={2.2} />{p.k}</b><p>{p.v}</p></div>)}
       </div>
@@ -564,7 +564,7 @@ export function Architecture() {
     { a: 'a-caddy', b: 'a-node', as: 'b', bs: 't' },
     { a: 'a-node', b: 'a-redis', as: 'b', bs: 't' },
     { a: 'a-node', b: 'a-ocr', t: '서류 사진' },
-    { a: 'a-node', b: 'a-hcx', t: '가린 글자' },
+    { a: 'a-node', b: 'a-hcx', t: '개인정보 제거 글' },
     { a: 'a-node', b: 'a-csr', t: '음성' },
     { a: 'a-node', b: 'x-data', tone: 'mute' },
     { a: 'a-node', b: 'x-route', tone: 'mute', flow: false },
@@ -642,8 +642,8 @@ export function Redesign() {
 export function Impact() {
   const I = IMPACT; const box = useRef(null); const ref = useRef(null); const seen = useSeen(ref);
   return (
-    <section className="dg-sec bg-bk" id="impact" ref={ref}>
-      <Txt badge={I.badge} title={I.title} light />
+    <section className="dg-sec" id="impact" ref={ref}>
+      <Txt badge={I.badge} title={I.title} />
       <div className="im-who">
         {I.who.map((w) => { const Ic = ICON[w.icon]; return <div key={w.k} className="im-w"><Tile icon={Ic} tone="glass" /><b>{w.k}</b><ul>{w.v.map((v) => <li key={v}>{v}</li>)}</ul></div>; })}
       </div>
@@ -715,16 +715,12 @@ export function Contributors() {
           <p className="dg-sub-h">{g}</p>
           <div className="ct-grid">
             {HELPERS.filter((h) => h.g === g).map((h) => (
-              <div key={h.n + h.t} className="ct-c">
-                <div className="ct-who"><b className="ct-n">{h.n}</b>
-                {h.t ? <span className="ct-t">{h.t}</span> : null}</div>
-                <div className="ct-body">
-                {h.ctx ? <p className="ct-ctx">{h.ctx}</p> : null}
+              <article key={h.n + h.t} className="ct-card">
+                <header><b className="ct-n">{h.n}</b>{h.t ? <span className="ct-t">{h.t}</span> : null}</header>
                 {h.q ? <p className="ct-q">“{h.q}”</p> : null}
-                {h.good ? <p className="ct-good"><em>확인해 준 점</em>{h.good}</p> : null}
                 {h.r ? <p className="ct-r"><em>반영</em>{h.r}</p> : null}
-                </div>
-              </div>
+                {h.ctx ? <p className="ct-ctx">{h.ctx}</p> : null}
+              </article>
             ))}
           </div>
         </div>

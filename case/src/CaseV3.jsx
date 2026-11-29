@@ -622,7 +622,7 @@ function Cars() {
   const ch = Math.round(cw * 1.4);
   return (
     <section className="bg-bk con16" id="cars-sec">
-      <Txt badge={CARS.badge} title={CARS.title} sub={['카드가 저절로 뒤집히며 차마다 누가 타는지 보여 줍니다.']} light />
+      <Txt badge={CARS.badge} title={CARS.title} light />
       <div
         className="arc" ref={box} style={{ height: ch + Math.round(cw * 1.0) }}
         tabIndex={0} aria-label="차종 카드. 화살표로 넘기고 Enter로 뒤집습니다."

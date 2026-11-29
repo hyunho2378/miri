@@ -1202,3 +1202,39 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
 .nx-c em { color: #C7C7CC !important; white-space: pre; }
 .rm-r, .asis-row, .lg-r, .lg-rr, .at-rh, .at-c, #ds .ds-scale > *, #ds [class*="ds-"] { box-shadow: none !important; }
 .rm-r { padding: 14px 0 !important; }
+
+/* ===== 검은 바탕 줄이기: 밝게 바꾼 구간 글자와 블록 색 (2026-11-29) ===== */
+:is(#saydo, #problem, #asis, #pipeline, #access, #impact) { background: #F5F5F5 !important; color: #111; }
+:is(#saydo, #problem, #asis, #pipeline, #access, #impact) :is(b, strong, h3, h4, p, li, span, em, cite, dt, dd) { color: #111 !important; }
+:is(#saydo, #problem, #asis, #pipeline, #access, #impact) :is(cite, .rp-lab, .rp-pair cite, .ct-ctx) { color: #3A3A3C !important; }
+:is(#saydo, #problem, #asis, #pipeline, #access, #impact) :is(.badge, .dg-cap, .rp-gap2 em, .rp-lab.b, .rp-k, .rd2 em, .dg-sub-h em, .asis-b, .asis-b *, .nx-c em) { color: var(--dg-b) !important; }
+:is(#saydo, #problem, #asis, #pipeline, #access, #impact) .txt-title { color: #111 !important; }
+:is(#saydo, #problem, #asis, #pipeline, #access, #impact) .sub { color: #3A3A3C !important; }
+/* 파란 면 위 글자는 흰색 */
+:is(#saydo, #problem, #asis, #pipeline, #access, #impact) :is(.rp-n, .dg-tile, .dg-tile *, .im-top, .im-top *, .ai-st2.on, .ai-st2.on *, .z-on, .z-on *) { color: #fff !important; }
+/* 블록은 흰 면으로 */
+:is(#pipeline, #access, #impact) :is(.ai-st2, .im-c, .dg-blk, .ac-gate) { background: #fff !important; box-shadow: var(--sh-1) !important; }
+#pipeline .ai-st2.on, #impact .im-top { background: var(--dg-b) !important; }
+#pipeline .ai-band > * { background: #fff !important; }
+#pipeline .ai-band .z-hum, #pipeline .ai-band .z-llm { background: #fff !important; }
+#impact .im-org::before, #impact .im-org::after, #impact .im-c::before { background: #111 !important; }
+
+/* 도움 주신 분: 교수님들이 한눈에 보도록 카드 */
+#used .ct-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 20px !important; }
+@media (max-width: 1100px) { #used .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) { #used .ct-grid { grid-template-columns: 1fr !important; } }
+#used .ct-card { display: flex; flex-direction: column; gap: 14px; padding: var(--pad-card); border-radius: var(--r-l); background: #fff; box-shadow: var(--sh-1); }
+#used .ct-card header { display: flex; flex-direction: column; gap: 4px; }
+#used .ct-card .ct-n { font-size: var(--fs-h3) !important; font-weight: 800; color: #111; }
+#used .ct-card .ct-t { margin: 0 !important; font-size: var(--fs-label) !important; font-weight: 700; color: var(--dg-b) !important; }
+#used .ct-card .ct-q { font-size: var(--fs-card) !important; font-weight: 800 !important; line-height: 1.5 !important; color: #111 !important; word-break: keep-all; }
+#used .ct-card .ct-r { margin: 0 !important; padding: 0 !important; font-size: var(--fs-body) !important; line-height: 1.6 !important; color: #111 !important; }
+#used .ct-card .ct-r em { display: block; margin-bottom: 4px; font-style: normal; font-size: var(--fs-label); font-weight: 800; color: var(--dg-b); }
+#used .ct-card .ct-ctx { margin-top: auto; font-size: var(--fs-label); line-height: 1.55; color: #3A3A3C; }
+#problem .rp-before b, #problem .rp-before .rp-k { color: #3A3A3C !important; }
+#problem .rp-after b { color: var(--dg-b) !important; }
+#problem .rp-after span, #problem .rp-after .rp-k { color: #111 !important; }
+#problem .rp-hm b, #problem .rp-hm p, #problem .rp-hm span:not(.rp-n) { color: #111 !important; }
+#problem .rp-pv b { color: #111 !important; } #problem .rp-pv em { color: var(--dg-b) !important; }
+#impact .rd2 b { color: #111 !important; } #impact .rd2 span, #impact .nx-c p { color: #3A3A3C !important; }
+#impact .nx-c b, #impact .im-c b, #impact .im-w b, #impact .im-who b { color: #111 !important; }
