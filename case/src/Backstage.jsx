@@ -164,16 +164,17 @@ export function SayDo() {
   return (
     <section className="dg-sec bg-bk rp-say" id="saydo">
       <Txt badge={D.badge} title={D.title} light />
-      <div className="rp-sd">
-        <div className="rp-sd-h"><span>{D.cols[0]}</span><span>{D.cols[1]}</span></div>
-        {D.pairs.map((p) => (
-          <div key={p.say} className="rp-sd-r">
-            <div className="dg-blk dark"><b>{p.say}</b><span>{p.sayWho}</span></div>
-            <div className="dg-blk rp-act"><b>{p.act}</b><span>{p.actWho}</span></div>
-            <p className="rp-gap">{p.gap}</p>
-          </div>
+      <ol className="rp-sd2">
+        {D.pairs.map((p, i) => (
+          <li key={p.say}>
+            <p className="rp-gap2"><em>{String(i + 1).padStart(2, '0')}</em>{p.gap}</p>
+            <div className="rp-pair">
+              <div><span className="rp-lab">{D.cols[0]}</span><p>{p.say}</p><cite>{p.sayWho}</cite></div>
+              <div><span className="rp-lab b">{D.cols[1]}</span><p>{p.act}</p><cite>{p.actWho}</cite></div>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
@@ -654,23 +655,19 @@ export function Impact() {
           ); })}
         </div>
       </div>
-      <div className={`im-road${seen ? ' seen' : ''}`}>
-        <p className="dg-cap">확산 단계</p>
-        <div className="rd-track"><i /></div>
-        <div className="rd-nodes">
+      <div className="im-road2">
+        <p className="dg-cap">확산 계획</p>
+        <ol className="rd2">
           {I.steps.map((st, i) => (
-            <div key={st.k} className={`rd-n n${i}`}>
-              <span className="rd-dot"><b>{String(i + 1).padStart(2, '0')}</b></span>
-              <b className="rd-k">{st.k}</b><span className="rd-s">{st.s}</span>
-            </div>
+            <li key={st.k}><em>{String(i + 1).padStart(2, '0')}</em><b>{st.k}</b>{st.s ? <span>{st.s}</span> : null}</li>
           ))}
-        </div>
+        </ol>
       </div>
       <div className="im-next">
         <p className="dg-cap">다음 확장</p>
         <div className="nx-g">
           {I.next.map((n, i) => { const Ic = [Users, Car, ShieldCheck, Cpu][i]; return (
-            <div key={n.k} className="nx-c"><Tile icon={Ic} /><b>{n.k}</b><p>{n.v}</p><em>{n.who}</em></div>
+            <div key={n.k} className="nx-c"><Tile icon={Ic} /><b>{n.k}</b><p>{n.v}</p><em>협의할 곳  {n.who}</em></div>
           ); })}
         </div>
       </div>

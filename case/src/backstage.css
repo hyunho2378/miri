@@ -1173,3 +1173,32 @@ section > .txt-wrap + *:not(.sh-hint):not(script) { margin-top: var(--head-gap) 
 .con4.iv2, #interview { background: #F5F5F5 !important; background-image: none !important; }
 #interview::before, #interview::after { display: none !important; }
 .iv2-word .o { color: var(--dg-b) !important; -webkit-text-stroke: 0 !important; }
+
+/* ===== 쓸데없는 구분선 제거 (2026-11-29) ===== */
+#saydo *, #problem *, #roles *, #used *, #impact .im-who *, #first * { border-top: 0 !important; border-bottom: 0 !important; }
+#roles .role-h, #roles .role-r, #problem .rp-pv, #problem .rp-hm, #used .ct-c, #used .ct-r, .ct-r { box-shadow: none !important; }
+#roles .role-r { padding: 14px 0 !important; }
+#used .ct-c { padding: 28px 0 !important; }
+
+/* 말과 행동: 차이를 먼저 크게, 근거 두 단은 아래 */
+.rp-sd2 { list-style: none; margin: 0; padding: 0; display: grid; gap: 72px; }
+.rp-gap2 { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: baseline; font-size: var(--fs-h3); font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+.rp-gap2 em { font-style: normal; color: var(--dg-b); }
+.rp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 20px; padding-left: 80px; }
+.rp-pair p { margin-top: 8px; font-size: var(--fs-body); line-height: 1.65; color: #E5E5EA; word-break: keep-all; }
+.rp-pair cite { display: block; margin-top: 8px; font-style: normal; font-size: var(--fs-label); font-weight: 700; color: #C7C7CC; }
+.rp-lab { font-size: var(--fs-label); font-weight: 800; color: #C7C7CC; }
+.rp-lab.b { color: var(--dg-b); }
+@media (max-width: 900px) { .rp-pair { grid-template-columns: 1fr; padding-left: 0; gap: 20px; } .rp-gap2 { grid-template-columns: 44px minmax(0, 1fr); } }
+
+/* 확산 계획: 선과 크기 다른 원 없이 번호 네 단 */
+.im-road2 { margin-top: 96px; }
+.rd2 { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+.rd2 li { display: flex; flex-direction: column; gap: 10px; }
+.rd2 em { font-style: normal; font-size: var(--fs-h3); font-weight: 800; color: var(--dg-b); }
+.rd2 b { font-size: var(--fs-card); font-weight: 800; line-height: 1.45; color: #fff; word-break: keep-all; }
+.rd2 span { font-size: var(--fs-body); line-height: 1.6; color: #C7C7CC; word-break: keep-all; }
+@media (max-width: 900px) { .rd2 { grid-template-columns: 1fr 1fr; } }
+.nx-c em { color: #C7C7CC !important; white-space: pre; }
+.rm-r, .asis-row, .lg-r, .lg-rr, .at-rh, .at-c, #ds .ds-scale > *, #ds [class*="ds-"] { box-shadow: none !important; }
+.rm-r { padding: 14px 0 !important; }
