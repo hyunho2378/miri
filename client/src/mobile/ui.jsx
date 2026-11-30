@@ -319,10 +319,12 @@ export function OfflineBanner({ pending = 0 }) {
   }, [])
   if (online && !pending) return null
   return (
-    <List label="연결 상태">
-      <ListRow lead={<WifiOff size={20} aria-hidden="true" />} role="status" className={online ? '' : 'tone-red-text'}
-        title={online ? `보내는 중 ${pending}건` : '연결 끊김'} subtitle={online ? '연결되어 다시 보내는 중' : `보고는 휴대폰에 보관, 연결되면 전송${pending ? `, 대기 ${pending}건` : ''}`} />
-    </List>
+    <div className="mob-offline">
+      <List label="연결 상태">
+        <ListRow lead={<WifiOff size={20} aria-hidden="true" />} role="status" className={online ? '' : 'tone-red-text'}
+          title={online ? `보내는 중 ${pending}건` : '연결 끊김'} subtitle={online ? '연결되어 다시 보내는 중' : `보고는 휴대폰에 보관, 연결되면 전송${pending ? `, 대기 ${pending}건` : ''}`} />
+      </List>
+    </div>
   )
 }
 

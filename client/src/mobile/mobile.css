@@ -712,3 +712,10 @@ button.mob-row:active, a.mob-row:active { background: var(--m-press); }
 
 /* 기기 틀 안(iframe) 아이폰 계열: 틀 그림에는 env 안전 영역이 없어 다이내믹 아일랜드 아래로 59 */
 .mob-root.platform-ios.in-frame { --m-safe-top: max(env(safe-area-inset-top, 0px), var(--m-frame-safe-top, 0px)); }
+
+/* 연결 끊김 띠는 기기 윗부분(카메라 자리) 아래에 둔다. 띠가 있으면 상단 바는 윗여백을 다시 두지 않는다 */
+.mob-offline { padding-top: var(--m-safe-top); background: var(--m-canvas); }
+.mob-screen:has(> .mob-offline) .mob-bar { padding-top: 0; }
+/* 컴퓨터 틀 안에서는 실제 휴대폰처럼 스크롤 막대를 숨긴다 */
+html:has(.mob-root.in-frame) { scrollbar-width: none; }
+html:has(.mob-root.in-frame)::-webkit-scrollbar { display: none; }

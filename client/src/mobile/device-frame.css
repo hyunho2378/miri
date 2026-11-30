@@ -17,3 +17,5 @@
 /* 갤럭시와 폴드: 키트 Device frame 값(모서리 18, 선 8 바깥, 선 색 outline-variant). 안쪽 화면은 모서리 18 로 자른다. */
 .dev-body.p-android { background: #000; border-radius: 26px; box-shadow: var(--m-shadow-3); }
 .dev-body.p-android .dev-screen { border-radius: 18px; }
+/* 키트 틀: 안쪽 화면을 기기 화면 모서리로 잘라 시트 뒤 어두운 막이 틀 밖으로 나오지 않게 한다 */
+.dev-body.kit .dev-screen { clip-path: inset(0 round 56px); }
