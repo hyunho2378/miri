@@ -9,7 +9,9 @@ export function vehicleCounts(vehicles) {
   const usable = total - off.length
   const unconfirmed = vehicles.filter((v) => commitmentOf(v) === 'unconfirmed').length
   const fireOff = off.filter((v) => v.owner === 'fire').length
-  return { total, usable, agreed: total - unconfirmed, unconfirmed, fireOff, otherOff: off.length - fireOff }
+  // 협약 확정은 출동 가능한 차량 가운데 미확정이 아닌 차량만 센다(출동 가능 39대 = 확정 28대 + 미확정 11대)
+  const agreed = vehicles.filter((v) => v.available !== false && commitmentOf(v) !== 'unconfirmed').length
+  return { total, usable, agreed, unconfirmed, fireOff, otherOff: off.length - fireOff }
 }
 
 function offText(c) {
@@ -19,13 +21,13 @@ function offText(c) {
   return parts.length ? `(${parts.join(', ')} 제외)` : ''
 }
 
-// 설명 자리: 등록 42대 중 가용 39대(소방 구급차 3대 소방 출동 중 제외), 약속 31대, 확인 전 11대
+// 설명 자리: 등록 42대 중 가용 39대(소방 구급차 3대 소방 출동 중 제외), 협약 확정 28대, 미확정 11대
 export function vehicleSummaryLong(vehicles) {
   const c = vehicleCounts(vehicles)
   return `등록 ${c.total}대 중 가용 ${c.usable}대${offText(c)}, 협약 확정 ${c.agreed}대, 미확정 ${c.unconfirmed}대`
 }
 
-// 숫자 칩: 등록 42 / 출동 가능 39 / 협약 확정 31 / 미확정 11
+// 숫자 칩: 등록 42 / 출동 가능 39 / 협약 확정 28 / 미확정 11
 export function vehicleChips(vehicles) {
   const c = vehicleCounts(vehicles)
   return `등록 ${c.total} / 출동 가능 ${c.usable} / 협약 확정 ${c.agreed} / 미확정 ${c.unconfirmed}`

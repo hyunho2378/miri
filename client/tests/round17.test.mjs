@@ -11,7 +11,10 @@ const seed = buildSeed()
 
 test('차량 표기: 시드 차량에서 등록, 가용, 약속, 확인 전을 세고 합이 맞음', () => {
   const c = vehicleCounts(seed.vehicles)
-  assert.equal(c.total, c.agreed + c.unconfirmed)
+  // 협약 확정은 출동 가능 차량 기준: 출동 가능 = 협약 확정 + 미확정 (문서 기준 39 = 28 + 11)
+  assert.equal(c.usable, c.agreed + c.unconfirmed)
+  assert.equal(c.agreed, 28)
+  assert.equal(c.unconfirmed, 11)
   assert.equal(c.usable, c.total - c.fireOff - c.otherOff)
   assert.equal(vehicleSummaryLong(seed.vehicles), `등록 ${c.total}대 중 가용 ${c.usable}대(소방 구급차 ${c.fireOff}대 소방 출동 중 제외), 협약 확정 ${c.agreed}대, 미확정 ${c.unconfirmed}대`)
   assert.equal(vehicleSummaryShort(seed.vehicles), `출동 가능 ${c.usable}대 / 등록 ${c.total}대`)
