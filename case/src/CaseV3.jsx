@@ -23,6 +23,7 @@ import {
 import { AutoScreen } from './Autoplay.jsx';
 import { FirstProblem, SayDo, FiveWhys, RealProblem, Contributors, PartnerMap, Situation, Roles, AsIsToBe, LogicLab, AILab, DispatchFlow, Access, Architecture, Redesign, Impact } from './Backstage.jsx';
 import './backstage.css';
+import { useDeckNav, useDeckMotion, DeckCounter, HeroTeam, Terms, DIAMOND_DECK, Ideate, Mandala, Converge, Different, CoCreate, EvalPlan, EvalResult, EvalAnalysis, DemoChapter, Lessons, Award, TEAM, AIUse, AIFlow, AICheck, PSlide } from './DeckExtra.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -391,10 +392,10 @@ function Interview() {
   );
 }
 
-function Diamond() {
+function Diamond({ d = DIAMOND }) {
   return (
     <section className="con-dd" id="process">
-      <Txt badge={DIAMOND.badge} title={DIAMOND.title} />
+      <Txt badge={d.badge} title={d.title} />
       <div className="dd">
         <svg viewBox="0 0 1200 300" className="dd-svg" aria-hidden="true">
           <path className="dd-shape d1" d="M20 150 L300 20 L580 150 L300 280 Z" />
@@ -402,9 +403,9 @@ function Diamond() {
           <line className="dd-mid" x1="300" y1="20" x2="300" y2="280" />
           <line className="dd-mid" x1="900" y1="20" x2="900" y2="280" />
         </svg>
-        <div className="dd-tags" aria-hidden="true">{DIAMOND.stages.map((st) => <span key={st.id}>{st.en}</span>)}</div>
+        <div className="dd-tags" aria-hidden="true">{d.stages.map((st) => <span key={st.id}>{st.en}</span>)}</div>
         <div className="dd-labels">
-          {DIAMOND.stages.map((st, i) => (
+          {d.stages.map((st, i) => (
             <button key={st.id} type="button" className={`dd-st s${i}`} onClick={() => go(st.id)}>
               <b>{st.en}</b><span>{st.ko}</span><ul className="dd-did">{st.did.map((d) => <li key={d}>{d}</li>)}</ul>
             </button>
@@ -764,14 +765,15 @@ function useScrollEmphasis() {
 
 // 머리 메뉴: 심사위원이 네 단계로 바로 건너가도록 누르면 그 장으로 이동하고 지금 장을 표시한다
 const STAGES = [['discover', 'Discover'], ['define', 'Define'], ['develop', 'Develop'], ['deliver', 'Deliver']];
-function StageNav() {
+function StageNav({ deck = false }) {
+  const STG = deck ? [...STAGES, ['demo', 'Demo'], ['lessons', 'Lessons']] : STAGES;
   const [cur, setCur] = useState('');
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => {
       setShow(window.scrollY > window.innerHeight * 0.6);
       let c = '';
-      STAGES.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) c = id; });
+      STG.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) c = id; });
       setCur(c);
     };
     on(); window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on);
@@ -783,7 +785,7 @@ function StageNav() {
         <img src="/v3/tile.webp" alt="" width="1240" height="1233" />
       </button>
       <span className="sn-stages">
-        {STAGES.map(([id, en], i) => (
+        {STG.map(([id, en], i) => (
           <button key={id} type="button" className={cur === id ? 'cur' : ''} onClick={() => go(id)} aria-current={cur === id ? 'true' : undefined}>
             <em>{String(i + 1).padStart(2, '0')}</em>{en}<i />
           </button>
@@ -798,7 +800,168 @@ function StageNav() {
   );
 }
 
-export default function CaseV3() {
+function Cover({ deck = false }) {
+  return (
+    <section className="con1" id="cover">
+      <div className="hero">
+        <div className="hero-bg" />
+        <img className="h-obj h-tile" src="/v3/tile.webp" alt="" width="1240" height="1233" />
+        <img className="h-obj h-van" src="/v3/obj-van.webp" alt="" width="886" height="583" />
+        <img className="h-obj h-phone" src="/v3/obj-phone.webp" alt="" width="890" height="779" />
+        <div className="hero-txt">
+          <span className="badge">{deck ? '한림대학교 서비스 디자인 2026 최종 발표' : HERO.badge}</span>
+          <h1>{HERO.title}</h1>
+          <p>{HERO.sub}</p>
+          {deck ? <HeroTeam /> : null}
+        </div>
+      </div>
+      <div className="bg-wh" />
+    </section>
+  );
+}
+
+function Overview() {
+  return (
+    <section className="con2" id="overview">
+      <div className="bg"><span /></div>
+      <div className="box-wh">
+        <div className="ov-objs" aria-hidden="true">
+          <img className="image o-tile" src="/v3/tile.webp" alt="" width="1240" height="1233" />
+          <img className="image o-wheel" src="/v3/obj-wheelchair.webp" alt="" width="900" height="796" />
+        </div>
+        <Txt badge={OVERVIEW.badge} title={OVERVIEW.title} sub={OVERVIEW.sub} />
+      </div>
+    </section>
+  );
+}
+
+function Context() {
+  return (
+    <section className="con3" id="context">
+      <div className="bg"><span /></div>
+      <Txt badge={CONTEXT.badge} title={CONTEXT.title} sub={CONTEXT.sub} />
+      <div className="fires item-wrap">
+        {FIRES.map((f) => (
+          <div key={f.y} className="fire item">
+            <p className="fire-y">{f.y}</p><p className="fire-t">{f.t}</p>
+            <div className="fire-n">{f.facts.map((x) => <div key={x.k}><b>{x.n}<em>{x.u}</em></b><span>{x.k}</span></div>)}</div>
+            <p className="fire-src">{f.src}</p>
+          </div>
+        ))}
+      </div>
+      <div className="graph-wrap">
+        <div className="graph">
+          <div className="year">{CONTEXT.rows.map((r, i) => <p key={i} className={i === 1 ? 'now' : ''}><span>{r.time}</span><span>{r.text}</span></p>)}</div>
+          <div className="bar-wrap">
+            {CONTEXT.rows.map((r, i) => (
+              <div key={i} className={`bar${i === 1 ? ' now' : ''}`} style={{ width: `${r.w * 100}%` }}>
+                <span />{i === 1 ? <em className="badg">{CONTEXT.badgeText}</em> : null}
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="src">{CONTEXT.src}</p>
+      </div>
+      {PHOTOS.fires?.length ? (
+        <div className="fire-photos mockup-wrap">
+          {PHOTOS.fires.map((p) => <figure key={p.src} className="image"><div className="ph-in"><img src={p.src} alt={p.t} loading="lazy" /></div><figcaption>{p.t}</figcaption></figure>)}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function Research() {
+  return (
+    <section className="con6" id="research">
+      <div className="bg" /><div className="bg" />
+      <Txt badge={RESEARCH.badge} title={RESEARCH.title} />
+      <div className="content">
+        {[0, 1].map((col) => (
+          <div className="box-wrap" key={col}>
+            {RESEARCH.cards.filter((_, i) => i % 2 === col).map((c) => (
+              <div key={c.who} className="box">
+                <span className="user">{c.who}</span>
+                <p className="title">“{c.q}”</p>
+                <p className="change"><b>반영</b>{c.c}</p>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function DefineMap() {
+  return (
+    <section className="bg-bk con-map dark-map" id="define">
+      <BigWord id="define" />
+      <Txt badge={`02 Define  ${MAP.badge}`} title={MAP.title} sub={[CHAPTER.define.lead]} light />
+      <div className="map-wrap"><StakeholderMap /></div>
+    </section>
+  );
+}
+
+function DeliverCh() {
+  return (
+    <section className="bg-bk ch-mini" id="deliver">
+      <BigWord id="deliver" />
+      <Txt badge="04 Deliver" title={[CHAPTER.deliver.lead]} light />
+    </section>
+  );
+}
+
+function Credits({ deck = false }) {
+  return (
+    <section className="plus" id="credits">
+      <div className="plus-bg" style={PHOTOS.credits ? { backgroundImage: `url(${PHOTOS.credits})` } : undefined} />
+      <div className="plus-in">
+        <img src="/v3/tile.webp" alt="" width="1240" height="1233" className="cr-tile" />
+        <p className="cr-name">{CREDITS.name}</p>
+        <p className="cr-sub">{CREDITS.sub}</p>
+          {deck ? <p className="cr-q">감사합니다. 질문을 받겠습니다.</p> : null}
+        <dl className="cr-list">
+          <div><dt>Team</dt><dd>{deck ? `Team ${TEAM.no} ${TEAM.name}` : CREDITS.team}</dd></div>
+          <div><dt>Members</dt><dd className="cr-team">{CREDITS.people.map((n) => <span key={n}>{n}</span>)}</dd></div>
+          <div><dt>Course</dt><dd>{CREDITS.course}</dd></div>
+        </dl>
+        <div className="cr-links">{CREDITS.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}</div>
+      </div>
+    </section>
+  );
+}
+
+function Promise4({ deck = false }) {
+  return (
+  <section className="bg-bk con7" id={deck ? 'promise' : 'develop'}>
+      {deck ? null : <BigWord id="develop" />}
+      <Txt badge={deck ? 'Develop  통합: 약속 4가지' : '03 Develop  Concept'} title={['산불 발생 전에 맺어 두는', deck ? '약속 4가지를 정했습니다.' : '약속 네 가지를 정했습니다.']} sub={['도우미 동의와 승용차 협약, 거동 변화 보고, 소방 사전 인계를 평소에 정해 둡니다.']} light />
+      <div className="content boxes boxes2">
+        {[[0, 1], [2, 3]].map((col, ci) => (
+          <div className="box-wrap" key={ci}>
+            {col.map((i) => {
+              const b = DEFINE.boxes[i]; const I = DICON[b.icon];
+              return (
+                <div className="box" key={b.eng}>
+                  <div className="box-bg" />
+                  <div className="box-inner">
+                    <div className="box-top"><span className="d-icon"><I size={26} strokeWidth={2} /></span><p className="eng">{b.eng}</p></div>
+                    <div className={`d-img${b.img.includes('def-') ? ' ph' : ''}`}><img src={b.img} alt="" loading="lazy" /></div>
+                    <div className="title-sub"><span>{b.t}</span><span>{b.s}</span></div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function CaseV3({ deck = false }) {
+  if (deck) return <CaseDeck />;
   usePlusXMotion();
   useCountUp();
   useScrollEmphasis();
@@ -806,31 +969,9 @@ export default function CaseV3() {
     <div className="portfolio">
       <StageNav />
 
-      <section className="con1" id="cover">
-        <div className="hero">
-          <div className="hero-bg" />
-          <img className="h-obj h-tile" src="/v3/tile.webp" alt="" width="1240" height="1233" />
-          <img className="h-obj h-van" src="/v3/obj-van.webp" alt="" width="886" height="583" />
-          <img className="h-obj h-phone" src="/v3/obj-phone.webp" alt="" width="890" height="779" />
-          <div className="hero-txt">
-            <span className="badge">{HERO.badge}</span>
-            <h1>{HERO.title}</h1>
-            <p>{HERO.sub}</p>
-          </div>
-        </div>
-        <div className="bg-wh" />
-      </section>
+      <Cover />
 
-      <section className="con2" id="overview">
-        <div className="bg"><span /></div>
-        <div className="box-wh">
-          <div className="ov-objs" aria-hidden="true">
-            <img className="image o-tile" src="/v3/tile.webp" alt="" width="1240" height="1233" />
-            <img className="image o-wheel" src="/v3/obj-wheelchair.webp" alt="" width="900" height="796" />
-          </div>
-          <Txt badge={OVERVIEW.badge} title={OVERVIEW.title} sub={OVERVIEW.sub} />
-        </div>
-      </section>
+      <Overview />
 
       <Showcase v="brand" />
 
@@ -840,66 +981,16 @@ export default function CaseV3() {
       <Chapter id="discover" photo={PHOTOS.chapter1} />
       <FirstProblem />
 
-      <section className="con3" id="context">
-        <div className="bg"><span /></div>
-        <Txt badge={CONTEXT.badge} title={CONTEXT.title} sub={CONTEXT.sub} />
-        <div className="fires item-wrap">
-          {FIRES.map((f) => (
-            <div key={f.y} className="fire item">
-              <p className="fire-y">{f.y}</p><p className="fire-t">{f.t}</p>
-              <div className="fire-n">{f.facts.map((x) => <div key={x.k}><b>{x.n}<em>{x.u}</em></b><span>{x.k}</span></div>)}</div>
-              <p className="fire-src">{f.src}</p>
-            </div>
-          ))}
-        </div>
-        <div className="graph-wrap">
-          <div className="graph">
-            <div className="year">{CONTEXT.rows.map((r, i) => <p key={i} className={i === 1 ? 'now' : ''}><span>{r.time}</span><span>{r.text}</span></p>)}</div>
-            <div className="bar-wrap">
-              {CONTEXT.rows.map((r, i) => (
-                <div key={i} className={`bar${i === 1 ? ' now' : ''}`} style={{ width: `${r.w * 100}%` }}>
-                  <span />{i === 1 ? <em className="badg">{CONTEXT.badgeText}</em> : null}
-                </div>
-              ))}
-            </div>
-          </div>
-          <p className="src">{CONTEXT.src}</p>
-        </div>
-        {PHOTOS.fires?.length ? (
-          <div className="fire-photos mockup-wrap">
-            {PHOTOS.fires.map((p) => <figure key={p.src} className="image"><div className="ph-in"><img src={p.src} alt={p.t} loading="lazy" /></div><figcaption>{p.t}</figcaption></figure>)}
-          </div>
-        ) : null}
-      </section>
+      <Context />
 
       <Situation />
 
       <Interview />
 
-      <section className="con6" id="research">
-        <div className="bg" /><div className="bg" />
-        <Txt badge={RESEARCH.badge} title={RESEARCH.title} />
-        <div className="content">
-          {[0, 1].map((col) => (
-            <div className="box-wrap" key={col}>
-              {RESEARCH.cards.filter((_, i) => i % 2 === col).map((c) => (
-                <div key={c.who} className="box">
-                  <span className="user">{c.who}</span>
-                  <p className="title">“{c.q}”</p>
-                  <p className="change"><b>반영</b>{c.c}</p>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
+      <Research />
 
       {/* 02 Define */}
-      <section className="bg-bk con-map dark-map" id="define">
-        <BigWord id="define" />
-        <Txt badge={`02 Define  ${MAP.badge}`} title={MAP.title} sub={[CHAPTER.define.lead]} light />
-        <div className="map-wrap"><StakeholderMap /></div>
-      </section>
+      <DefineMap />
 
       <SayDo />
       <FiveWhys />
@@ -909,29 +1000,7 @@ export default function CaseV3() {
       <Roles />
 
       {/* 03 Develop */}
-      <section className="bg-bk con7" id="develop">
-        <BigWord id="develop" />
-        <Txt badge="03 Develop  Concept" title={['산불 발생 전에 맺어 두는', '약속 네 가지를 정했습니다.']} sub={['도우미 동의와 승용차 협약, 거동 변화 보고, 소방 사전 인계를 평소에 정해 둡니다.']} light />
-        <div className="content boxes boxes2">
-          {[[0, 1], [2, 3]].map((col, ci) => (
-            <div className="box-wrap" key={ci}>
-              {col.map((i) => {
-                const b = DEFINE.boxes[i]; const I = DICON[b.icon];
-                return (
-                  <div className="box" key={b.eng}>
-                    <div className="box-bg" />
-                    <div className="box-inner">
-                      <div className="box-top"><span className="d-icon"><I size={26} strokeWidth={2} /></span><p className="eng">{b.eng}</p></div>
-                      <div className={`d-img${b.img.includes('def-') ? ' ph' : ''}`}><img src={b.img} alt="" loading="lazy" /></div>
-                      <div className="title-sub"><span>{b.t}</span><span>{b.s}</span></div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </section>
+      {deck ? null : <Promise4 />}
 
       {SCREENS.slice(0, 1).map((sc) => <ScreenSection key={sc.id} sc={sc} first />)}
       <Showcase v="line" />
@@ -949,29 +1018,81 @@ export default function CaseV3() {
       <DesignSystem />
 
       {/* 04 Deliver */}
-      <section className="bg-bk ch-mini" id="deliver">
-        <BigWord id="deliver" />
-        <Txt badge="04 Deliver" title={[CHAPTER.deliver.lead]} light />
-      </section>
+      <DeliverCh />
 
       <Network />
       <Contributors />
       <Impact />
 
-      <section className="plus" id="credits">
-        <div className="plus-bg" style={PHOTOS.credits ? { backgroundImage: `url(${PHOTOS.credits})` } : undefined} />
-        <div className="plus-in">
-          <img src="/v3/tile.webp" alt="" width="1240" height="1233" className="cr-tile" />
-          <p className="cr-name">{CREDITS.name}</p>
-          <p className="cr-sub">{CREDITS.sub}</p>
-          <dl className="cr-list">
-            <div><dt>Team</dt><dd>{CREDITS.team}</dd></div>
-            <div><dt>Members</dt><dd className="cr-team">{CREDITS.people.map((n) => <span key={n}>{n}</span>)}</dd></div>
-            <div><dt>Course</dt><dd>{CREDITS.course}</dd></div>
-          </dl>
-          <div className="cr-links">{CREDITS.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}</div>
-        </div>
-      </section>
+      <Credits />
+    </div>
+  );
+}
+
+// 최종 발표 넘김 화면. 교수님 공지 양식(타이틀, 주제 소개, DD 단계별 과업, 시연)과 강의계획서 8칸 순서로 케이스 스터디 장을 다시 놓는다
+function CaseDeck() {
+  usePlusXMotion();
+  useCountUp();
+  useScrollEmphasis();
+  useDeckMotion();
+  const pos = useDeckNav();
+  return (
+    <div className="portfolio">
+      <StageNav deck />
+      <DeckCounter pos={pos} />
+
+      {/* Title */}
+      <Cover deck />
+      {/* 주제 소개 */}
+      <Overview />
+      <PSlide tag="주제 소개 먼저 알아 둘 말" id="terms" />
+      <Diamond d={DIAMOND_DECK} />
+
+      {/* 01 Discover */}
+      <Chapter id="discover" photo={PHOTOS.chapter1} />
+      <Context />
+      <Interview />
+      <PSlide tag="Discover 사용자 조사" id="research" />
+      <PSlide tag="Discover 인사이트" id="saydo" />
+
+      {/* 02 Define */}
+      <DefineMap />
+      <PSlide tag="Define 5 Whys" id="whys" />
+      <PSlide tag="Define 진짜 문제" id="problem" />
+      <PSlide tag="Define POV와 HMW" id="hmw" />
+
+      {/* 03 Develop: 발산과 수렴, 통합, 청사진, 공동창의, AI */}
+      <Ideate />
+      <PSlide tag="Develop 발산: 만다라트" id="mandala" />
+      <PSlide tag="Develop 수렴: 바꾼 아이디어" id="converge" />
+      <Promise4 deck />
+      <PSlide tag="Develop 서비스 청사진 As-Is" id="bp-asis" />
+      <PSlide tag="Develop 서비스 청사진 To-Be" id="bp-tobe" />
+      <PSlide tag="Develop 가시선 다시 긋기" id="bp-line" />
+      <PSlide tag="Develop 기존 방식과 다른 점" id="different" />
+      <PSlide tag="Develop 공동창의" id="cocreate" />
+      <PSlide tag="Develop AI 적용" id="ai-use" />
+      <PSlide tag="Develop AI 처리 순서" id="ai-flow" />
+      <PSlide tag="Develop AI 검증" id="ai-check" />
+
+      {/* 04 Deliver: 사용성 평가 */}
+      <DeliverCh />
+      <PSlide tag="Deliver 계획" id="eval-plan" />
+      <PSlide tag="Deliver 수행과 결과" id="eval-result" />
+      <PSlide tag="Deliver 결과 분석" id="eval-analysis" />
+
+      {/* 05 시연 */}
+      <DemoChapter />
+      {SCREENS.slice(0, 1).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
+      <Showcase v="line" />
+      {SCREENS.slice(1, 4).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
+      <ShortageScrub />
+      {SCREENS.slice(4).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
+
+      {/* 06 Lessons Learned */}
+      <Lessons />
+      <Award />
+      <Credits deck />
     </div>
   );
 }

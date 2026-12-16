@@ -11,7 +11,7 @@
   --s1: 16px; --s2: 32px; --s3: 64px; --s4: 128px;
   --side: 160px; --top: 120px;
 }
-html, body { margin: 0; height: 100%; overflow: hidden; background: var(--k); }
+html:has(.p-stage), html:has(.p-stage) body { margin: 0; height: 100%; overflow: hidden; background: var(--k); }
 .p-stage { position: fixed; inset: 0; background: var(--k); }
 .p-stage, .p-stage * { box-sizing: border-box; font-family: 'Pretendard GOV Variable', 'Pretendard GOV', Pretendard, -apple-system, sans-serif; letter-spacing: -0.02em; word-break: keep-all; }
 .p-slide { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; background: var(--w); color: var(--k); overflow: hidden; transform-origin: 50% 50%; animation: p-in 360ms cubic-bezier(0.215, 0.61, 0.355, 1); }

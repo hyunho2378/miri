@@ -587,7 +587,7 @@ add(7, () => (
       <Table sm widths={['30%', '70%']} rows={[
         ['대회', '2026 AI 디지털 기반 사회문제 해결 챌린지'],
         ['본선 발표', '2026. 12. 2.'],
-        ['시상', '2026 민관협력 위기대응 프로젝트 성과공유회'],
+        ['시상', '2026. 12. 15. 민관협력 위기대응 프로젝트 성과공유회'],
         ['수상', 'Team 5 오아시스 대표 주현호'],
       ]} />
     </div>
@@ -614,6 +614,11 @@ add(7, () => (
 ), { dark: true });
 
 
+
+// 넘김형 케이스 스터디 화면에서 장 하나를 꺼내 쓸 때 머리 태그로 찾는다
+export const findSlide = (tag) => S.find((x) => {
+  try { const el = x.render(); const kids = [].concat(el?.props?.children || []); return kids.some((k) => k?.props?.tag === tag); } catch (e) { return false; }
+});
 
 // ───── 화면 틀 ─────
 export default function Present() {

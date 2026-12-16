@@ -1,0 +1,160 @@
+/* 발표 넘김 모드. 스크롤은 화살표와 휠 한 번에 한 칸씩만 움직이고, 화면 틀은 케이스 스터디 값을 그대로 쓴다 */
+html.deck, html.deck body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+html.deck body { height: auto; }
+html.deck { scroll-behavior: auto; }
+/* 장마다 한 화면을 채우고 내용은 위아래 가운데. 다음 장 머리가 아래에 걸쳐 보이지 않게 한다 */
+html.deck .portfolio > section:not(.con1) { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+html.deck .portfolio > section.con1 .bg-wh { display: none; }
+
+.dk-count { position: fixed; z-index: 70; right: 28px; bottom: 22px; font-size: 14px; font-weight: 700; color: #111; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
+.dk-count b { color: var(--blue); }
+
+/* 표지 팀 정보 */
+.dk-team { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 28px; font-size: clamp(20px, 1.4vw, 26px); font-weight: 700; color: #111; }
+.dk-team b { color: var(--blue); font-weight: 800; margin-right: 6px; }
+
+/* 추가 장: 한 화면에 들어오게 위아래 여백을 같게 */
+.dk-sec { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--padR) 110px var(--pad) !important; }
+.dk-sec .txt-wrap, .dk-chapter .txt-wrap { text-align: center; margin: 0 auto 44px; }
+.dk-sec .txt-title, .dk-chapter .txt-title { text-wrap: balance; margin-left: auto; margin-right: auto; }
+.dk-word > *:not(.bigword), .dk-chapter > *:not(.bigword) { position: relative; z-index: 1; }
+.dk-sec .src { text-align: center; }
+.dk-blue { color: var(--blue); }
+
+/* 칸마다 선이 있는 표 */
+.dk-tb { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; font-size: var(--fs-sub); line-height: 1.55; word-break: keep-all; }
+.dk-tb + .dk-tb { margin-top: 24px; }
+.dk-tb th, .dk-tb td { border: 1px solid #111; padding: 16px 18px; text-align: center; vertical-align: middle; text-wrap: balance; }
+.dk-tb thead th { color: var(--blue); font-weight: 800; font-size: var(--fs-label); background: #fff; }
+.dk-tb tbody th { font-weight: 800; color: #111; }
+.dk-tb.sm { font-size: var(--fs-body); }
+.dk-tb.sm th, .dk-tb.sm td { padding: 13px 14px; }
+.bg-bk .dk-tb { background: transparent; color: #fff; }
+.bg-bk .dk-tb th, .bg-bk .dk-tb td { border-color: rgba(255,255,255,.55); }
+.bg-bk .dk-tb tbody th { color: #fff; }
+
+/* 기법 흐름 7단계 */
+.dk-flow { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid rgba(255,255,255,.55); }
+.dk-flow li { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 12px 32px; text-align: center; color: #fff; word-break: keep-all; text-wrap: balance; }
+.dk-flow li + li { border-left: 1px solid rgba(255,255,255,.55); }
+.dk-flow em { font-style: normal; font-size: var(--fs-label); font-weight: 800; color: var(--blue); }
+.dk-flow b { font-size: var(--fs-card); font-weight: 800; }
+.dk-flow span { font-size: var(--fs-body); line-height: 1.5; color: #fff; }
+
+/* 만다라트 */
+.dk-manda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.dk-manda-h { text-align: center; font-size: var(--fs-label); font-weight: 800; color: var(--blue); margin-bottom: 12px; }
+.dk-manda-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; border-top: 1px solid #111; border-left: 1px solid #111; background: #fff; }
+.dk-manda-grid span { display: flex; align-items: center; justify-content: center; min-height: 96px; padding: 10px; border-right: 1px solid #111; border-bottom: 1px solid #111; text-align: center; font-size: var(--fs-body); font-weight: 600; line-height: 1.4; word-break: keep-all; text-wrap: balance; }
+.dk-manda-grid span.c { background: var(--blue); color: #fff; font-weight: 800; }
+
+/* 사용성 평가 결과 */
+.dk-ev { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 64px; align-items: center; }
+.dk-num { display: grid; gap: 28px; text-align: center; }
+.dk-num b { display: block; font-size: clamp(48px, 4vw, 76px); font-weight: 800; letter-spacing: -0.04em; color: var(--blue); line-height: 1; font-variant-numeric: tabular-nums; }
+.dk-num span { display: block; margin-top: 8px; font-size: var(--fs-body); font-weight: 700; }
+.dk-score { display: grid; gap: 11px; }
+.dk-score > div { display: grid; grid-template-columns: 290px 1fr 44px; gap: 16px; align-items: center; font-size: var(--fs-body); font-weight: 600; }
+.dk-score i { position: relative; height: 12px; background: #fff; border: 1px solid #111; }
+.dk-score i b { position: absolute; left: 0; top: 0; bottom: 0; background: #111; transform-origin: left; }
+.dk-score .hi i b { background: var(--blue); }
+.dk-score .hi em, .dk-score .hi span { color: var(--blue); font-weight: 800; }
+.dk-score em { font-style: normal; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* 시연 장 */
+.dk-chapter { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.dk-links { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(255,255,255,.55); max-width: 1200px; width: 100%; margin: 0 auto; }
+.dk-links a { display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 34px 16px; color: #fff; text-align: center; transition: background-color 200ms var(--ease); }
+.dk-links a + a { border-left: 1px solid rgba(255,255,255,.55); }
+.dk-links a:hover { background: var(--blue); }
+.dk-links b { font-size: var(--fs-card); font-weight: 800; }
+.dk-links span { font-size: var(--fs-body); }
+
+/* 수상 */
+.dk-award { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; align-items: center; }
+.dk-award .txt-wrap { margin-bottom: 32px; }
+.dk-award-ph { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dk-award-ph img { width: 100%; aspect-ratio: 3 / 4.4; object-fit: cover; border-radius: 16px; }
+
+/* 마지막 장 질문 받기 */
+.cr-q { margin-top: 18px; font-size: var(--t-card); font-weight: 700; color: #fff; }
+
+/* ───── 발표 모드 공통 규칙: 케이스 스터디 장을 한 가지 틀로 맞춘다 ─────
+   제목은 가운데, 줄 길이 고르게, 좌우 여백 같게. 그림자와 그라데이션은 쓰지 않는다 */
+html.deck, html.deck body, html.deck .portfolio { background: #fff; }
+html.deck *, html.deck *::before, html.deck *::after { box-shadow: none !important; text-shadow: none !important; }
+html.deck .hero-bg { background: #fff; }
+html.deck .portfolio > section:not(.con1):not(.ch-insight):not(.plus) { padding-left: 8% !important; padding-right: 8% !important; padding-top: 110px !important; padding-bottom: 100px !important; }
+html.deck .portfolio > section > .txt-wrap,
+html.deck .portfolio > section > .scr-head > .txt-wrap,
+html.deck .portfolio > section .dk-head { text-align: center; margin-left: auto !important; margin-right: auto !important; padding-left: 0 !important; padding-right: 0 !important; max-width: 1400px; }
+html.deck .portfolio > section > .txt-wrap .txt-title,
+html.deck .portfolio > section > .scr-head .txt-title { text-wrap: balance; margin-left: auto; margin-right: auto; }
+html.deck .portfolio > section > .txt-wrap .sub,
+html.deck .portfolio > section > .scr-head .sub { margin-left: auto; margin-right: auto; max-width: 52em; text-wrap: balance; }
+html.deck .portfolio > section > .txt-wrap { margin-bottom: 44px; }
+html.deck .con-scr .scr-head { padding: 0 !important; margin-bottom: 36px; }
+html.deck .con-scr .auto { max-width: 1680px; margin: 0 auto; }
+html.deck .dg-sub-h, html.deck .dg-cap { justify-content: center; text-align: center; }
+html.deck p, html.deck span, html.deck li, html.deck b { text-wrap: pretty; }
+/* 반투명 흰 카드 면은 흰 바탕과 같게 두고 선으로만 나눈다 */
+html.deck .dg-blk, html.deck .rp-card, html.deck .lg2-rule, html.deck .lg2-out, html.deck .lg2-ci, html.deck .fire-n div, html.deck .ct-c, html.deck #roles .role-g, html.deck .bp2-ic, html.deck .pp2-art { background: #fff !important; border: 1px solid #111 !important; border-radius: 0 !important; }
+html.deck .bigword { color: rgba(0,0,0,.05); }
+html.deck .bg-bk .bigword { color: rgba(255,255,255,.07); }
+
+/* 발표 글자 크기: 강의실 화면에서 읽히도록 케이스 스터디 단계를 한 칸씩 올린다 */
+html.deck { --t-title: 46px; --fs-label: 17px; --t-label: 17px; --fs-body: 20px; --t-body: 20px; --fs-sub: 22px; --fs-card: 24px; --t-card: 24px; --fs-h3: 28px; }
+html.deck .badge { font-size: 18px !important; margin-bottom: 18px; }
+html.deck .txt-title { font-size: 46px !important; line-height: 1.32; }
+html.deck .hero-txt h1 { font-size: 120px; }
+html.deck .dk-team { font-size: 30px; margin-top: 34px; }
+html.deck .dk-tb { font-size: 22px; }
+html.deck .dk-tb.sm { font-size: 19px; }
+html.deck .dk-tb thead th { font-size: 18px; }
+
+/* 처리 순서(밝은 장) */
+.dk-flow.light { border-color: #111; }
+.dk-flow.light li { color: #111; }
+.dk-flow.light li + li { border-left-color: #111; }
+.dk-flow.light span { color: #111; }
+.dk-flow.light li.on { background: var(--blue); color: #fff; }
+.dk-flow.light li.on em, .dk-flow.light li.on span { color: #fff; }
+.dk-num.four { grid-template-columns: repeat(4, 1fr); margin-bottom: 44px; }
+.dk-num em { display: block; margin-top: 6px; font-style: normal; font-size: 17px; color: #111; }
+
+/* 시연 화면: 제목 아래 화면을 크게 가운데 */
+html.deck .con-scr .auto { grid-template-columns: minmax(0, 0.9fr) minmax(0, 3fr) minmax(0, 0.9fr) !important; gap: 0 40px !important; max-width: 1760px; }
+html.deck .con-scr.phone-row .auto { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr) !important; }
+html.deck .con-scr .auto-stage { max-height: 680px; }
+html.deck .con-scr .auto-notes b { font-size: 20px; }
+html.deck .con-scr .auto-notes p { font-size: 18px; line-height: 1.5; }
+html.deck .con-scr.phone-row .auto-stage { max-height: none; width: 340px; justify-self: center; }
+
+/* 한 화면 넘치는 장 줄이기 */
+html.deck .portfolio > section:not(.con1):not(.ch-insight):not(.plus) { padding-top: 96px !important; padding-bottom: 72px !important; }
+html.deck .portfolio > section > .txt-wrap { margin-bottom: 36px; }
+html.deck .con-dd .dd-svg { max-height: 300px; width: auto; margin: 0 auto; display: block; }
+html.deck .con-dd .dd { max-width: 1500px; margin: 0 auto; }
+html.deck #context .fire-photos { display: none; }
+html.deck .dark-map .map-wrap { max-width: 1240px; margin-left: auto; margin-right: auto; }
+
+/* 끼운 슬라이드형 장: 화면 한가운데 1920x1080 틀 */
+.dk-ps { position: relative; height: 100vh; min-height: 0 !important; overflow: hidden; background: #fff; padding: 0 !important; display: block !important; }
+.dk-ps.bg-bk { background: #000; }
+.dk-embed { animation: none !important; }
+html.deck .dark-map .map-wrap { width: 100%; max-width: 1500px; padding: 28px 40px; border-radius: 0; }
+html.deck .iv2-word { margin-bottom: 40px; font-size: 130px; }
+html.deck #context .fires { display: none; }
+html.deck #context .graph-wrap { max-width: 1500px; width: 100%; margin: 0 auto; }
+/* 구간 장(검은 바탕)의 글자를 슬라이드형 장과 같은 단계로 */
+html.deck :is(#develop, #lessons, #demo) .txt-title { font-size: 56px !important; }
+html.deck :is(#develop, #lessons, #demo) .badge { font-size: 20px !important; }
+html.deck .dk-flow b { font-size: 28px; } html.deck .dk-flow span { font-size: 21px; }
+html.deck .dk-links b { font-size: 30px; } html.deck .dk-links span { font-size: 21px; }
+html.deck #lessons .dk-tb { font-size: 23px; }
+html.deck #award .txt-title { font-size: 50px !important; } html.deck #award .dk-tb { font-size: 22px; }
+html.deck #shortage { min-height: 100vh !important; align-content: center; }
+.dk-embed, .dk-embed * { box-sizing: border-box; font-family: 'Pretendard GOV Variable', 'Pretendard GOV', 'Pretendard Std', Pretendard, -apple-system, sans-serif; letter-spacing: -0.02em; word-break: keep-all; }
+.dk-embed { --k: #000; --w: #fff; --b: #1E6EF4; --r: #D92D20; --f-hero: 160px; --f-title: 56px; --f-card: 30px; --f-body: 24px; --f-label: 20px; --s1: 16px; --s2: 32px; --s3: 64px; --s4: 128px; --side: 160px; --top: 120px; }
+.dk-embed .p-tag { color: #1E6EF4 !important; }
+.dk-embed .p-blue { color: #1E6EF4; }
