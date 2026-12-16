@@ -23,6 +23,7 @@ import {
 import { AutoScreen } from './Autoplay.jsx';
 import { FirstProblem, SayDo, FiveWhys, RealProblem, Contributors, PartnerMap, Situation, Roles, AsIsToBe, LogicLab, AILab, DispatchFlow, Access, Architecture, Redesign, Impact } from './Backstage.jsx';
 import './backstage.css';
+import * as D23 from './Deck23.jsx';
 import { useDeckNav, useDeckMotion, DeckCounter, HeroTeam, Terms, DIAMOND_DECK, Ideate, Mandala, Converge, Different, CoCreate, EvalPlan, EvalResult, EvalAnalysis, DemoChapter, Lessons, Award, TEAM, AIUse, AIFlow, AICheck, PSlide } from './DeckExtra.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -766,7 +767,7 @@ function useScrollEmphasis() {
 // 머리 메뉴: 심사위원이 네 단계로 바로 건너가도록 누르면 그 장으로 이동하고 지금 장을 표시한다
 const STAGES = [['discover', 'Discover'], ['define', 'Define'], ['develop', 'Develop'], ['deliver', 'Deliver']];
 function StageNav({ deck = false }) {
-  const STG = deck ? [...STAGES, ['demo', 'Demo'], ['lessons', 'Lessons']] : STAGES;
+  const STG = deck ? [...STAGES, ['demo-ch', 'Demo'], ['lessons-ch', 'Lessons']] : STAGES;
   const [cur, setCur] = useState('');
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -1029,70 +1030,98 @@ export default function CaseV3({ deck = false }) {
   );
 }
 
-// 최종 발표 넘김 화면. 교수님 공지 양식(타이틀, 주제 소개, DD 단계별 과업, 시연)과 강의계획서 8칸 순서로 케이스 스터디 장을 다시 놓는다
+// 최종 발표 넘김 화면. 교수님 공지 양식(타이틀, 주제 소개, DD 단계별 과업, 시연)과 강의계획서 8칸 순서.
+// 디자인은 본선 발표 덱(v23)을 따른 Deck23 장을 쓰고, 지도와 계산, 시연 화면은 케이스 스터디의 움직이는 부품을 그대로 넣는다
+function MapV() {
+  return (
+    <D23.V id="define-map">
+      <D23.VHead eye="Define 이해관계자 지도" title="주민 1명을 옮기려면 여러 기관이 움직여야 하지만, 기관 사이를 잇는 약속이 없습니다." sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
+      <div className="v-card v-map v-gap v-in"><StakeholderMap /></div>
+    </D23.V>
+  );
+}
+function CalcV() {
+  const [cars, setCars] = useState(0); const [user, setUser] = useState(false); const [vis, setVis] = useState(false);
+  useEffect(() => { const el = document.getElementById('shortage'); const io = new IntersectionObserver(([e]) => setVis(e.intersectionRatio > 0.5), { threshold: [0, 0.5] }); if (el) io.observe(el); return () => io.disconnect(); }, []);
+  useEffect(() => {
+    if (!vis || user || reduced()) return undefined;
+    let n = 0; let hold = 0;
+    const id = setInterval(() => { if (n < 20) { n += 1; setCars(n); return; } hold += 1; if (hold > 8) { n = 0; hold = 0; setCars(0); } }, 320);
+    return () => clearInterval(id);
+  }, [vis, user]);
+  return (
+      <D23.V id="shortage">
+        <D23.VHead eye="시연 부족분 계산" title="승용차 20대를 평소에 협약해 둘 경우 이동 불가 인원은 0명이 됩니다." sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
+        <div className="v-calc v-gap">
+          <div className="v-stack">
+            <div className="v-card v-in"><p className="v-lab">계산식</p><b className="v-k">차량 수 × 회차 수 × 정원 = 이동 가능 인원</b><p className="v-v">회차 수는 쓸 수 있는 시간을 왕복 시간으로 나눈 값입니다.</p></div>
+            <div className="v-card v-in"><p className="v-lab">동해 기준</p><b className="v-k">대상 848명, 지금 차량 39대로 이동 불가 291명</b><p className="v-v">대피 구역 12개 마을의 재가 요양 주민을 공개 통계로 추정한 숫자입니다.</p></div>
+          </div>
+          <div className="v-card v-in"><ShortageCalc value={cars} onChange={(v) => { setUser(true); setCars(v); }} /></div>
+        </div>
+      </D23.V>
+  );
+}
+
 function CaseDeck() {
   usePlusXMotion();
   useCountUp();
   useScrollEmphasis();
-  useDeckMotion();
+  D23.useV23Motion();
   const pos = useDeckNav();
   return (
     <div className="portfolio">
       <StageNav deck />
       <DeckCounter pos={pos} />
 
-      {/* Title */}
-      <Cover deck />
-      {/* 주제 소개 */}
-      <Overview />
-      <PSlide tag="주제 소개 먼저 알아 둘 말" id="terms" />
-      <Diamond d={DIAMOND_DECK} />
+      {/* Title, 주제 소개 */}
+      <D23.Cover />
+      <D23.Topic />
+      <D23.Terms />
+      <D23.DD />
 
       {/* 01 Discover */}
-      <Chapter id="discover" photo={PHOTOS.chapter1} />
-      <Context />
-      <Interview />
-      <PSlide tag="Discover 사용자 조사" id="research" />
-      <PSlide tag="Discover 인사이트" id="saydo" />
+      <D23.Chapter id="discover" n="01" en="Discover" ko="발견" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 현장부터 확인했습니다." />
+      <D23.Fire />
+      <D23.NowSystem />
+      <D23.Research />
+      <D23.SayDo />
 
       {/* 02 Define */}
-      <DefineMap />
-      <PSlide tag="Define 5 Whys" id="whys" />
-      <PSlide tag="Define 진짜 문제" id="problem" />
-      <PSlide tag="Define POV와 HMW" id="hmw" />
+      <D23.Chapter id="define" n="02" en="Define" ko="정의" lead="현장에서 들은 말과 실제 기록이 달랐습니다. 그 차이가 생기는 원인을 찾았습니다." />
+      <MapV />
+      <D23.Whys />
+      <D23.Real />
+      <D23.Hmw />
 
-      {/* 03 Develop: 발산과 수렴, 통합, 청사진, 공동창의, AI */}
-      <Ideate />
-      <PSlide tag="Develop 발산: 만다라트" id="mandala" />
-      <PSlide tag="Develop 수렴: 바꾼 아이디어" id="converge" />
-      <Promise4 deck />
-      <PSlide tag="Develop 서비스 청사진 As-Is" id="bp-asis" />
-      <PSlide tag="Develop 서비스 청사진 To-Be" id="bp-tobe" />
-      <PSlide tag="Develop 가시선 다시 긋기" id="bp-line" />
-      <PSlide tag="Develop 기존 방식과 다른 점" id="different" />
-      <PSlide tag="Develop 공동창의" id="cocreate" />
-      <PSlide tag="Develop AI 적용" id="ai-use" />
-      <PSlide tag="Develop AI 처리 순서" id="ai-flow" />
-      <PSlide tag="Develop AI 검증" id="ai-check" />
+      {/* 03 Develop */}
+      <D23.Chapter id="develop" n="03" en="Develop" ko="발상과 시제품" lead="진짜 문제는 도와줄 사람과 차가 그날 올지 모른다는 점이었습니다. 그날 올지 미리 확인하는 방법을 찾았습니다." />
+      <D23.Method />
+      <D23.Manda />
+      <D23.Converge />
+      <D23.Promise4 />
+      <D23.Blueprint />
+      <D23.Different />
+      <D23.CoCreate />
+      <D23.AI />
+      <D23.AICheck />
 
-      {/* 04 Deliver: 사용성 평가 */}
-      <DeliverCh />
-      <PSlide tag="Deliver 계획" id="eval-plan" />
-      <PSlide tag="Deliver 수행과 결과" id="eval-result" />
-      <PSlide tag="Deliver 결과 분석" id="eval-analysis" />
+      {/* 04 Deliver */}
+      <D23.Chapter id="deliver" n="04" en="Deliver" ko="사용성 평가" lead="만든 서비스가 실제 업무에 쓰일 수 있는지 담당자와 전문가에게 직접 시험했습니다." />
+      <D23.EvalPlan />
+      <D23.EvalResult />
+      <D23.EvalAnalysis />
 
       {/* 05 시연 */}
-      <DemoChapter />
-      {SCREENS.slice(0, 1).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
-      <Showcase v="line" />
-      {SCREENS.slice(1, 4).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
-      <ShortageScrub />
-      {SCREENS.slice(4).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
+      <D23.Chapter id="demo-ch" n="05" en="Demo" ko="최종 결과물 시연" lead="평가에서 쓴 흐름 그대로 실제 서비스를 보여 드립니다." />
+      <D23.Demo />
+      {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
+      <CalcV />
 
       {/* 06 Lessons Learned */}
-      <Lessons />
-      <Award />
-      <Credits deck />
+      <D23.Chapter id="lessons-ch" n="06" en="Lessons Learned" ko="배운 점" lead="과정에서 찾은 발견점과 결과를 정리합니다." />
+      <D23.Lessons />
+      <D23.Award />
     </div>
   );
 }
