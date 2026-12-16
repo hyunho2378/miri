@@ -1076,25 +1076,24 @@ function CaseDeck() {
       {/* Title, 주제 소개 */}
       <D23.Cover />
       <D23.Topic />
-      <D23.Terms />
       <D23.DD />
 
       {/* 01 Discover */}
-      <D23.Chapter id="discover" n="01" en="Discover" ko="발견" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 현장부터 확인했습니다." />
+      <D23.Chapter id="discover" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" ko="발견" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 현장부터 확인했습니다." />
       <D23.Fire />
       <D23.NowSystem />
       <D23.Research />
       <D23.SayDo />
 
       {/* 02 Define */}
-      <D23.Chapter id="define" n="02" en="Define" ko="정의" lead="현장에서 들은 말과 실제 기록이 달랐습니다. 그 차이가 생기는 원인을 찾았습니다." />
+      <D23.Chapter id="define" photo="/v3/real/mukho-hill.webp" n="02" en="Define" ko="정의" lead="현장에서 들은 말과 실제 기록이 달랐습니다. 그 차이가 생기는 원인을 찾았습니다." />
       <MapV />
       <D23.Whys />
       <D23.Real />
       <D23.Hmw />
 
       {/* 03 Develop */}
-      <D23.Chapter id="develop" n="03" en="Develop" ko="발상과 시제품" lead="진짜 문제는 도와줄 사람과 차가 그날 올지 모른다는 점이었습니다. 그날 올지 미리 확인하는 방법을 찾았습니다." />
+      <D23.Chapter id="develop" photo="/v3/photo-bang.webp" n="03" en="Develop" ko="발상과 시제품" lead="진짜 문제는 도와줄 사람과 차가 그날 올지 모른다는 점이었습니다. 그날 올지 미리 확인하는 방법을 찾았습니다." />
       <D23.Method />
       <D23.Manda />
       <D23.Converge />
@@ -1106,19 +1105,19 @@ function CaseDeck() {
       <D23.AICheck />
 
       {/* 04 Deliver */}
-      <D23.Chapter id="deliver" n="04" en="Deliver" ko="사용성 평가" lead="만든 서비스가 실제 업무에 쓰일 수 있는지 담당자와 전문가에게 직접 시험했습니다." />
+      <D23.Chapter id="deliver" photo="/v3/photo-yoo.webp" n="04" en="Deliver" ko="사용성 평가" lead="만든 서비스가 실제 업무에 쓰일 수 있는지 담당자와 전문가에게 직접 시험했습니다." />
       <D23.EvalPlan />
       <D23.EvalResult />
       <D23.EvalAnalysis />
 
       {/* 05 시연 */}
-      <D23.Chapter id="demo-ch" n="05" en="Demo" ko="최종 결과물 시연" lead="평가에서 쓴 흐름 그대로 실제 서비스를 보여 드립니다." />
+      <D23.Chapter id="demo-ch" photo="/v3/mock-desk.webp" n="05" en="Demo" ko="최종 결과물 시연" lead="평가에서 쓴 흐름 그대로 실제 서비스를 보여 드립니다." />
       <D23.Demo />
       {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
       <CalcV />
 
       {/* 06 Lessons Learned */}
-      <D23.Chapter id="lessons-ch" n="06" en="Lessons Learned" ko="배운 점" lead="과정에서 찾은 발견점과 결과를 정리합니다." />
+      <D23.Chapter id="lessons-ch" photo="/v3/award/award-stand.jpg" n="06" en="Lessons Learned" ko="배운 점" lead="과정에서 찾은 발견점과 결과를 정리합니다." />
       <D23.Lessons />
       <D23.Award />
     </div>

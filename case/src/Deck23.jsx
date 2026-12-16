@@ -22,7 +22,8 @@ export function V({ id, dark = false, children }) {
   const k = useFit();
   return (
     <section className={`v-sec${dark ? ' dark' : ''}`} id={id}>
-      <div className="v-canvas" style={{ transform: `translate(-50%, -50%) scale(${k})` }}>{children}</div>
+      {dark ? children[0] : null}
+      <div className="v-canvas" style={{ transform: `translate(-50%, -50%) scale(${k})` }}>{dark ? children.slice(1) : children}</div>
     </section>
   );
 }
@@ -152,8 +153,9 @@ export const DD = () => (
 );
 
 // ───── 구간 표지 ─────
-export const Chapter = ({ id, n, en, ko, lead }) => (
-  <V id={id}>
+export const Chapter = ({ id, n, en, ko, lead, photo }) => (
+  <V id={id} dark>
+    {photo ? <div className="v-ch-ph" style={{ backgroundImage: `url(${photo})` }} aria-hidden="true" /> : null}
     <div className="v-ch">
       <p className="v-ch-n v-in">{n}</p>
       <p className="v-ch-word">{en}</p>

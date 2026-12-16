@@ -69,7 +69,7 @@
 .v-shotbig img { width: 100%; border-radius: 12px; border: 1px solid #E5E8EB; }
 .v-play { position: relative; }
 .v-play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #1E6EF4; color: #fff; font-size: 28px; font-weight: 800; padding: 22px 40px; border-radius: 16px; }
-.v-link { transition: background-color 200ms ease; } .v-link:hover { background: #E8F0FE; }
+.v-link { transition: background-color 200ms ease; }
 
 /* 용어 */
 .v-term { justify-content: center; }
@@ -136,7 +136,7 @@
 .v-conv { flex-direction: row !important; align-items: center; gap: 28px !important; padding: 26px 40px !important; }
 .v-conv > div { flex: 1.5; display: flex; flex-direction: column; gap: 6px; }
 .v-conv > .v-k { flex: 1; }
-.v-chip { flex: none; padding: 10px 18px; border-radius: 999px; background: #E8F0FE; color: #1E6EF4; font-size: 20px; font-weight: 700; }
+.v-chip { flex: none; color: #1E6EF4; font-size: 20px; font-weight: 800; }
 
 /* 약속 4가지 */
 .v-prom { justify-content: flex-start; }
@@ -151,7 +151,7 @@
 .v-bp-st em { display: block; font-style: normal; font-size: 16px; color: #1E6EF4; }
 .v-bp-k { display: flex; align-items: center; font-size: 21px; font-weight: 800; }
 .v-bp-c { background: #fff; border-radius: 12px; padding: 14px 12px; font-size: 18px; line-height: 1.4; text-align: center; display: flex; align-items: center; justify-content: center; text-wrap: balance; min-height: 104px; }
-.v-bp-c.up { background: #E8F0FE; color: #1E6EF4; font-weight: 700; }
+.v-bp-c.up { background: #1E6EF4; color: #fff; font-weight: 700; }
 .v-bp-line { grid-column: 1 / -1; position: relative; height: 22px; display: flex; align-items: center; }
 .v-bp-line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #8B95A1; }
 .v-bp-line.main::before { border-top: 3px solid #1E6EF4; }
@@ -282,3 +282,16 @@ html.deck .con-scr { padding-left: 9.375% !important; padding-right: 9.375% !imp
 #v-research .v-split { grid-template-columns: 1.4fr 1fr; }
 .v-bp-c { min-height: 92px; padding: 10px; }
 #v-blueprint .v-gap { margin-top: 28px; }
+/* 구간 표지: 화면 전체 사진 위에 검정을 덮고 흰 글씨 */
+.v-sec.dark, html.deck .portfolio > section.v-sec.dark { background: #111214; }
+.v-sec.dark .v-canvas { background: transparent; color: #fff; }
+.v-ch-ph { position: absolute; inset: 0; background-size: cover; background-position: center; filter: grayscale(0.2); }
+.v-ch-ph::after { content: ''; position: absolute; inset: 0; background: rgba(10, 11, 13, 0.72); }
+.v-sec.dark .v-ch-word, .v-sec.dark .v-ch-ko { color: #fff; }
+.v-sec.dark .v-ch-lead { color: rgba(255, 255, 255, 0.82); }
+.v-sec.dark .v-ch-n { color: #1E6EF4; }
+/* 연한 파랑 칸 금지: 앞무대로 올린 칸은 진한 파랑 바탕에 흰 글씨, 기준 칩은 파랑 글씨만 */
+.v-bp-c.up { background: #1E6EF4 !important; color: #fff !important; }
+.v-chip { background: transparent !important; padding: 0 !important; color: #1E6EF4; font-weight: 800; }
+.v-link:hover { background: #fff !important; }
+.v-link:hover .v-k { color: #1E6EF4; }
