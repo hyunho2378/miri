@@ -247,3 +247,4 @@ html.deck .portfolio { background: #F2F4F6; }
 .v-steps .v-k.sm { font-size: 34px; } .v-steps .v-v { font-size: 25px; } .v-steps .v-lab { font-size: 24px; }
 #lessons .v-k { font-size: 40px; } #lessons .v-v { font-size: 28px; } #lessons .v-lab { font-size: 26px; }
 #lessons .v-row4 > .v-card { padding: 44px 40px; gap: 18px; }
+.v-canvas .v-eye { color: #1E6EF4 !important; }
