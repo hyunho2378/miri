@@ -384,7 +384,6 @@ export function Award() {
             ['대회', '2026 AI 디지털 기반 사회문제 해결 챌린지'],
             ['본선 발표', '2026. 12. 2.'],
             ['시상', '2026. 12. 15. 민관협력 위기대응 프로젝트 성과공유회'],
-            ['수상', `Team ${TEAM.no} ${TEAM.name} 대표 주현호`],
           ]} />
         </div>
         <div className="dk-award-ph">
