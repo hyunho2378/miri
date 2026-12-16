@@ -921,7 +921,6 @@ function Credits({ deck = false }) {
         <img src="/v3/tile.webp" alt="" width="1240" height="1233" className="cr-tile" />
         <p className="cr-name">{CREDITS.name}</p>
         <p className="cr-sub">{CREDITS.sub}</p>
-          {deck ? <p className="cr-q">감사합니다. 질문을 받겠습니다.</p> : null}
         <dl className="cr-list">
           <div><dt>Team</dt><dd>{deck ? `Team ${TEAM.no} ${TEAM.name}` : CREDITS.team}</dd></div>
           <div><dt>Members</dt><dd className="cr-team">{CREDITS.people.map((n) => <span key={n}>{n}</span>)}</dd></div>
