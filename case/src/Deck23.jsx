@@ -12,18 +12,22 @@ gsap.registerPlugin(ScrollTrigger);
 const nn = (i) => String(i + 1).padStart(2, '0');
 export const TEAM23 = { no: '5', name: '오아시스', people: ['주현호', '허준희', '김서환', '김채린'] };
 
+// 화면 비율이 16:9와 달라도 남는 띠 없이 꽉 채운다: 글자 크기는 1920x1080 기준으로 줄이고 늘리고, 틀의 가로나 세로를 화면 비율만큼 넓힌다
 function useFit() {
-  const [k, setK] = useState(1);
-  useEffect(() => { const f = () => setK(Math.min(window.innerWidth / 1920, window.innerHeight / 1080)); f(); window.addEventListener('resize', f); return () => window.removeEventListener('resize', f); }, []);
-  return k;
+  const [f, setF] = useState({ k: 1, w: 1920, h: 1080 });
+  useEffect(() => {
+    const run = () => { const W = window.innerWidth; const H = window.innerHeight; const k = Math.min(W / 1920, H / 1080); setF({ k, w: W / k, h: H / k }); };
+    run(); window.addEventListener('resize', run); return () => window.removeEventListener('resize', run);
+  }, []);
+  return f;
 }
 // 장 하나: 화면 높이 구역 + 가운데 1920x1080 틀
 export function V({ id, dark = false, children }) {
-  const k = useFit();
+  const { k, w, h } = useFit();
   return (
     <section className={`v-sec${dark ? ' dark' : ''}`} id={id}>
       {dark ? children[0] : null}
-      <div className="v-canvas" style={{ transform: `translate(-50%, -50%) scale(${k})` }}>{dark ? children.slice(1) : children}</div>
+      <div className="v-canvas" style={{ width: w, height: h, transform: `translate(-50%, -50%) scale(${k})` }}>{dark ? children.slice(1) : children}</div>
     </section>
   );
 }

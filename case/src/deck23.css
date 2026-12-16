@@ -295,3 +295,10 @@ html.deck .con-scr { padding-left: 9.375% !important; padding-right: 9.375% !imp
 .v-chip { background: transparent !important; padding: 0 !important; color: #1E6EF4; font-weight: 800; }
 .v-link:hover { background: #fff !important; }
 .v-link:hover .v-k { color: #1E6EF4; }
+/* 바깥 여백 줄임: 위 88(순서 표시 막대 아래), 좌우 96, 아래 64 */
+.v-canvas { padding: 88px 96px 64px; }
+html.deck .con-scr { padding-left: 5% !important; padding-right: 5% !important; }
+#v-ai .v-shotbig { min-height: 0; }
+#v-ai .v-shotbig img { flex: 1 1 0; min-height: 0; object-fit: contain; object-position: top center; }
+#v-ai .v-split, #v-demo .v-split { min-height: 0; }
+#v-demo .v-shotbig img { max-height: 100%; object-fit: contain; }
