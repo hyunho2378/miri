@@ -1033,15 +1033,15 @@ export default function CaseV3({ deck = false }) {
 // 디자인은 본선 발표 덱(v23)을 따른 Deck23 장을 쓰고, 지도와 계산, 시연 화면은 케이스 스터디의 움직이는 부품을 그대로 넣는다
 function MapV() {
   return (
-    <D23.V id="define-map">
-      <D23.VHead eye="Define 이해관계자 지도" title="주민 1명을 옮기려면 여러 기관이 움직여야 하지만, 기관 사이를 잇는 약속이 없습니다." sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
+    <D23.V id="v-define-map">
+      <D23.VHead eye="Define 이해관계자 지도" title={<>주민 1명을 옮기려면 여러 기관이 움직여야 합니다.<br />그런데 기관 사이를 잇는 약속이 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
       <div className="v-card v-map v-gap v-in"><StakeholderMap /></div>
     </D23.V>
   );
 }
 function CalcV() {
   const [cars, setCars] = useState(0); const [user, setUser] = useState(false); const [vis, setVis] = useState(false);
-  useEffect(() => { const el = document.getElementById('shortage'); const io = new IntersectionObserver(([e]) => setVis(e.intersectionRatio > 0.5), { threshold: [0, 0.5] }); if (el) io.observe(el); return () => io.disconnect(); }, []);
+  useEffect(() => { const el = document.getElementById('v-shortage'); const io = new IntersectionObserver(([e]) => setVis(e.intersectionRatio > 0.5), { threshold: [0, 0.5] }); if (el) io.observe(el); return () => io.disconnect(); }, []);
   useEffect(() => {
     if (!vis || user || reduced()) return undefined;
     let n = 0; let hold = 0;
@@ -1049,7 +1049,7 @@ function CalcV() {
     return () => clearInterval(id);
   }, [vis, user]);
   return (
-      <D23.V id="shortage">
+      <D23.V id="v-shortage">
         <D23.VHead eye="시연 부족분 계산" title="승용차 20대를 평소에 협약해 둘 경우 이동 불가 인원은 0명이 됩니다." sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
         <div className="v-calc v-gap">
           <div className="v-stack">

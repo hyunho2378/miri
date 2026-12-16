@@ -135,7 +135,13 @@ export function useDeckNav() {
       else if (STEP_KEYS_PREV.includes(e.key)) { e.preventDefault(); step(-1); }
       else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
       else if (e.key === 'End') { e.preventDefault(); goTo(1e4); }
-      else if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.(); }
+      else if (e.code === 'KeyF' || e.key === 'f' || e.key === 'F' || e.key === 'ㄹ') {
+        e.preventDefault();
+        const l = stops(); const at = cur(l);
+        const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+        // 전체 화면이 켜지고 꺼진 뒤 화면 높이가 바뀌므로 보던 장으로 다시 맞춘다
+        Promise.resolve(p).catch(() => {}).finally(() => setTimeout(() => window.__deckGo(at + 1), 350));
+      }
     };
     let lock = 0;
     const onWheel = (e) => { if (e.target.closest?.('.layer-scroll')) return; e.preventDefault(); const now = Date.now(); if (now - lock < 650 || Math.abs(e.deltaY) < 12) return; lock = now; step(e.deltaY > 0 ? 1 : -1); };

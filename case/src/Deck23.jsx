@@ -79,7 +79,7 @@ export function useV23Motion() {
 
 // ───── Title ─────
 export const Cover = () => (
-  <V id="cover">
+  <V id="v-cover">
     <div className="v-cover">
       <div className="v-cover-l v-in">
         <img className="v-tile" src="/v3/tile.webp" alt="" />
@@ -95,7 +95,7 @@ export const Cover = () => (
 
 // ───── 주제 소개 ─────
 export const Topic = () => (
-  <V id="overview">
+  <V id="v-overview">
     <Head eye="주제 소개" title="미리는 이송 4단계를 한 서비스에서 처리합니다." sub="평소 계산과 훈련 발령, 도우미 수락과 소방 인계가 담당자 컴퓨터와 도우미 휴대폰에서 이어집니다." />
     <div className="v-row4 v-gap">
       {[
@@ -117,7 +117,7 @@ export const Topic = () => (
   </V>
 );
 export const Terms = () => (
-  <V id="terms">
+  <V id="v-terms">
     <Head eye="주제 소개" title="발표에 자주 나오는 말을 먼저 짚고 가겠습니다." sub="처음 듣는 분도 따라오실 수 있게 6가지 말의 뜻을 정리했습니다." />
     <div className="v-grid3 v-gap">
       {[
@@ -132,7 +132,7 @@ export const Terms = () => (
   </V>
 );
 export const DD = () => (
-  <V id="process">
+  <V id="v-process">
     <Head eye="Double Diamond 단계별 과업" title="수업에서 배운 방법을 단계마다 적용하고 산출물로 남겼습니다." sub="넓게 조사하고 좁혀 정의한 뒤, 다시 넓게 발상하고 좁혀 서비스로 만들었습니다." />
     <svg className="v-dd v-in" viewBox="0 0 1680 150" aria-hidden="true">
       <path d="M2 75 L420 4 L838 75 L420 146 Z" /><path d="M842 75 L1260 4 L1678 75 L1260 146 Z" />
@@ -165,7 +165,7 @@ export const Chapter = ({ id, n, en, ko, lead }) => (
 
 // ───── Discover ─────
 export const Fire = () => (
-  <V id="context">
+  <V id="v-context">
     <Head eye="Discover 산불 기록" title="강릉 산불은 4시간 2분 만에 동해 망상동을 덮쳤습니다." sub="2022. 3. 5. 01:08 강릉 옥계에서 난 불이 05:10 동해 망상동 마을까지 번졌습니다." />
     <div className="v-row2 v-gap v-photos">
       <figure className="v-in"><img src="/v3/real/nasa.webp" alt="" /><figcaption>2022년 3월 동해안 산불 연기(NASA 위성 영상)</figcaption></figure>
@@ -180,7 +180,7 @@ export const Fire = () => (
   </V>
 );
 export const NowSystem = () => (
-  <V id="situation">
+  <V id="v-situation">
     <Head eye="Discover 현행 대피 체계" title="동해시에는 제때 옮길 수 있는지 계산하는 단계가 없습니다." sub="재난문자와 1대1 도우미는 이미 있지만, 당일 차량과 도우미로 전원을 옮길 수 있는지는 누구도 계산하지 않습니다." />
     <div className="v-row3 v-gap">
       {[['지금 있는 제도', '재난문자', '산불 대피 명령은 휴대폰으로 바로 전해지지만 문자를 받아도 혼자 못 걷는 주민은 이동 불가'], ['지금 있는 제도', '1대1 대피 도우미', '거동불편자마다 통반장이나 자율방재단원을 지정하고 결과는 서류에 기록'], ['지금 없는 계산', '이송 계산', '당일 차량과 도우미로 기한 안에 옮길 수 있는지 계산하는 단계 없음']].map(([l, k, v], i) => (
@@ -192,7 +192,7 @@ export const NowSystem = () => (
   </V>
 );
 export const Research = () => (
-  <V id="research">
+  <V id="v-research">
     <Head eye="Discover 사용자 조사" title="동해 재난 담당과 돌봄 현장, 소방과 전문가에게 직접 물었습니다." sub="2026. 10. 26. 망상동 행정복지센터와 동해시노인종합복지관을 찾아가 면담했습니다." />
     <div className="v-split v-gap">
       <div className="v-stack">
@@ -234,7 +234,7 @@ export const SayDo = () => (
 
 // ───── Define ─────
 export const Whys = () => (
-  <V id="whys">
+  <V id="v-whys">
     <Head eye="Define 5 Whys" title="거동이 불편한 어르신이 남겨지는 원인을 5번 물어 찾았습니다." sub="겉으로 보이는 문제에서 시작해 약속이 없는 구조까지 내려갔습니다." />
     <div className="v-whys v-gap">
       {WHYS.items.map((w, i) => (
@@ -254,7 +254,7 @@ export const Real = () => (
   </V>
 );
 export const Hmw = () => (
-  <V id="hmw">
+  <V id="v-hmw">
     <Head eye="Define POV와 HMW" title="동 재난 담당자의 관점에서 HMW 질문 3개를 세웠습니다." sub="진짜 문제를 해결 방향이 열린 질문으로 바꿨습니다." />
     <div className="v-split v-gap">
       <div className="v-card v-in v-pov">
@@ -270,7 +270,7 @@ export const Hmw = () => (
 
 // ───── Develop ─────
 export const Method = () => (
-  <V id="method">
+  <V id="v-method">
     <Head eye="Develop 기법과 통합 과정" title="HMW를 펼치고 기준으로 고른 뒤 현장과 여러 번 맞춰 봤습니다." sub="발산과 수렴을 거쳐 사람과 기관이 평소에 맺는 약속으로 묶었습니다." />
     <div className="v-steps v-gap">
       {[['HMW', '질문 3개에서 출발'], ['What If', '산불 당일 장면 8개 가정'], ['만다라트', 'HMW마다 8칸, 아이디어 24개'], ['수렴', '바람직성과 실현 가능성, 지속 가능성'], ['통합', '평소에 맺는 약속 4가지'], ['청사진', '단계별 앞무대와 뒷무대'], ['공동창의', '같은 사람에게 다시 확인']].map(([k, v], i) => (
@@ -280,7 +280,7 @@ export const Method = () => (
   </V>
 );
 export const Manda = () => (
-  <V id="mandala">
+  <V id="v-mandala">
     <Head eye="Develop 발산: 만다라트" title="HMW마다 8칸씩 기능 아이디어를 채웠습니다." sub="가운데 칸은 HMW, 둘레 8칸은 그 질문에서 나온 기능입니다." />
     <div className="v-row3 v-gap">
       {[
@@ -297,7 +297,7 @@ export const Manda = () => (
   </V>
 );
 export const Converge = () => (
-  <V id="converge">
+  <V id="v-converge">
     <Head eye="Develop 수렴: 바꾼 아이디어" title="기준에 맞지 않는 아이디어는 다른 방법으로 바꿨습니다." sub="바람직성과 실현 가능성, 지속 가능성 3가지 기준으로 아이디어를 골랐습니다." />
     <div className="v-stack v-gap">
       {[
@@ -317,7 +317,7 @@ export const Converge = () => (
   </V>
 );
 export const Promise4 = () => (
-  <V id="promise">
+  <V id="v-promise">
     <Head eye="Develop 통합: 약속 4가지" title="끊긴 연결마다 평소 약속을 만들어 두고, 그래도 남는 분은 소방에 미리 넘깁니다." sub="이해관계자 지도에서 찾은 끊긴 연결 3곳이 약속의 출발점입니다." />
     <div className="v-row4 v-gap">
       {[
@@ -341,7 +341,7 @@ export const Blueprint = () => {
   ];
   const lines = ['상호작용선', '가시선', '내부 상호작용선'];
   return (
-    <V id="blueprint">
+    <V id="v-blueprint">
       <Head eye="Develop 서비스 청사진 To-Be" title="미리는 계산과 약속, 인계를 불이 나기 전으로 옮깁니다." sub="가시선 위는 사용자가 보는 화면, 아래는 보이지 않는 처리입니다. 파랑 칸은 앞무대로 올린 정보입니다." />
       <div className="v-bp v-gap v-in">
         <span />{stages.map((s, i) => <b key={s} className="v-bp-st"><em>{nn(i)}</em>{s}</b>)}
@@ -355,7 +355,7 @@ export const Blueprint = () => {
   );
 };
 export const Different = () => (
-  <V id="different">
+  <V id="v-different">
     <Head eye="Develop 기존 방식과 다른 점" title="이송 계산과 도우미, 차량, 몸 상태, 소방 인계가 모두 불이 나기 전의 일이 됐습니다." sub="불이 난 뒤에 하던 확인을 평소로 옮긴 점이 미리의 새로운 관점입니다." />
     <div className="v-cmp v-gap">
       <span /><p className="v-lab v-in">기존 방식</p><span /><p className="v-lab v-in">미리</p>
@@ -369,7 +369,7 @@ export const Different = () => (
   </V>
 );
 export const CoCreate = () => (
-  <V id="cocreate">
+  <V id="v-cocreate">
     <Head eye="Develop 공동창의" title="같은 담당자와 전문가에게 화면을 보이고 고친 뒤 다시 확인받았습니다." sub="한 번 듣고 끝내지 않고, 같은 사람과 첫 연락부터 다시 확인까지 여러 번 오갔습니다." />
     <div className="v-row3 v-gap">
       {[
@@ -383,7 +383,7 @@ export const CoCreate = () => (
   </V>
 );
 export const AI = () => (
-  <V id="ai">
+  <V id="v-ai">
     <Head eye="Develop AI 서류 판독" title="AI는 종이 서류를 읽어 등급 초안을 내고, 확정은 담당자가 합니다." sub="개인정보가 남은 서류는 AI로 보내지 않고, 원문에 없는 문구가 나오면 등급을 비워 둡니다." />
     <div className="v-split v-gap">
       <div className="v-card v-shotbig v-in"><img src="/v3/scr-03.webp" alt="서류 읽기 화면" /><p className="v-v">서류 읽기 화면, 글씨를 못 읽은 서류는 확인 필요로 남깁니다.</p></div>
@@ -399,7 +399,7 @@ export const AI = () => (
   </V>
 );
 export const AICheck = () => (
-  <V id="ai-check">
+  <V id="v-ai-check">
     <Head eye="Develop AI 검증" title="같은 서류를 5번씩 읽혀 실제보다 가볍게 판정한 사람이 없음을 확인했습니다." sub="정답지 60명을 만들고, 내용을 보지 않고 봉인해 둔 서류로 한 번 더 시험했습니다." />
     <div className="v-row4 v-gap">
       {[['60', '명', '라벨링 지침으로 만든 정답지', '시험 서류 40명과 경계 사례 20명'], ['31', '/35명', '시험 서류 등급 일치', '찾은 35명 기준'], ['18', '/20명', '봉인 평가 서류 등급 일치', '열어 보지 않고 따로 둔 서류'], ['5.4', '초', '서류 1장 평균 판독 시간', '개인정보 전송 0건']].map(([n, u, k, v]) => (
@@ -412,7 +412,7 @@ export const AICheck = () => (
 
 // ───── Deliver ─────
 export const EvalPlan = () => (
-  <V id="eval-plan">
+  <V id="v-eval-plan">
     <Head eye="Deliver 사용성 평가 계획" title="처음 보는 사람이 혼자서 핵심 과제 4개를 끝낼 수 있는지 봤습니다." sub="진행자는 과제 문장만 읽고 누를 곳을 알려 주지 않습니다. 한 과제가 4분을 넘기면 시간 초과로 기록합니다." />
     <div className="v-row4 v-gap">
       {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '등급 확정 뒤 명부에서 대상자 찾기'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 찾기'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상'], ['소방 인계', '기한 안에 못 옮긴 분의 인계 문서 열기', '인수 기관과 대상자 칸 찾기']].map(([k, v, ok], i) => (
@@ -424,7 +424,7 @@ export const EvalPlan = () => (
 );
 const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
 export const EvalResult = () => (
-  <V id="eval-result">
+  <V id="v-eval-result">
     <Head eye="Deliver 수행과 결과" title="5명 모두 과제 4개를 끝까지 마쳤고, 만족도는 5점 중 4.4점이었습니다." sub="한림대학교 교수와 동해시 공무원이 참여했고, 시간 안에 못 끝낸 과제는 없었습니다." />
     <div className="v-evr v-gap">
       <div className="v-card blue v-in v-kpis">
@@ -440,7 +440,7 @@ export const EvalResult = () => (
   </V>
 );
 export const EvalAnalysis = () => (
-  <V id="eval-analysis">
+  <V id="v-eval-analysis">
     <Head eye="Deliver 결과 분석" title="AI 결과를 원문과 맞춰 보는 화면을 가장 믿었고, 처음 보는 화면의 다음 단추는 찾기 어려워했습니다." sub="가장 높은 문항과 가장 낮은 문항을 보고 다음 행동을 정했습니다." />
     <div className="v-row2 v-gap">
       <div className="v-card blue v-in v-ana"><p className="v-lab">가장 높음</p><b className="v-big" data-n="4.8" data-u="점">4.8점</b><b className="v-k sm">AI가 읽은 결과를 서류 원문과 맞대어 확인할 수 있었다</b><p className="v-v">AI가 초안을 만들고 담당자가 근거 문구를 원문 위에서 확인하는 구조를 믿었습니다.</p></div>
@@ -451,7 +451,7 @@ export const EvalAnalysis = () => (
 
 // ───── 시연 ─────
 export const Demo = () => (
-  <V id="demo">
+  <V id="v-demo">
     <Head eye="시연" title="부족분 계산부터 소방 인계까지 실제 화면으로 시연합니다." sub="평가에서 쓴 흐름 그대로 담당자 웹과 도우미 휴대폰을 엽니다." />
     <div className="v-split v-gap">
       <a className="v-card v-shotbig v-play v-in" href={LINKS.video} target="_blank" rel="noreferrer"><img src="/v3/scr-07.webp" alt="발령 운영 화면" /><span>시연 영상 재생</span></a>
@@ -466,7 +466,7 @@ export const Demo = () => (
 
 // ───── Lessons Learned ─────
 export const Lessons = () => (
-  <V id="lessons">
+  <V id="v-lessons">
     <Head eye="Lessons Learned 발견점" title="현장 기록과 같은 사람과의 반복 확인이 문제와 화면을 바꿨습니다." sub="과정에서 얻은 발견점 4가지입니다." />
     <div className="v-row4 v-gap">
       {[['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 그날 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([k, v], i) => (
@@ -476,7 +476,7 @@ export const Lessons = () => (
   </V>
 );
 export const Award = () => (
-  <V id="award">
+  <V id="v-award">
     <div className="v-award">
       <div className="v-in">
         <p className="v-eye">Award</p>
