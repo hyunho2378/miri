@@ -233,7 +233,7 @@ html.deck .portfolio { background: #F2F4F6; }
 #overview .v-row2 { flex: 0.6 !important; margin-top: 24px; }
 #process .v-row4 { flex: 1; }
 #process .v-row4 > .v-card { justify-content: flex-start; }
-#real .v-k, #problem .v-k { font-size: 36px; }
+#real .v-k, #v-problem .v-k { font-size: 36px; }
 #lessons .v-k { font-size: 34px; } #lessons .v-v { font-size: 25px; }
 #hmw .v-k.sm { font-size: 30px; } #hmw .v-pov dd { font-size: 32px; }
 #overview .v-row4 { flex: 1 1 0 !important; min-height: 0; }
@@ -248,3 +248,25 @@ html.deck .portfolio { background: #F2F4F6; }
 #lessons .v-k { font-size: 40px; } #lessons .v-v { font-size: 28px; } #lessons .v-lab { font-size: 26px; }
 #lessons .v-row4 > .v-card { padding: 44px 40px; gap: 18px; }
 .v-canvas .v-eye { color: #1E6EF4 !important; }
+/* 세로 가운데 정렬: 면 안 글 덩어리를 위아래 가운데로. 같은 줄 면끼리 글 높이를 맞춰 들쭉날쭉하지 않게 */
+.v-pairs > .v-card { justify-content: center; }
+.v-card.blue .v-q, .v-card.blue .v-k, .v-card.blue b { color: #fff; }
+.v-card.blue .v-who { color: rgba(255,255,255,0.85); }
+.v-pairs .v-q { min-height: 2lh; display: flex; align-items: center; }
+.v-steps > .v-card { justify-content: center; }
+.v-steps .v-k.sm { min-height: 1lh; white-space: nowrap; }
+.v-steps .v-v { min-height: 3lh; }
+.v-steps .v-v { font-size: 23px; }
+#lessons .v-row4 > .v-card { justify-content: center; }
+#lessons .v-k { min-height: 2lh; display: flex; align-items: flex-end; }
+#lessons .v-v { min-height: 5lh; }
+#lessons .v-k { font-size: 36px; }
+.v-whys > .v-card { justify-content: center; }
+.v-whys .v-k.sm { min-height: 3lh; }
+.v-whys .v-v { min-height: 5lh; }
+#v-problem .v-real > .v-card { justify-content: center; }
+#v-problem .v-k { min-height: 4lh; }
+#v-problem .v-v { min-height: 2lh; }
+#v-problem .v-real > .v-card:not(:nth-child(2)) .v-k { min-height: calc(4lh + 2 * 1.55 * 22px + 12px); }
+#v-problem .v-k { min-height: 3lh !important; }
+#v-problem .v-real > .v-card:not(:nth-child(2)) .v-k { min-height: calc(3lh + 2 * 1.55 * 22px + 12px) !important; }
