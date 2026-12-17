@@ -23,7 +23,7 @@ import {
 import { AutoScreen } from './Autoplay.jsx';
 import { FirstProblem, SayDo, FiveWhys, RealProblem, Contributors, PartnerMap, Situation, Roles, AsIsToBe, LogicLab, AILab, DispatchFlow, Access, Architecture, Redesign, Impact } from './Backstage.jsx';
 import './backstage.css';
-import * as D23 from './Deck24.jsx';
+import * as D23 from './Deck25.jsx';
 import { useDeckNav, useDeckMotion, DeckCounter, HeroTeam, Terms, DIAMOND_DECK, Ideate, Mandala, Converge, Different, CoCreate, EvalPlan, EvalResult, EvalAnalysis, DemoChapter, Lessons, Award, TEAM, AIUse, AIFlow, AICheck, PSlide } from './DeckExtra.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
