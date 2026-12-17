@@ -192,7 +192,7 @@ const LINKS_MAP = [
   { d: [[357.5, 410], [212, 410]], c: 'b', n: ['care', 'resi'], t: '평소 방문하며 몸 상태를 앎', tx: 285, ty: 396, a: 'middle' },
   { d: [[763, 410], [617.5, 410]], c: 'b', n: ['welf', 'care'], t: '직원으로 두고 관리', tx: 690, ty: 396, a: 'middle' },
 ];
-function StakeholderMap() {
+function StakeholderMap({ icon3d = false } = {}) {
   const [act, setAct] = useState(null);
   const lit = (n) => !act || act === 'hub' || n.includes(act);
   return (
@@ -219,7 +219,7 @@ function StakeholderMap() {
           <g key={n.id} className={`nd box${act && act !== n.id && act !== 'hub' && !LINKS_MAP.some((l) => l.n.includes(act) && l.n.includes(n.id)) ? ' dim' : ''}${act === n.id ? ' act' : ''}`}
             tabIndex={0} aria-label={n.name} onMouseEnter={() => setAct(n.id)} onMouseLeave={() => setAct(null)} onFocus={() => setAct(n.id)} onBlur={() => setAct(null)}>
             <rect x={x} y={y} width={w} height="84" rx="10" />
-            <Ic x={x + w / 2 - 13} y={y + 14} width={26} height={26} color="#1E6EF4" strokeWidth={2} />
+            {icon3d ? <image href={`/v3/ic/${n.id}.png`} x={x + w / 2 - 20} y={y + 6} width={40} height={40} /> : <Ic x={x + w / 2 - 13} y={y + 14} width={26} height={26} color="#1E6EF4" strokeWidth={2} />}
             <text x={x + w / 2} y={y + 66} textAnchor="middle">{n.name}</text>
           </g>
         );
@@ -1035,7 +1035,7 @@ function MapV() {
   return (
     <D23.V id="v-define-map" foot="02 Define  이해관계자 지도">
       <D23.VHead eye="Define 이해관계자 지도" title={<>주민 1명을 옮기려면 여러 기관이 움직여야 합니다.<br />그런데 기관 사이를 잇는 약속이 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
-      <div className="b-map b-push b-in"><StakeholderMap /></div>
+      <div className="b-map b-push b-in"><StakeholderMap icon3d /></div>
     </D23.V>
   );
 }

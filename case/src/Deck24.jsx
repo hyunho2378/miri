@@ -6,7 +6,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LINKS, PARTNERS, RESEARCH as VOICES, DELIVER as USED_BY } from './caseCopy3.js';
 import { WHYS, REAL, REDESIGN, AI2 } from './caseCopy4.js';
-import { Users, Car, HeartPulse, Siren, ScanText, EyeOff, ShieldCheck, Split, Sparkles, FileSearch, UserCheck } from 'lucide-react';
+const Ic = ({ n }) => <img className="b-ic3" src={`/v3/ic/${n}.png`} alt="" aria-hidden="true" />;
 import './deck24.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -343,8 +343,8 @@ export const Promise4 = () => (
         ['몸 상태', '요양보호사와 생활지원사가 아는 변화가 명부까지 닿지 않습니다.', '돌봄 인력 현장 소식과 동 담당 승인'],
         ['소방', '그래도 옮기지 못할 분은 발령 뒤에야 소방에 알려집니다.', '불이 닿기 전 위치와 함께 소방 인계'],
       ].map(([k, v, p], i) => {
-        const I = [Users, Car, HeartPulse, Siren][i];
-        return <div key={k} className="b-in"><span className="b-ic"><I size={44} strokeWidth={1.6} /></span><em>{nn(i)} {k}</em><b>{p}</b><p>{v}</p></div>;
+        const I = ['helper', 'taxi', 'pulse', 'firetruck'][i];
+        return <div key={k} className="b-in"><span className="b-ic"><Ic n={I} /></span><em>{nn(i)} {k}</em><b>{p}</b><p>{v}</p></div>;
       })}
     </div>
   </V>
@@ -422,10 +422,10 @@ export const AI = () => {
       <Title sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다.">서류 사진은 글자 인식에만 보내고, 언어 모델에는 이름과 주소를 지운 글만 보냅니다.</Title>
       <ol className="b-pipe b-push">
         {AI2.steps.map((st, i) => {
-          const I = [ScanText, EyeOff, ShieldCheck, Split, Sparkles, FileSearch, UserCheck][i];
+          const I = ['scan', 'mask', 'shield', 'split', 'sparkle', 'search', 'approve'][i];
           return (
           <li key={st.t} className={`b-in z-${st.zone}`}>
-            <span className="b-ic"><I size={36} strokeWidth={1.7} /></span>
+            <span className="b-ic"><Ic n={I} /></span>
             <em>{nn(i)}  {zone[st.zone]}</em>
             <b>{st.t}</b>
             <span>{st.v}</span>

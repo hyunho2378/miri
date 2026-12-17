@@ -413,3 +413,36 @@ html.deck #v-shortage .vbar .nm, html.deck #v-shortage .vbar .num, html.deck #v-
 .t-blue .b-real-a, .t-dark .b-real-a { color: #FFFFFF; }
 .b-cmp .a { color: #FFFFFF; }
 .b-pipe .b-ic { border: none; }
+
+/* 3D 아이콘(이미지 생성으로 만든 미리 아이콘 20개) */
+.b-ic3 { width: 100%; height: 100%; object-fit: contain; display: block; }
+.b-ic { background: none !important; border: none !important; }
+.b-cols4 .b-ic { width: 104px; height: 104px; border-radius: 28px; background: #FFFFFF !important; padding: 14px; margin-bottom: 16px; }
+.b-pipe .b-ic { width: 96px; height: 96px; padding: 0; margin-bottom: 12px; }
+
+/* 위계: 비핸스 참고 포폴 방식. 머리말은 파랑 작은 글, 제목은 검정 800, 부제와 본문은 회색, 핵심 숫자는 파랑 */
+.b-title { color: var(--ink); font-weight: 800; }
+.b-lead { color: var(--sub); font-weight: 500; }
+.b-canvas p, .b-canvas span { font-weight: 500; }
+.b-canvas b { font-weight: 800; }
+.b-lab, .b-canvas em { font-weight: 800; }
+.b-meta, .b-src, .b-vd-w, .b-saydo cite, .b-rd s { color: #8B95A1 !important; }
+
+/* 밝은 회색 판: 묶음이 있는 곳에만, 테두리 없이 큰 둥근 모서리 */
+.b-sec:not(.t-dark):not(.t-blue):not(.t-photo) .b-vd > div,
+.b-sec:not(.t-dark):not(.t-blue):not(.t-photo) .b-tasks li,
+.b-sec:not(.t-dark):not(.t-blue):not(.t-photo) .b-lessons li { background: #F5F7FA; border-radius: 28px; padding: 36px 36px 40px; }
+.b-tasks { gap: 24px; } .b-vd { gap: 24px; } .b-lessons { gap: 24px; }
+.b-tasks em { font-size: 80px; }
+.b-evr-l .b-kpi { background: #F5F7FA; border-radius: 28px; padding: 40px 44px; gap: 64px; }
+.b-bars { background: #F5F7FA; border-radius: 28px; padding: 44px; }
+
+/* 비교 막대: 기본 회색, 강조만 파랑, 최저만 빨강 */
+.b-bar { background: #E5E8EB; border-radius: 6px; }
+.b-bar > i { background: #B0B8C1; }
+.b-bars span { color: #5B6573; }
+.b-bars em { color: #111214; }
+.t-blue .b-src, .t-dark .b-src, .t-photo .b-src, .t-blue .b-vd-w, .t-dark .b-vd-w, .t-dark .b-saydo cite, .t-blue .b-saydo cite { color: #FFFFFF !important; }
+.b-evr { align-items: stretch; }
+.b-bars { align-self: end; gap: 26px; }
+.b-bars span { font-size: 24px; } .b-bars em { font-size: 26px; }
