@@ -1104,7 +1104,10 @@ function CaseDeck() {
       <D23.Blueprint />
       <D23.Different />
       <D23.CoCreate />
+      <D23.AIWhy />
       <D23.AI />
+      <D23.AIRule />
+      <D23.AIModel />
       <D23.AICheck />
 
       {/* 04 Deliver */}

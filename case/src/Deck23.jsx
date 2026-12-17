@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LINKS, INTERVIEW, RESEARCH as VOICES, PARTNERS, DELIVER as USED_BY, BLUEPRINT as BP } from './caseCopy3.js';
-import { REDESIGN } from './caseCopy4.js';
+import { REDESIGN, AI2 } from './caseCopy4.js';
 import { WHYS, REAL } from './caseCopy4.js';
 import './deck23.css';
 
@@ -444,33 +444,131 @@ export const CoCreate = () => (
     </div>
   </V>
 );
-export const AI = () => (
-  <V id="v-ai">
-    <Head eye="Develop AI 서류 판독" title="AI는 종이 서류를 읽어 등급 초안을 내고, 확정은 담당자가 합니다." sub="개인정보가 남은 서류는 AI로 보내지 않고, 원문에 없는 문구가 나오면 등급을 비워 둡니다." />
-    <div className="v-split v-gap">
-      <div className="v-card v-shotbig v-in"><img src="/v3/scr-03.webp" alt="서류 읽기 화면" /><p className="v-v">서류 읽기 화면, 글씨를 못 읽은 서류는 확인 필요로 남깁니다.</p></div>
-      <div className="v-stack">
-        <div className="v-card v-in"><p className="v-lab">처리 순서</p>
-          <ol className="v-num">{[['글자 인식', 'CLOVA OCR'], ['개인정보 가림', '이름과 연락처, 주소'], ['AI 등급 초안', 'HyperCLOVA X'], ['담당자 승인', '원문 대조 뒤 명부 반영']].map(([k, v], i) => <li key={k}><em>{i + 1}</em><b>{k}</b><span>{v}</span></li>)}</ol>
+// ───── AI 적용: 왜 AI가 있어야 하는지, 어떻게 읽는지, 애매할 때 어떻게 하는지, 얼마나 맞는지 ─────
+export const AIWhy = () => (
+  <V id="v-ai-why">
+    <Head eye="AI 적용 왜 AI인가" title="AI가 빠지면 명부는 1년에 한 번만 고쳐지고, 미리의 계산은 낡은 명부 위에서 돌아갑니다." sub="부족분 계산은 명부의 이송 등급에서 시작합니다. 그 등급을 최신으로 유지하는 일을 AI가 맡습니다." />
+    <div className="v-aiw v-gap">
+      <div className="v-card v-in">
+        <p className="v-lab">AI가 없을 때</p>
+        <b className="v-k">서식이 제각각인 서류를 담당자가 한 장씩 옮겨 적습니다.</b>
+        <ul className="v-list">
+          <li>대피계획서와 돌봄 기록, 가족과 생활지원사가 쓴 글</li>
+          <li>그래서 명단은 1년에 한 번 고치고, 몸이 나빠진 어르신이 예전 “보행 가능”으로 남습니다.</li>
+          <li>등급이 틀리면 차가 모자란 줄 모르고 불이 난 날 사람이 남습니다.</li>
+        </ul>
+      </div>
+      <i className="v-arrow big v-in" aria-hidden="true">→</i>
+      <div className="v-card blue v-in">
+        <p className="v-lab">AI가 맡는 일</p>
+        <b className="v-k">서류와 현장 소식이 들어올 때마다 이송 등급 초안과 근거 문구를 만듭니다.</b>
+        <ul className="v-list w">
+          <li>CLOVA OCR이 서류 글자를, CLOVA Speech가 음성 소식을 읽습니다.</li>
+          <li>HyperCLOVA X가 걷기와 보조기구 같은 6가지 기준으로 등급 초안을 냅니다.</li>
+          <li>담당자는 받아 적는 대신 원문과 맞춰 보고 확정만 합니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div className="v-row3 v-gap-s">
+      {[['AI', '서류 읽기와 등급 초안', '사람이 하기엔 반복이 많고 서식이 제각각인 일'], ['규칙', '부족분 계산과 배정', '같은 입력에 같은 결과가 나와야 하는 일'], ['사람', '등급 확정과 발령', '책임을 지고 결정해야 하는 일']].map(([t, k, v], i) => (
+        <div key={t} className={`v-card v-role v-in${i === 0 ? ' on' : ''}`}><span className="v-tag">{t}</span><b className="v-k sm">{k}</b><p className="v-v">{v}</p></div>
+      ))}
+    </div>
+  </V>
+);
+export const AI = () => {
+  const zone = { img: '서류 이미지', srv: '서버', llm: '언어 모델', hum: '담당자' };
+  return (
+    <V id="v-ai">
+      <Head eye="AI 적용 처리 순서" title="서류 사진은 글자 인식에만 보내고, 언어 모델에는 이름과 주소를 지운 글만 보냅니다." sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다." />
+      <div className="v-pipe v-gap">
+        {AI2.steps.map((st, i) => (
+          <div key={st.t} className={`v-card v-in z-${st.zone}`}>
+            <p className="v-lab">{nn(i)} {zone[st.zone]}</p>
+            <b className="v-k sm">{st.t}</b>
+            <p className="v-v">{st.v}</p>
+            {st.f ? <p className="v-stop">{st.f}</p> : null}
+          </div>
+        ))}
+      </div>
+      <div className="v-split v-gap-s v-aiscr">
+        <div className="v-card v-shotbig v-in"><img src="/v3/scr-03.webp" alt="서류 읽기 화면" /></div>
+        <div className="v-stack">
+          <div className="v-card v-in"><p className="v-lab">개인정보</p><b className="v-k sm">판독한 서류 26장에서 언어 모델로 넘어간 개인정보 문자열 0건</b></div>
+          <div className="v-card v-in"><p className="v-lab">지어낸 문구 막기</p><b className="v-k sm">AI가 낸 근거 문구가 원문에 그대로 없으면 등급을 비우고 담당자 확인으로 넘깁니다.</b></div>
         </div>
-        <div className="v-card v-in"><p className="v-lab">AI가 멈추는 경우</p>
-          <ol className="v-num warn">{[['개인정보가 남은 경우', '언어 모델 호출 중단'], ['원문에 없는 문구', '등급을 비우고 담당자 확인']].map(([k, v]) => <li key={k}><em>!</em><b>{k}</b><span>{v}</span></li>)}</ol>
+      </div>
+    </V>
+  );
+};
+export const AIRule = () => (
+  <V id="v-ai-rule">
+    <Head eye="AI 적용 판정 기준과 안전 규칙" title="AI는 6가지 기준의 점수와 근거만 내고, 애매하면 무거운 등급으로 계산합니다." sub="가벼운 등급으로 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다." />
+    <div className="v-row2 v-gap v-airule">
+      <div className="v-card v-in">
+        <p className="v-lab">판정 기준표 6차원</p>
+        <ol className="v-rub">{AI2.rubric.map((r) => <li key={r.k}><em>{r.k}</em><b>{r.t}</b><span>{r.s}</span></li>)}</ol>
+        <p className="v-v">언어 모델은 차원마다 1점에서 5점 점수와 원문 근거만 냅니다. 네 등급은 코드 규칙으로 계산하고, 차원끼리 다르면 높은 쪽을 고릅니다.</p>
+      </div>
+      <div className="v-card v-in">
+        <p className="v-lab">확인 필요 규칙</p>
+        <div className="v-rules">
+          <span className="h">AI 판정</span><span className="h">계산에 쓰는 등급</span><span className="h">화면 표시</span>
+          {AI2.rules.map((r) => [<b key={r.k}>{r.k}</b>, <b key={r.k + 'g'} className="g">{r.g}</b>, <span key={r.k + 's'}>{r.s}</span>])}
         </div>
+        <p className="v-v">두 등급 사이에서 애매한 문구는 높은 등급으로 계산합니다.</p>
       </div>
     </div>
   </V>
 );
-export const AICheck = () => (
-  <V id="v-ai-check">
-    <Head eye="Develop AI 검증" title="같은 서류를 5번씩 읽혀 실제보다 가볍게 판정한 사람이 없음을 확인했습니다." sub="정답지 60명을 만들고, 내용을 보지 않고 봉인해 둔 서류로 한 번 더 시험했습니다." />
-    <div className="v-row4 v-gap">
-      {[['60', '명', '라벨링 지침으로 만든 정답지', '시험 서류 40명과 경계 사례 20명'], ['31', '/35명', '시험 서류 등급 일치', '찾은 35명 기준'], ['18', '/20명', '봉인 평가 서류 등급 일치', '열어 보지 않고 따로 둔 서류'], ['5.4', '초', '서류 1장 평균 판독 시간', '개인정보 전송 0건']].map(([n, u, k, v]) => (
-        <div key={k} className="v-card v-center v-in"><b className="v-big" data-n={n} data-u={u}>{n}{u}</b><b className="v-k sm">{k}</b><p className="v-v">{v}</p></div>
-      ))}
-    </div>
-    <Key k="시험 결과">위험한 분을 실제보다 가볍게 판정한 경우는 두 시험 모두 0명이었습니다.</Key>
-  </V>
-);
+export const AIModel = () => {
+  const m = AI2.models;
+  return (
+    <V id="v-ai-model">
+      <Head eye="AI 적용 모델 비교" title="같은 서류를 규칙과 작은 분류기, HyperCLOVA X로 읽혀 보고 HyperCLOVA X를 골랐습니다." sub="정답 일치는 글로 등급을 정할 수 있는 32명, 반복 일치는 3번 읽은 40명 기준입니다." />
+      <div className="v-row2 v-gap v-models">
+        {[['정답 일치', 'a'], ['3번 읽어 같은 결과', 'b']].map(([t, key]) => (
+          <div key={t} className="v-card v-in">
+            <p className="v-lab">{t}</p>
+            <div className="v-mbars">{m.map((x) => (
+              <div key={x.k} className={x.pick ? 'pick' : ''}>
+                <span>{x.k}{x.s ? <em>{x.s}</em> : null}</span>
+                <i className="v-hbar"><b style={{ width: `${x[key]}%` }} /></i>
+                <strong>{x[key].toFixed(1)}%</strong>
+              </div>
+            ))}</div>
+          </div>
+        ))}
+      </div>
+      <Key k="고른 이유">규칙과 분류기는 결과는 늘 같지만 절반 가까이 틀렸고, HyperCLOVA X는 81.3%를 맞히면서 반복 일치도 97.5%였습니다.</Key>
+    </V>
+  );
+};
+export const AICheck = () => {
+  const t = AI2.test;
+  return (
+    <V id="v-ai-check">
+      <Head eye="AI 적용 검증" title="정답지와 봉인 서류로 시험해 실제보다 가볍게 판정한 사람이 0명임을 확인했습니다." sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 한 번 더 시험했습니다." />
+      <div className="v-aic v-gap">
+        <div className="v-card v-in">
+          <div className="v-tt">
+            <span className="h" /><span className="h">시험 서류 15장 40명</span><span className="h">봉인 평가 서류 11장 24명</span>
+            {t.rows.map((r, i) => [
+              <b key={r.k} className={i === 3 ? 'on' : ''}>{r.k}</b>,
+              <span key={r.k + 'a'} className={i === 3 ? 'on' : ''}>{r.a}</span>,
+              <span key={r.k + 'b'} className={i === 3 ? 'on' : ''}>{r.b}</span>,
+            ])}
+          </div>
+        </div>
+        <div className="v-stack">
+          {t.more.filter((x) => x.k !== '지침 적용 일치도').map((x) => (
+            <div key={x.k} className="v-card v-in v-mini"><span>{x.k}</span><b>{x.v}</b>{x.s ? <em>{x.s}</em> : null}</div>
+          ))}
+        </div>
+      </div>
+    </V>
+  );
+};
 
 // ───── Deliver ─────
 export const EvalPlan = () => (
