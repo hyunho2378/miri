@@ -397,7 +397,7 @@ html.deck .portfolio > section.b-sec.t-photo { background: #111214 !important; }
 .b-vd-q { font-size: 26px; } .b-vd-c { font-size: 25px; } .b-vd-w { font-size: 19px; }
 .b-strip b { font-size: 34px; } .b-strip span { font-size: 23px; }
 /* 지정 색만: 지도와 계산 부품 */
-html.deck #v-define-map text, html.deck #v-define-map text.lb, html.deck #v-define-map text.null { fill: #111214 !important; }
+html.deck #v-define-map .lb, html.deck #v-define-map .nd.box text { fill: #111214 !important; } html.deck #v-define-map .nd.hub circle { fill: #1E6EF4 !important; } html.deck #v-define-map .nd.hub text { fill: #FFFFFF !important; } html.deck #v-define-map .lk.dim, html.deck #v-define-map .nd.dim { opacity: 1 !important; } html.deck #v-define-map .nd.box.act rect { fill: #FFFFFF !important; }
 html.deck #v-define-map .lk .ln-path { stroke: #111214 !important; } html.deck #v-define-map .lk.b .ln-path { stroke: #1E6EF4 !important; } html.deck #v-define-map .lk.r .ln-path { stroke: #E5484D !important; } html.deck #v-define-map .lk.r .lb { fill: #E5484D !important; }
 html.deck #v-shortage .slider { color: #1E6EF4 !important; accent-color: #1E6EF4; }
 html.deck #v-shortage .ticks button { color: #5B6573 !important; }

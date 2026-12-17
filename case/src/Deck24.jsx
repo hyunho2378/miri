@@ -115,7 +115,7 @@ export const DD = () => (
     <Title sub="넓게 조사하고 좁혀 정의한 뒤, 다시 넓게 발상하고 좁혀 서비스로 만들었습니다.">수업에서 배운 방법을 단계마다 적용했습니다.</Title>
     <div className="b-ddw">
       <svg className="b-dd b-in" viewBox="0 0 1600 400" aria-hidden="true">
-        <path d="M2 200 L400 4 L798 200 L400 396 Z" /><path className="on" d="M802 200 L1200 4 L1598 200 L1200 396 Z" />
+        <path d="M2 200 L400 4 L798 200 L400 396 Z" /><path d="M802 200 L1200 4 L1598 200 L1200 396 Z" />
         {[['Discover', 210], ['Define', 590], ['Develop', 1010], ['Deliver', 1390]].map(([en, x]) => <text key={en} x={x} y="214">{en}</text>)}
       </svg>
       <div className="b-dd-tasks">
