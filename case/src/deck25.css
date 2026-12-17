@@ -132,7 +132,8 @@
 .c-flow-row .c-card b { font-size: 28px; font-weight: 800; }
 .c-flow-row .c-card p { font-size: 19px; line-height: 1.6; color: var(--sub); }
 .c-flow-row .c-badge { align-self: flex-start; }
-.c-missing { outline: 3px dashed var(--red); outline-offset: -3px; }
+.c-missing { background: #FFFFFF; }
+.c-missing b { color: var(--red); }
 
 /* 사용자 조사 */
 .c-research { margin-top: 40px; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 0; }
@@ -264,7 +265,7 @@
 .c-bp .c-tr > span { font-size: 15px; padding: 10px 12px; }
 .c-bp .c-th > span { display: block; font-size: 15px; color: var(--ink); padding: 4px 12px; }
 .c-bp .c-th em { display: block; font-style: normal; font-size: 13px; color: var(--blue); }
-.c-bp .c-tr.vis { padding-bottom: 14px; border-bottom: 3px dashed #B0B8C1; }
+.c-bp .c-tr.vis { padding-bottom: 14px; border-bottom: 3px solid #D1D6DB; }
 .c-bp .c-tr > span.up { color: var(--blue); font-weight: 700; }
 .c-bp .c-tr.r2 > span, .c-bp .c-tr.r3 > span { color: var(--sub); }
 .c-bp .c-tr > span.k { color: var(--ink) !important; font-size: 16px; }
