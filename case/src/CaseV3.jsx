@@ -1083,6 +1083,9 @@ function CaseDeck() {
       <D23.Fire />
       <D23.NowSystem />
       <D23.Research />
+      <D23.Voices />
+      <D23.Partners />
+      <D23.VoiceToDesign />
       <D23.SayDo />
 
       {/* 02 Define */}
@@ -1109,6 +1112,8 @@ function CaseDeck() {
       <D23.EvalPlan />
       <D23.EvalResult />
       <D23.EvalAnalysis />
+      <D23.UsedBy />
+      <D23.Redesign />
 
       {/* 05 시연 */}
       <D23.Chapter id="demo-ch" photo="/v3/mock-desk.webp" n="05" en="Demo" ko="최종 결과물 시연" lead="평가에서 쓴 흐름 그대로 실제 서비스를 보여 드립니다." />

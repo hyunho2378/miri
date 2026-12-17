@@ -1,8 +1,8 @@
 /* 본선 발표 덱(v23) 디자인을 1920x1080 틀에 옮긴 값.
-   바탕 #F2F4F6, 흰 면 반경 20, 파랑 #1E6EF4 하나, 경고 빨강 #E5484D는 "지금 없는 계산"에만.
+   바탕 #FFFFFF, 흰 면 반경 20, 파랑 #1E6EF4 하나, 경고 빨강 #E5484D는 "지금 없는 계산"에만.
    여백: 좌우 120, 위 96. 글자: 라벨 22, 제목 52, 설명 26, 면 제목 30, 본문 22. 면 사이 24. */
-.v-sec { position: relative; height: 100vh; min-height: 0 !important; overflow: hidden; background: #F2F4F6; padding: 0 !important; display: block !important; }
-.v-canvas { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; padding: 96px 120px 80px; display: flex; flex-direction: column; color: #191F28; background: #F2F4F6; transform-origin: 50% 50%; }
+.v-sec { position: relative; height: 100vh; min-height: 0 !important; overflow: hidden; background: #FFFFFF; padding: 0 !important; display: block !important; }
+.v-canvas { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; padding: 96px 120px 80px; display: flex; flex-direction: column; color: #191F28; background: #FFFFFF; transform-origin: 50% 50%; }
 .v-canvas, .v-canvas * { box-sizing: border-box; font-family: 'Pretendard Std', Pretendard, -apple-system, sans-serif; letter-spacing: -0.02em; word-break: keep-all; }
 .v-canvas p, .v-canvas h1, .v-canvas h2, .v-canvas dl, .v-canvas dd, .v-canvas ol, .v-canvas ul, .v-canvas figure { margin: 0; padding: 0; }
 .v-canvas img { display: block; max-width: 100%; }
@@ -62,7 +62,7 @@
 
 /* 화면 담은 면 */
 .v-shot { padding: 24px 24px 30px; }
-.v-shot-img { height: 250px; border-radius: 12px; background: #F2F4F6; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; margin-bottom: 10px; }
+.v-shot-img { height: 250px; border-radius: 12px; background: #FFFFFF; overflow: hidden; display: flex; align-items: flex-start; justify-content: center; margin-bottom: 10px; }
 .v-shot-img img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .v-shot-img.phone img { width: auto; height: 100%; object-fit: contain; object-position: top center; }
 .v-shotbig { padding: 24px; justify-content: center; }
@@ -128,7 +128,7 @@
 
 /* 만다라트 */
 .v-manda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-.v-manda span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 128px; padding: 10px; border-radius: 12px; background: #F2F4F6; font-size: 19px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.v-manda span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 128px; padding: 10px; border-radius: 12px; background: #FFFFFF; font-size: 19px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .v-manda span.c { background: #1E6EF4; color: #fff; font-weight: 800; }
 #v-mandala .v-gap { margin-top: 36px; }
 
@@ -155,7 +155,7 @@
 .v-bp-line { grid-column: 1 / -1; position: relative; height: 22px; display: flex; align-items: center; }
 .v-bp-line::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed #8B95A1; }
 .v-bp-line.main::before { border-top: 3px solid #1E6EF4; }
-.v-bp-line em { position: relative; font-style: normal; font-size: 16px; font-weight: 700; background: #F2F4F6; padding-right: 10px; color: #333D4B; }
+.v-bp-line em { position: relative; font-style: normal; font-size: 16px; font-weight: 700; background: #FFFFFF; padding-right: 10px; color: #333D4B; }
 .v-bp-line.main em { color: #1E6EF4; }
 
 /* 기존 방식과 다른 점 */
@@ -192,7 +192,7 @@
 .v-kpis b { display: block; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .v-hbars { display: grid; gap: 14px; margin-top: 10px; }
 .v-hbars > div { display: grid; grid-template-columns: 420px 1fr 60px; gap: 18px; align-items: center; font-size: 22px; }
-.v-hbar { position: relative; height: 18px; border-radius: 9px; background: #F2F4F6; overflow: hidden; }
+.v-hbar { position: relative; height: 18px; border-radius: 9px; background: #FFFFFF; overflow: hidden; }
 .v-hbar b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 9px; background: #191F28; }
 .v-hbars .hi .v-hbar b { background: #1E6EF4; } .v-hbars .hi span, .v-hbars .hi em { color: #1E6EF4; font-weight: 800; }
 .v-hbars em { font-style: normal; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
@@ -211,14 +211,14 @@
 .v-map { flex: 1; min-height: 0; padding: 20px 40px; justify-content: center; }
 .v-map .map-svg { width: 100%; max-height: 640px; min-width: 0; }
 .v-calc { flex: 1; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; min-height: 0; }
-html.deck .con-scr { background: #F2F4F6 !important; }
+html.deck .con-scr { background: #FFFFFF !important; }
 html.deck .con-scr.bg-bk { background: #191F28 !important; }
 html.deck .con-scr .scr-head .txt-wrap { text-align: left !important; margin-left: 0 !important; max-width: none !important; }
 html.deck .con-scr { padding-left: 6.25% !important; padding-right: 6.25% !important; }
 html.deck .con-scr .scr-head .badge { color: #1E6EF4; }
 html.deck .con-scr .auto-stage { border-radius: 20px; background: #fff; }
-html.deck .portfolio > section.v-sec { padding: 0 !important; display: block !important; min-height: 0 !important; height: 100vh; background: #F2F4F6; }
-html.deck .portfolio { background: #F2F4F6; }
+html.deck .portfolio > section.v-sec { padding: 0 !important; display: block !important; min-height: 0 !important; height: 100vh; background: #FFFFFF; }
+html.deck .portfolio { background: #FFFFFF; }
 /* 아래쪽이 비지 않게: 머리 아래 마지막 덩어리가 남은 높이를 채우고, 면 안 글은 가운데로 */
 .v-canvas > .v-gap:last-child, .v-canvas > .v-gap:nth-last-child(2):has(+ .v-src), .v-canvas > .v-gap:has(+ .v-key) { flex: 1; max-height: none; min-height: 0; }
 .v-canvas > .v-row2.v-gap:not(:last-child):has(+ .v-row2) { flex: 1; }
@@ -302,3 +302,104 @@ html.deck .con-scr { padding-left: 5% !important; padding-right: 5% !important; 
 #v-ai .v-shotbig img { flex: 1 1 0; min-height: 0; object-fit: contain; object-position: top center; }
 #v-ai .v-split, #v-demo .v-split { min-height: 0; }
 #v-demo .v-shotbig img { max-height: 100%; object-fit: contain; }
+/* 회색 바탕과 회색 칸 없음: 흰 바탕, 흰 면은 1px 선으로 구분 */
+.v-card { border: 1px solid #D1D6DB; }
+.v-card.blue { border-color: #1E6EF4; }
+.v-shot-img { border: 1px solid #E5E8EB; }
+.v-manda span { background: #fff; border: 1px solid #D1D6DB; }
+.v-manda span.c { border-color: #1E6EF4; }
+.v-hbar { background: #E5E8EB; }
+
+/* 더블 다이아몬드: 마름모 비율 고정(가로 2 : 세로 1), 아래 과업 칸은 다이아몬드 반쪽과 같은 폭 */
+.v-ddw { width: min(100%, 1500px); margin-left: auto; margin-right: auto; display: flex; flex-direction: column; gap: 20px; }
+.v-dd { width: 100%; height: auto; aspect-ratio: 4 / 1; margin: 0; }
+.v-dd path { fill: #fff; stroke: #1E6EF4; stroke-width: 3; }
+.v-dd line { stroke: #1E6EF4; stroke-width: 1.5; stroke-dasharray: 6 6; }
+.v-dd text { text-anchor: middle; font-family: 'Pretendard Std', Pretendard, sans-serif; }
+.v-dd text.en { font-size: 40px; font-weight: 800; fill: #191F28; }
+.v-dd text.ko { font-size: 26px; font-weight: 700; fill: #1E6EF4; }
+.v-dd text.tag { font-size: 20px; font-weight: 700; fill: #6B7684; }
+#v-process .v-row4 { flex: none !important; }
+#v-process .v-row4 > .v-card { padding: 24px 28px; justify-content: flex-start; }
+#v-process .v-list li { font-size: 22px; }
+#v-process .v-ddw { flex: none !important; }
+
+/* 청사진: 하나의 표. 단계 머리는 굵고 크게, 줄 이름은 굵게, 칸 글은 보통 굵기의 진한 글씨 */
+.v-bp { grid-template-columns: 200px repeat(7, 1fr); gap: 0; border: 1px solid #D1D6DB; border-radius: 20px; overflow: hidden; background: #fff; }
+.v-bp-corner { border-bottom: 2px solid #191F28; }
+.v-bp-st { padding: 18px 10px 16px; text-align: center; border-bottom: 2px solid #191F28; border-left: 1px solid #E5E8EB; }
+.v-bp-st em { display: block; font-style: normal; font-size: 18px; font-weight: 800; color: #1E6EF4; }
+.v-bp-st b { display: block; font-size: 23px; font-weight: 800; color: #191F28; margin-top: 2px; }
+.v-bp-k { padding: 0 20px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.v-bp-k b { font-size: 23px; font-weight: 800; color: #191F28; }
+.v-bp-k span { font-size: 16px; font-weight: 600; color: #6B7684; }
+.v-bp-c { background: #fff !important; border-radius: 0; border-left: 1px solid #E5E8EB; min-height: 112px; padding: 14px 14px; font-size: 19px; font-weight: 600; color: #191F28 !important; line-height: 1.4; }
+.v-bp-c.r0 { font-weight: 700; }
+.v-bp-c.r2, .v-bp-c.r3 { font-weight: 500; color: #333D4B !important; }
+.v-bp-c.up { background: #1E6EF4 !important; color: #fff !important; font-weight: 800; border-left-color: #1E6EF4; }
+.v-bp-line { height: 26px; padding: 0 20px; }
+.v-bp-line::before { left: 0; right: 0; border-top-color: #B0B8C1; }
+.v-bp-line.main::before { border-top: 3px solid #1E6EF4; }
+.v-bp-line em { background: #fff; font-size: 15px; color: #6B7684; padding: 0 10px 0 0; }
+.v-bp-line.main em { color: #1E6EF4; font-weight: 800; }
+#v-blueprint .v-bp { flex: none !important; }
+
+/* 현장 면담 인용 */
+.v-q.big { font-size: 30px; line-height: 1.45; }
+.v-ph1 { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.v-ph1 img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: cover; border-radius: 20px; }
+.v-ph1 p { font-size: 18px; color: #333D4B; text-align: center; }
+#v-voices .v-stack > .v-card { justify-content: center; }
+
+/* 자문과 검토 35곳 */
+.v-partners { display: grid; grid-template-columns: 1fr 2fr 1.2fr; gap: 20px; flex: 1; min-height: 0; }
+.v-partners .v-card { padding: 26px 28px; justify-content: flex-start; min-height: 0; }
+.v-plist { list-style: none; display: grid; gap: 9px; }
+.v-pg-uni .v-plist { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.v-plist li { display: flex; flex-direction: column; gap: 1px; }
+.v-plist b { font-size: 17px; font-weight: 800; color: #191F28; line-height: 1.3; }
+.v-plist span { font-size: 15px; color: #4E5968; line-height: 1.35; }
+
+/* 의견 반영 6칸 */
+.v-vd { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 20px; flex: 1; min-height: 0; }
+.v-vd .v-card { padding: 26px 30px; gap: 8px; justify-content: flex-start; }
+.v-vd .v-q { font-size: 21px; }
+.v-vd .v-prom-b b { font-size: 21px; }
+
+/* 직접 사용과 반영 표 */
+.v-ub { display: grid; grid-template-columns: 1.1fr 1fr 1.1fr; border: 1px solid #D1D6DB; border-radius: 20px; overflow: hidden; flex: 1; align-content: stretch; }
+.v-ub > * { padding: 0 28px; display: flex; align-items: center; justify-content: center; text-align: center; border-top: 1px solid #E5E8EB; min-height: 0; text-wrap: balance; }
+.v-ub > .v-lab { border-top: 0; border-bottom: 2px solid #191F28; padding: 18px 28px; font-size: 22px; color: #191F28; }
+.v-ub-who { font-size: 23px; font-weight: 800; }
+.v-ub-used { font-size: 21px; color: #333D4B; }
+.v-ub-c { font-size: 23px; font-weight: 800; color: #1E6EF4; }
+
+/* 수정 전후 */
+.v-rd { justify-content: center !important; gap: 14px !important; }
+.v-rd p { font-size: 22px; line-height: 1.45; display: flex; gap: 14px; }
+.v-rd p span { flex: none; width: 56px; font-weight: 800; }
+.v-rd-a { color: #6B7684; } .v-rd-a span { color: #6B7684; }
+.v-rd-b { color: #191F28; font-weight: 700; } .v-rd-b span { color: #1E6EF4; }
+/* 더블 다이아몬드 크게: 남는 높이를 다이아몬드가 쓰고, 과업 글은 크게 */
+.v-ddw { width: min(100%, 1760px); gap: 24px; }
+#v-process .v-list li { font-size: 25px; line-height: 1.45; }
+#v-process .v-row4 > .v-card { padding: 28px 32px; }
+.v-dd text.en { font-size: 44px; } .v-dd text.ko { font-size: 28px; } .v-dd text.tag { font-size: 22px; }
+/* 청사진: 표가 남는 높이를 채움, 칸 글 크게 */
+#v-blueprint .v-bp { flex: 1 !important; grid-template-rows: auto 1fr 30px 1fr 30px 1fr 30px 1fr; }
+.v-bp-st b { font-size: 25px; } .v-bp-st em { font-size: 19px; }
+.v-bp-k b { font-size: 25px; } .v-bp-k span { font-size: 17px; }
+.v-bp-c { font-size: 21px; min-height: 0; }
+.v-bp-line em { font-size: 16px; }
+/* 자문 35곳: 글 크게, 칸 높이를 고르게 나눔 */
+.v-plist { flex: 1; grid-auto-rows: 1fr; gap: 6px; }
+.v-plist li { justify-content: center; }
+.v-plist b { font-size: 20px; } .v-plist span { font-size: 17px; }
+/* 의견 반영: 인용과 바꾼 것 크게 */
+.v-vd .v-q { font-size: 24px; line-height: 1.45; } .v-vd .v-who { font-size: 18px; }
+.v-vd .v-prom-b b { font-size: 24px; } .v-vd .v-prom-b span { font-size: 19px; }
+/* 수정 전후 크게 */
+.v-rd .v-k.sm { font-size: 32px; }
+.v-rd p { font-size: 26px; } .v-rd p span { width: 64px; }
+/* 직접 사용 표 글 크게 */
+.v-ub-who, .v-ub-c { font-size: 26px; } .v-ub-used { font-size: 23px; } .v-ub > .v-lab { font-size: 24px; }

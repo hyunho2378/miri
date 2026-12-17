@@ -4,7 +4,8 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LINKS } from './caseCopy3.js';
+import { LINKS, INTERVIEW, RESEARCH as VOICES, PARTNERS, DELIVER as USED_BY, BLUEPRINT as BP } from './caseCopy3.js';
+import { REDESIGN } from './caseCopy4.js';
 import { WHYS, REAL } from './caseCopy4.js';
 import './deck23.css';
 
@@ -139,19 +140,25 @@ export const Terms = () => (
 export const DD = () => (
   <V id="v-process">
     <Head eye="Double Diamond 단계별 과업" title="수업에서 배운 방법을 단계마다 적용하고 산출물로 남겼습니다." sub="넓게 조사하고 좁혀 정의한 뒤, 다시 넓게 발상하고 좁혀 서비스로 만들었습니다." />
-    <svg className="v-dd v-in" viewBox="0 0 1680 150" aria-hidden="true">
-      <path d="M2 75 L420 4 L838 75 L420 146 Z" /><path d="M842 75 L1260 4 L1678 75 L1260 146 Z" />
-      <text x="210" y="84">Discover</text><text x="630" y="84">Define</text><text x="1050" y="84">Develop</text><text x="1470" y="84">Deliver</text>
-    </svg>
-    <div className="v-row4 v-gap">
-      {[
-        ['Discover', '발견', ['산불 기록과 위성 영상 조사', '현장 면담 2곳과 서면 회신 51건', '이해관계자 지도']],
-        ['Define', '정의', ['말과 행동 비교', '5 Whys', '진짜 문제 정의와 POV, HMW 3개']],
-        ['Develop', '전개', ['What If와 만다라트 아이디어 24개', '3가지 기준으로 수렴, 약속 4가지', '서비스 청사진과 공동창의, AI 검증']],
-        ['Deliver', '전달', ['사용성 평가 과제 4개', '만족도 10문항, 평균 4.4점', '결과 분석과 화면 수정']],
-      ].map(([en, ko, did]) => (
-        <div key={en} className="v-card v-in"><p className="v-lab">{ko}</p><b className="v-k">{en}</b><ul className="v-list">{did.map((d) => <li key={d}>{d}</li>)}</ul></div>
-      ))}
+    <div className="v-ddw v-gap">
+      <svg className="v-dd v-in" viewBox="0 0 1600 400" aria-hidden="true">
+        <path d="M2 200 L400 4 L798 200 L400 396 Z" /><path d="M802 200 L1200 4 L1598 200 L1200 396 Z" />
+        <line x1="400" y1="4" x2="400" y2="396" /><line x1="1200" y1="4" x2="1200" y2="396" />
+        {[['Discover', '발견', 230], ['Define', '정의', 570], ['Develop', '전개', 1030], ['Deliver', '전달', 1370]].map(([en, ko, x]) => (
+          <g key={en}><text className="en" x={x} y="200">{en}</text><text className="ko" x={x} y="244">{ko}</text></g>
+        ))}
+        <text className="tag" x="200" y="380">발산</text><text className="tag" x="600" y="380">수렴</text><text className="tag" x="1000" y="380">발산</text><text className="tag" x="1400" y="380">수렴</text>
+      </svg>
+      <div className="v-row4">
+        {[
+          ['산불 기록과 위성 영상 조사', '현장 면담 2곳과 서면 회신 51건', '이해관계자 지도'],
+          ['말과 행동 비교', '5 Whys', '진짜 문제 정의와 POV, HMW 3개'],
+          ['What If와 만다라트 아이디어 24개', '3가지 기준으로 수렴, 약속 4가지', '서비스 청사진과 공동창의, AI 검증'],
+          ['사용성 평가 과제 4개', '만족도 10문항, 평균 4.4점', '결과 분석과 화면 수정'],
+        ].map((did, i) => (
+          <div key={i} className="v-card v-in"><ul className="v-list">{did.map((d) => <li key={d}>{d}</li>)}</ul></div>
+        ))}
+      </div>
     </div>
   </V>
 );
@@ -220,6 +227,55 @@ export const Research = () => (
     </div>
   </V>
 );
+// 현장 목소리: 면담에서 들은 말 그대로
+export const Voices = () => (
+  <V id="v-voices">
+    <Head eye="Discover 현장 면담" title="현장 담당자는 사람이 정해져 있어도 그날 오지 않으면 다음 방법이 없다고 말했습니다." sub="2026. 10. 26. 망상동 행정복지센터와 동해시노인종합복지관 주간보호센터에서 들은 말입니다." />
+    <div className="v-split v-gap">
+      <div className="v-stack">
+        {[
+          ['“만약에 연락이 안되면 더 이상 할 방도가 없죠”', '망상동 행정복지센터 배종수 주무관'],
+          ['“누워서 이동하는 분이 있으면 차 한 대에 한 명만 탈 수 있습니다.”', '동해시노인종합복지관 주간보호센터 사회복지사'],
+          ['“체계는 갖춰 두었지만 지정된 사람이 오지 않는 경우는 대비하지 못했습니다.”', '망상동 행정복지센터 배종수 주무관'],
+        ].map(([q, w], i) => <div key={q} className={`v-card v-in${i === 0 ? ' blue' : ''}`}><p className="v-q big">{q}</p><p className="v-who">{w}</p></div>)}
+      </div>
+      <div className="v-ph1 v-in"><img src="/v3/photo-mangsang.webp" alt="망상동 행정복지센터 면담" /><p>2026. 10. 26. 망상동 행정복지센터 면담</p></div>
+    </div>
+  </V>
+);
+// 함께 검토한 곳: 공공기관과 대학, 민간과 시민사회
+export const Partners = () => {
+  const g = PARTNERS.groups;
+  const total = g.reduce((n, x) => n + x.items.length, 0);
+  return (
+    <V id="v-partners">
+      <Head eye="Discover 자문과 검토" title={`공공기관과 대학, 민간과 시민사회 ${total}곳이 의견을 보냈습니다.`} sub="서면 자문과 면담, 전화, 공개 화면 직접 사용으로 받은 의견을 계산 규칙과 화면에 옮겼습니다." />
+      <div className="v-partners v-gap">
+        {g.map((grp) => (
+          <div key={grp.id} className={`v-card v-in v-pg-${grp.id}`}>
+            <p className="v-lab">{grp.name} {grp.items.length}곳</p>
+            <ul className="v-plist">{grp.items.map((it) => <li key={it.n}><b>{it.n}</b><span>{it.r}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </V>
+  );
+};
+// 받은 의견과 바꾼 것
+export const VoiceToDesign = () => (
+  <V id="v-voice-design">
+    <Head eye="Discover 의견 반영" title="전문가와 기관이 짚은 문제를 계산 규칙과 화면으로 바꿨습니다." sub="받은 의견 원문과 그 뒤에 바꾼 내용을 나란히 놓았습니다." />
+    <div className="v-vd v-gap">
+      {VOICES.cards.map((c) => (
+        <div key={c.who} className="v-card v-in">
+          <p className="v-q">“{c.q}”</p><p className="v-who">{c.who}</p>
+          <div className="v-prom-b"><span>바꾼 것</span><b>{c.c}</b></div>
+        </div>
+      ))}
+    </div>
+  </V>
+);
+
 export const SayDo = () => (
   <V id="v-saydo">
     <Head eye="Discover 인사이트" title="도와줄 사람을 지정해 두었지만 그날 움직일지는 확인하지 않았습니다." sub="담당 기관이 한 말과 실제 기록을 나란히 놓고 차이를 찾았습니다." />
@@ -340,20 +396,20 @@ export const Promise4 = () => (
 export const Blueprint = () => {
   const stages = ['평시 명부 확인', '부족분 계산', '발령', '배정', '이송', '재배정', '소방 인계'];
   const rows = [
-    ['고객 행동', ['주민과 돌봄 인력이 상태 변화를 알림', '주민 접점 없음', '재난문자를 받고 대기', '도우미가 문자 링크로 수락', '탑승해 대피소로 이동', '늦으면 다른 차를 기다림', '미이송이면 소방 구조 대기']],
-    ['앞무대', ['명부와 서류 읽기, 현장 소식', '부족분 계산과 현황판', '마을별 발령 기한', '배정 알림과 배정 검토', '도우미 단계 버튼과 진행 현황', '실패 건 위로 올림과 교체 후보', '소방 인계 목록과 이송 기록'], [1, 1, 0, 0, 1, 0, 1]],
-    ['뒷무대', ['AI 판독 초안과 개인정보 가림', '차량과 정원으로 규칙 계산', '마을별 도달 시각 계산', '추천 배정과 서명 링크 발급', '도착 지연 경고와 보고 저장', '10분 무응답 도우미 제외', '종료 집계와 링크 거부']],
-    ['지원 프로세스', ['CLOVA OCR과 HyperCLOVA X', '대피시설과 길찾기 경로', '산불위험예보와 기상특보', '협약 차량과 도우미 명단', '대피소 운영 기관', '추가 차량 요청 경로', '소방 구급 자료 3종']],
+    ['고객 행동', '주민과 도우미', ['돌봄 인력이 몸 상태 변화를 알림', '주민 접점 없음', '재난문자를 받고 대기', '도우미가 문자 링크로 수락', '탑승해 대피소로 이동', '늦으면 다른 차를 기다림', '못 옮긴 분은 소방 구조 대기']],
+    ['앞무대', '화면에 보이는 일', ['명부와 서류 읽기, 현장 소식', '부족분 계산과 현황판', '마을별 발령 기한', '배정 알림과 배정 검토', '도우미 단계 버튼과 진행 현황', '실패 건 위로 올림과 교체 후보', '소방 인계 목록과 이송 기록'], [1, 1, 0, 0, 1, 0, 1]],
+    ['뒷무대', '보이지 않는 처리', ['AI 판독 초안과 개인정보 가림', '차량과 정원으로 규칙 계산', '마을별 도달 시각 계산', '추천 배정과 서명 링크 발급', '도착 지연 경고와 보고 저장', '10분 무응답 도우미 제외', '종료 집계와 링크 거부']],
+    ['지원 프로세스', '외부 자료와 기관', ['CLOVA OCR과 HyperCLOVA X', '대피시설과 길찾기 경로', '산불위험예보와 기상특보', '협약 차량과 도우미 명단', '대피소 운영 기관', '추가 차량 요청 경로', '소방 구급 자료 3종']],
   ];
   const lines = ['상호작용선', '가시선', '내부 상호작용선'];
   return (
     <V id="v-blueprint">
-      <Head eye="Develop 서비스 청사진 To-Be" title="미리는 계산과 약속, 인계를 불이 나기 전으로 옮깁니다." sub="가시선 위는 사용자가 보는 화면, 아래는 보이지 않는 처리입니다. 파랑 칸은 앞무대로 올린 정보입니다." />
+      <Head eye="Develop 서비스 청사진 To-Be" title="미리는 계산과 약속, 인계를 불이 나기 전으로 옮깁니다." sub="가시선 위는 사용자가 보는 화면, 아래는 보이지 않는 처리입니다. 파랑 칸은 미리가 새로 앞무대로 올린 정보입니다." />
       <div className="v-bp v-gap v-in">
-        <span />{stages.map((s, i) => <b key={s} className="v-bp-st"><em>{nn(i)}</em>{s}</b>)}
-        {rows.map(([k, cells, up], r) => [
-          <b key={k} className="v-bp-k">{k}</b>,
-          ...cells.map((c, j) => <span key={k + j} className={`v-bp-c${up?.[j] ? ' up' : ''}`}>{c}</span>),
+        <span className="v-bp-corner" />{stages.map((st, i) => <div key={st} className="v-bp-st"><em>{nn(i)}</em><b>{st}</b></div>)}
+        {rows.map(([k, kk, cells, up], r) => [
+          <div key={k} className="v-bp-k"><b>{k}</b><span>{kk}</span></div>,
+          ...cells.map((c, j) => <span key={k + j} className={`v-bp-c r${r}${up?.[j] ? ' up' : ''}`}>{c}</span>),
           r < 3 ? <p key={k + 'l'} className={`v-bp-line${r === 1 ? ' main' : ''}`}><em>{lines[r]}</em></p> : null,
         ])}
       </div>
@@ -451,6 +507,32 @@ export const EvalAnalysis = () => (
     <div className="v-row2 v-gap">
       <div className="v-card blue v-in v-ana"><p className="v-lab">가장 높음</p><b className="v-big" data-n="4.8" data-u="점">4.8점</b><b className="v-k sm">AI가 읽은 결과를 서류 원문과 맞대어 확인할 수 있었다</b><p className="v-v">AI가 초안을 만들고 담당자가 근거 문구를 원문 위에서 확인하는 구조를 믿었습니다.</p></div>
       <div className="v-card v-in v-ana"><p className="v-lab">가장 낮음</p><b className="v-big" data-n="3.6" data-u="점">3.6점</b><b className="v-k sm">처음 보는 화면에서 다음에 누를 곳을 찾을 수 있었다</b><p className="v-v">점수 50개 중 3점 3개가 모두 이 문항입니다. 화면마다 쓰는 법을 알려 주는 안내 단추를 훈련 발령에서 함께 확인합니다.</p></div>
+    </div>
+  </V>
+);
+
+// 실제 담당자와 전문가의 직접 사용
+export const UsedBy = () => (
+  <V id="v-used-by">
+    <Head eye="Deliver 직접 사용과 반영" title="실제 담당자와 전문가가 공개 화면을 직접 써 보고 고칠 곳을 짚었습니다." sub="누가 무엇을 써 봤는지와 그 뒤에 바꾼 화면입니다." />
+    <div className="v-ub v-gap v-in">
+      <p className="v-lab">사용한 사람</p><p className="v-lab">써 본 화면</p><p className="v-lab">바꾼 것</p>
+      {USED_BY.rows.map((r) => [
+        <b key={r.who} className="v-ub-who">{r.who}</b>,
+        <span key={r.who + 'u'} className="v-ub-used">{r.used}</span>,
+        <b key={r.who + 'c'} className="v-ub-c">{r.c}</b>,
+      ])}
+    </div>
+  </V>
+);
+// 휴대폰에서 직접 해 보며 줄인 숫자
+export const Redesign = () => (
+  <V id="v-redesign">
+    <Head eye="Deliver 평가 뒤 수정" title="같은 일을 휴대폰에서 직접 해 보며 글자와 누르는 횟수를 줄였습니다." sub={REDESIGN.study} />
+    <div className="v-grid3 v-gap">
+      {REDESIGN.rows.map((r) => (
+        <div key={r.k} className="v-card v-in v-rd"><b className="v-k sm">{r.k}</b><p className="v-rd-a"><span>이전</span>{r.a}</p><p className="v-rd-b"><span>이후</span>{r.b}</p></div>
+      ))}
     </div>
   </V>
 );
