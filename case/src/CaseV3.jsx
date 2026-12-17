@@ -23,7 +23,7 @@ import {
 import { AutoScreen } from './Autoplay.jsx';
 import { FirstProblem, SayDo, FiveWhys, RealProblem, Contributors, PartnerMap, Situation, Roles, AsIsToBe, LogicLab, AILab, DispatchFlow, Access, Architecture, Redesign, Impact } from './Backstage.jsx';
 import './backstage.css';
-import * as D23 from './Deck23.jsx';
+import * as D23 from './Deck24.jsx';
 import { useDeckNav, useDeckMotion, DeckCounter, HeroTeam, Terms, DIAMOND_DECK, Ideate, Mandala, Converge, Different, CoCreate, EvalPlan, EvalResult, EvalAnalysis, DemoChapter, Lessons, Award, TEAM, AIUse, AIFlow, AICheck, PSlide } from './DeckExtra.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1033,9 +1033,9 @@ export default function CaseV3({ deck = false }) {
 // 디자인은 본선 발표 덱(v23)을 따른 Deck23 장을 쓰고, 지도와 계산, 시연 화면은 케이스 스터디의 움직이는 부품을 그대로 넣는다
 function MapV() {
   return (
-    <D23.V id="v-define-map">
+    <D23.V id="v-define-map" foot="02 Define  이해관계자 지도">
       <D23.VHead eye="Define 이해관계자 지도" title={<>주민 1명을 옮기려면 여러 기관이 움직여야 합니다.<br />그런데 기관 사이를 잇는 약속이 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
-      <div className="v-card v-map v-gap v-in"><StakeholderMap /></div>
+      <div className="b-map b-push b-in"><StakeholderMap /></div>
     </D23.V>
   );
 }
@@ -1049,14 +1049,14 @@ function CalcV() {
     return () => clearInterval(id);
   }, [vis, user]);
   return (
-      <D23.V id="v-shortage">
+      <D23.V id="v-shortage" foot="05 Demo  부족분 계산">
         <D23.VHead eye="시연 부족분 계산" title="승용차 20대를 평소에 협약해 둘 경우 이동 불가 인원은 0명이 됩니다." sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
-        <div className="v-calc v-gap">
-          <div className="v-stack">
-            <div className="v-card v-in"><p className="v-lab">계산식</p><b className="v-k">차량 수 × 회차 수 × 정원 = 이동 가능 인원</b><p className="v-v">회차 수는 쓸 수 있는 시간을 왕복 시간으로 나눈 값입니다.</p></div>
-            <div className="v-card v-in"><p className="v-lab">동해 기준</p><b className="v-k">대상 848명, 지금 차량 39대로 이동 불가 291명</b><p className="v-v">대피 구역 12개 마을의 재가 요양 주민을 공개 통계로 추정한 숫자입니다.</p></div>
+        <div className="b-calc b-push">
+          <div className="b-calc-t">
+            <p className="b-in"><em>계산식</em><b>차량 수 × 회차 수 × 정원 = 이동 가능 인원</b><span>회차 수는 쓸 수 있는 시간을 왕복 시간으로 나눈 값입니다.</span></p>
+            <p className="b-in"><em>동해 기준</em><b>대상 848명, 지금 차량 39대로 이동 불가 291명</b><span>대피 구역 12개 마을의 재가 요양 주민을 공개 통계로 추정한 숫자입니다.</span></p>
           </div>
-          <div className="v-card v-in"><ShortageCalc value={cars} onChange={(v) => { setUser(true); setCars(v); }} /></div>
+          <div className="b-calc-w b-in"><ShortageCalc value={cars} onChange={(v) => { setUser(true); setCars(v); }} /></div>
         </div>
       </D23.V>
   );
@@ -1070,7 +1070,6 @@ function CaseDeck() {
   const pos = useDeckNav();
   return (
     <div className="portfolio">
-      <StageNav deck />
       <DeckCounter pos={pos} />
 
       {/* Title, 주제 소개 */}
