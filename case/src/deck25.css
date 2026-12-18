@@ -565,3 +565,10 @@ html.deck #v-define-map .nd.box rect { stroke: none !important; fill: #FFFFFF !i
 .c-cv p.c-cv-s { font-weight: 500; }
 .c-cv p.c-cv-team { font-weight: 700; }
 .c-cv .c-cv-tile { width: 112px; height: 112px; border-radius: 0; }
+.c-cv p.c-cv-team span { margin-left: 24px; font-weight: 500; color: #111214; }
+#v-overview .c-sum { margin-bottom: 32px; }
+#v-overview .c-sum dl { grid-template-columns: 170px 1fr; gap: 12px 24px; font-size: 22px; }
+#v-overview .c-sum dt { color: #1E6EF4; font-weight: 700; }
+#v-overview .c-sum dd { font-weight: 600; line-height: 1.45; }
+#v-overview .c-strip { margin-top: 28px; }
+#v-overview .c-strip span { display: none; }

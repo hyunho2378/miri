@@ -1049,7 +1049,7 @@ function CalcV() {
     return () => clearInterval(id);
   }, [vis, user]);
   return (
-      <D23.V id="v-shortage" foot="05 Demo  부족분 계산">
+      <D23.V id="v-shortage" foot="04 Prototype  부족분 계산">
         <D23.VHead eye="Shortage Calculator" title="승용차 20대를 평소에 협약해 두면 이동 불가 인원이 남지 않습니다." sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
         <div className="b-calc b-push">
           <div className="b-calc-t">
@@ -1072,13 +1072,13 @@ function CaseDeck() {
     <div className="portfolio">
       <DeckCounter pos={pos} />
 
-      {/* Title, 주제 소개 */}
+      {/* Title, 주제 요약, DD 단계별 과업 */}
       <D23.Cover />
       <D23.Topic />
       <D23.DD />
 
-      {/* 01 Discover */}
-      <D23.Chapter id="discover" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" ko="발견" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 망상동 행정복지센터와 복지관을 찾아가 확인했습니다." />
+      {/* 01 Empathize (Discover) */}
+      <D23.Chapter id="discover" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" ko="사용자 조사, Discover" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 망상동 행정복지센터와 복지관을 찾아가 확인했습니다." />
       <D23.Fire />
       <D23.NowSystem />
       <D23.Research />
@@ -1088,14 +1088,14 @@ function CaseDeck() {
       <D23.SayDo />
 
       {/* 02 Define */}
-      <D23.Chapter id="define" photo="/v3/real/mukho-hill.webp" n="02" en="Define" ko="정의" lead="담당자가 면담에서 한 말과 2022년 산불 기록이 달랐고, 그 차이가 생기는 원인을 찾았습니다." />
+      <D23.Chapter id="define" photo="/v3/real/mukho-hill.webp" n="02" en="Define" ko="진짜 문제, Define" lead="담당자가 면담에서 한 말과 2022년 산불 기록이 달랐고, 그 차이가 생기는 원인을 찾았습니다." />
       <MapV />
       <D23.Whys />
       <D23.Real />
       <D23.Hmw />
 
-      {/* 03 Develop */}
-      <D23.Chapter id="develop" photo="/v3/photo-bang.webp" n="03" en="Develop" ko="발상과 시제품" lead="진짜 문제는 도와줄 사람과 차가 대피 발령 때 올지 모른다는 점이었습니다. 발령 전에 확인하는 방법을 찾았습니다." />
+      {/* 03 Ideate (Develop) */}
+      <D23.Chapter id="develop" photo="/v3/photo-bang.webp" n="03" en="Ideate" ko="아이데이션과 통합, Develop" lead="진짜 문제는 도와줄 사람과 차가 대피 발령 때 올지 모른다는 점이었습니다. 발령 전에 확인하는 방법을 찾았습니다." />
       <D23.Method />
       <D23.Manda />
       <D23.Converge />
@@ -1103,28 +1103,29 @@ function CaseDeck() {
       <D23.Blueprint />
       <D23.Different />
       <D23.CoCreate />
+
+      {/* 04 Prototype: 최종 솔루션 시연과 AI 적용 */}
+      <D23.Chapter id="demo-ch" photo="/v3/mock-desk.webp" n="04" en="Prototype" ko="최종 솔루션 시연과 AI 적용, Develop" lead="실제로 작동하는 담당자 웹과 도우미 휴대폰을 보여 드리고, AI가 맡은 서류 읽기를 자세히 설명합니다." />
+      <D23.Demo />
+      {SCREENS.filter((sc) => sc.id === 'intake').map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
       <D23.AIWhy />
       <D23.AI />
       <D23.AIRule />
       <D23.AIModel />
       <D23.AICheck />
+      {SCREENS.filter((sc) => ['dash', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
+      <CalcV />
 
-      {/* 04 Deliver */}
-      <D23.Chapter id="deliver" photo="/v3/photo-yoo.webp" n="04" en="Deliver" ko="사용성 평가" lead="만든 서비스가 실제 업무에 쓰일 수 있는지 담당자와 전문가에게 직접 시험했습니다." />
+      {/* 05 Evaluate (Deliver) */}
+      <D23.Chapter id="deliver" photo="/v3/photo-yoo.webp" n="05" en="Evaluate" ko="사용성 평가, Deliver" lead="계획한 과제 4개로 한림대학교 교수와 동해시 공무원 5명을 평가하고 결과를 분석해 화면을 고쳤습니다." />
       <D23.EvalPlan />
       <D23.EvalResult />
       <D23.EvalAnalysis />
       <D23.UsedBy />
       <D23.Redesign />
 
-      {/* 05 시연 */}
-      <D23.Chapter id="demo-ch" photo="/v3/mock-desk.webp" n="05" en="Demo" ko="최종 결과물 시연" lead="평가에서 쓴 흐름 그대로 실제 서비스를 보여 드립니다." />
-      <D23.Demo />
-      {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
-      <CalcV />
-
       {/* 06 Lessons Learned */}
-      <D23.Chapter id="lessons-ch" photo="/v3/award/award-stand.jpg" n="06" en="Lessons Learned" ko="배운 점" lead="과정에서 찾은 발견점과 결과를 정리합니다." />
+      <D23.Chapter id="lessons-ch" photo="/v3/award/award-stand.jpg" n="06" en="Lessons Learned" ko="학습 내용과 발견점, 소감" lead="과정에서 배운 방법과 찾은 발견점, 결과를 정리합니다." />
       <D23.Lessons />
       <D23.Award />
     </div>

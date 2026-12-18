@@ -92,7 +92,7 @@ export const Cover = () => (
       <h1 className="c-cv-name b-in">미리</h1>
       <p className="c-cv-t b-in">걷기 어려운 주민을 옮겨 줄 사람과 차,<br />불이 나기 전에 약속해 둡니다.</p>
       <p className="c-cv-s b-in">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
-      <p className="c-cv-team b-in">Team {TEAM23.name}</p>
+      <p className="c-cv-team b-in">Team {TEAM23.no} {TEAM23.name}<span>{TEAM23.people.join('  ')}</span></p>
       <div className="c-cv-shot b-in"><img src="/v3/scr-01.webp" alt="미리 담당자 현황판" /></div>
     </div>
   </V>
@@ -100,13 +100,15 @@ export const Cover = () => (
 
 // ───── 주제 소개 ─────
 export const Topic = () => (
-  <V id="v-overview" foot="주제 소개">
+  <V id="v-overview" foot="주제 요약">
     <div className="c-sum b-in">
       <dl>
-        <dt>대상</dt><dd>동해시 대피 구역 12개 마을의 재가 요양 주민 848명</dd>
-        <dt>사용자</dt><dd>동 재난 담당자(웹), 대피 도우미(휴대폰)</dd>
-        <dt>결과</dt><dd>사용성 과제 성공률 100%, 만족도 5점 만점에 4.4점</dd>
-        <dt>팀</dt><dd>주현호와 허준희, 김서환, 김채린</dd>
+        <dt>주제명</dt><dd>미리, 재난취약자를 위한 산불 사전 이송 배정 서비스</dd>
+        <dt>문제</dt><dd>동 재난 담당자는 주민을 옮겨 줄 사람과 차가 대피 발령 때 올지 불이 난 뒤에야 압니다.</dd>
+        <dt>대상과 사용자</dt><dd>동해시 대피 구역 12개 마을 재가 요양 주민 848명, 동 재난 담당자(웹)와 대피 도우미(휴대폰)</dd>
+        <dt>해결</dt><dd>도우미 동의와 승용차 협약, 몸 상태 소식, 소방 인계를 불이 나기 전에 약속하고 마을별 부족분을 계산합니다.</dd>
+        <dt>AI 적용</dt><dd>CLOVA OCR과 HyperCLOVA X가 서류를 읽어 이송 등급 초안을 만들고, 담당자가 원문과 대조해 확정합니다.</dd>
+        <dt>평가 결과</dt><dd>한림대학교 교수와 동해시 공무원 5명, 과제 성공률 100%, 만족도 5점 만점에 4.4점</dd>
       </dl>
     </div>
     <Title eye="Service Overview">미리는 평소 계산부터 소방 인계까지 한 서비스에서 처리합니다.</Title>
@@ -127,7 +129,7 @@ export const Topic = () => (
 );
 export const DD = () => (
   <V id="v-process" foot="Double Diamond 단계별 과업">
-    <Title eye="Design Process" sub="넓게 조사하고 좁혀 정의한 뒤, 다시 넓게 발상하고 좁혀 서비스로 만들었습니다.">조사와 정의, 발상과 평가를 더블 다이아몬드 순서로 진행했습니다.</Title>
+    <Title eye="Design Process" sub="강의계획서의 Empathize부터 Evaluate까지를 Double Diamond 4단계에 맞춰 진행했습니다.">조사와 정의, 발상과 평가를 더블 다이아몬드 순서로 진행했습니다.</Title>
     <div className="c-panel c-dd b-in">
       <svg className="c-dd-svg" viewBox="0 0 1600 360" aria-hidden="true">
         <path d="M4 180 L400 6 L796 180 L400 354 Z" /><path d="M804 180 L1200 6 L1596 180 L1200 354 Z" />
@@ -135,10 +137,10 @@ export const DD = () => (
       </svg>
       <div className="c-dd-cols">
         {[
-          ['발견', ['산불 기록과 위성 영상', '현장 면담과 자문 35곳', '이해관계자 지도']],
-          ['정의', ['말과 행동 비교', '5 Whys', '진짜 문제와 POV, HMW 3개']],
-          ['전개', ['What If와 만다라트 24개', '수렴과 약속 4가지', '청사진과 공동창의, AI 검증']],
-          ['전달', ['사용성 평가 과제 4개', '만족도 10문항 4.4점', '직접 사용과 화면 수정']],
+          ['Empathize', ['산불 기록과 현행 대피 체계', '망상동과 복지관 면담, 자문 35곳', '말과 행동 비교로 인사이트']],
+          ['Define', ['이해관계자 지도', '5 Whys와 진짜 문제', 'POV와 HMW 3개']],
+          ['Ideate, Prototype', ['What If와 만다라트 24개', '수렴과 약속 4가지, 청사진', '작동하는 웹과 휴대폰, AI 서류 읽기']],
+          ['Evaluate', ['사용성 평가 과제 4개', '만족도 10문항 4.4점', '평가 뒤 화면 수정']],
         ].map(([ko, did]) => (
           <div key={ko} className="c-card"><b>{ko}</b><ul>{did.map((d) => <li key={d}>{d}</li>)}</ul></div>
         ))}
@@ -161,7 +163,7 @@ export const Chapter = ({ id, n, en, ko, lead, photo }) => (
 export const Fire = () => {
   const pts = [['01:08', '강릉 옥계면 남양리에서 발화', 0], ['02:40', '망상동 만우마을에 대피 문자', 0.375], ['05:10', '망상동 마을까지 불이 덮침', 1]];
   return (
-    <V id="v-context" foot="01 Discover  산불 기록">
+    <V id="v-context" foot="01 Empathize  산불 기록">
       <Title eye="Background" sub="2022. 3. 5. 강릉 옥계에서 난 불이 동해 망상동 마을까지 번져 주민 228명이 대피했습니다.">강릉 옥계에서 난 불이 4시간 2분 만에 동해 망상동을 덮쳤습니다.</Title>
       <div className="c-fire b-in">
         <figure className="c-card c-photo"><img src="/v3/real/nasa.webp" alt="2022. 3. 5. 동해안 산불 위성 영상" /><figcaption>2022. 3. 5. 동해안 산불 위성 영상, NASA</figcaption></figure>
@@ -184,7 +186,7 @@ export const Fire = () => {
   );
 };
 export const NowSystem = () => (
-  <V id="v-situation" foot="01 Discover  현행 대피 체계">
+  <V id="v-situation" foot="01 Empathize  현행 대피 체계">
     <Title eye="Current System" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">동해시에는 제때 옮길 수 있는지 계산하는 단계가 없습니다.</Title>
     <div className="c-panel c-flow b-in">
       <p className="c-panel-t">지금의 대피 지원 흐름</p>
@@ -200,7 +202,7 @@ export const NowSystem = () => (
   </V>
 );
 export const Research = () => (
-  <V id="v-research" foot="01 Discover  사용자 조사">
+  <V id="v-research" foot="01 Empathize  사용자 조사">
     <Title eye="User Research" sub="2026. 10. 26. 망상동 행정복지센터와 동해시노인종합복지관을 찾아갔습니다.">망상동 주무관과 복지관 사회복지사, 현직 소방관을 만나 물었습니다.</Title>
     <div className="c-research b-in">
       <div className="c-photos">
@@ -222,7 +224,7 @@ export const Research = () => (
   </V>
 );
 export const Voices = () => (
-  <V id="v-voices" foot="01 Discover  현장 면담">
+  <V id="v-voices" foot="01 Empathize  현장 면담">
     <Title eye="Interview" sub="배종수 주무관과 복지관 사회복지사는 지정된 도우미가 대피 발령 때 오는지를 같이 짚었습니다.">지정된 도우미가 오지 않을 때 쓸 대책이 없었습니다.</Title>
     <div className="c-panel c-voices b-in">
       <p className="c-panel-t band">면담에서 들은 말</p>
@@ -245,7 +247,7 @@ export const Partners = () => {
   const total = g.reduce((n, x) => n + x.items.length, 0);
   const ic = { pub: 'safe', uni: 'av-prof', civ: 'tong' };
   return (
-    <V id="v-partners" foot="01 Discover  자문과 검토">
+    <V id="v-partners" foot="01 Empathize  자문과 검토">
       <Title eye="Expert Network" sub="서면 자문과 면담, 전화와 공개 화면 직접 사용으로 받은 의견을 계산 규칙과 화면에 옮겼습니다.">동해시청 안전과와 한림대 교수, 한국척수장애인협회가 계산 조건을 짚었습니다.</Title>
       <div className="c-partners b-in">
         {g.map((grp) => (
@@ -259,7 +261,7 @@ export const Partners = () => {
   );
 };
 export const VoiceToDesign = () => (
-  <V id="v-voice-design" foot="01 Discover  의견 반영">
+  <V id="v-voice-design" foot="01 Empathize  의견 반영">
     <Title eye="Feedback to Design">전문가와 기관이 짚은 문제를 계산 규칙과 화면으로 바꿨습니다.</Title>
     <div className="c-vd b-in">
       {VOICES.cards.map((c) => (
@@ -272,7 +274,7 @@ export const VoiceToDesign = () => (
   </V>
 );
 export const SayDo = () => (
-  <V id="v-saydo" foot="01 Discover  인사이트">
+  <V id="v-saydo" foot="01 Empathize  인사이트">
     <Title eye="Say vs Do" sub="담당 기관이 한 말과 실제 기록을 나란히 놓고 차이를 찾았습니다.">도와줄 사람은 지정했지만 대피 발령 때 움직일지는 확인하지 않았습니다.</Title>
     <div className="c-panel c-saydo b-in">
       <p className="c-sd-h"><Badge k="gray">담당 기관의 말</Badge></p><span /><p className="c-sd-h"><Badge k="red">실제 행동과 기록</Badge></p>
@@ -331,7 +333,7 @@ export const Hmw = () => (
 
 // ───── Develop ─────
 export const Method = () => (
-  <V id="v-method" foot="03 Develop  기법과 통합 과정">
+  <V id="v-method" foot="03 Ideate  기법과 통합 과정">
     <Title eye="Ideation Process" sub="발산과 수렴을 거쳐 사람과 기관이 평소에 맺는 약속으로 묶었습니다.">What If와 만다라트로 넓힌 아이디어를 평소 약속으로 묶었습니다.</Title>
     <ol className="c-panel c-steps b-in">
       {[['HMW', '질문 3개에서 출발', 'diverge'], ['What If', '산불 당일 장면 8개 가정', 'diverge'], ['만다라트', 'HMW마다 8칸, 아이디어 24개', 'diverge'], ['수렴', '바람직성, 실현 가능성, 지속 가능성', 'converge'], ['통합', '평소에 맺는 약속 4가지', 'converge'], ['청사진', '단계별 앞무대와 뒷무대', 'converge'], ['공동창의', '같은 사람에게 다시 확인', 'converge']].map(([k, v, ph], i) => (
@@ -342,7 +344,7 @@ export const Method = () => (
   </V>
 );
 export const Manda = () => (
-  <V id="v-mandala" foot="03 Develop  발산: 만다라트">
+  <V id="v-mandala" foot="03 Ideate  발산: 만다라트">
     <Title eye="Mandal-Art">HMW마다 만다라트를 채워 계산과 교체, 사전 약속 기능을 뽑았습니다.</Title>
     <div className="c-manda b-in">
       {[
@@ -359,7 +361,7 @@ export const Manda = () => (
   </V>
 );
 export const Converge = () => (
-  <V id="v-converge" foot="03 Develop  수렴">
+  <V id="v-converge" foot="03 Ideate  수렴">
     <Title eye="Convergence" sub="바람직성과 실현 가능성, 지속 가능성 3가지 기준으로 걸렀습니다.">가명정보 계산과 AI 배정 결정은 기준에 맞지 않아 다른 방법으로 바꿨습니다.</Title>
     <div className="c-panel c-conv b-in">
       {[
@@ -378,7 +380,7 @@ export const Converge = () => (
   </V>
 );
 export const Promise4 = () => (
-  <V id="v-promise" foot="03 Develop  통합: 약속 4가지">
+  <V id="v-promise" foot="03 Ideate  통합: 약속 4가지">
     <Title eye="Solution" sub="이해관계자 지도에서 찾은 끊긴 연결 3곳이 약속의 출발점입니다.">끊긴 연결마다 평소 약속을 만들고, 남는 분은 소방에 미리 넘깁니다.</Title>
     <div className="c-panel c-promise b-in">
       <div className="c-pr-h"><span /><span>대상</span><span>지금</span><span /><span>미리의 약속</span></div>
@@ -405,7 +407,7 @@ export const Blueprint = () => {
     ['지원 프로세스', ['CLOVA OCR과 HyperCLOVA X', '대피시설과 길찾기 경로', '산불위험예보와 기상특보', '협약 차량과 도우미 명단', '대피소 운영 기관', '추가 차량 요청 경로', '소방 구급 자료 3종']],
   ];
   return (
-    <V id="v-blueprint" foot="03 Develop  서비스 청사진 To-Be">
+    <V id="v-blueprint" foot="03 Ideate  서비스 청사진 To-Be">
       <Title eye="Service Blueprint" sub="파랑 글씨는 미리가 새로 앞무대로 올린 정보입니다.">미리는 계산과 약속, 인계를 불이 나기 전으로 옮깁니다.</Title>
       <div className="c-table c-bp b-in">
         <div className="c-tr c-th"><span>단계</span>{stages.map((st, i) => <span key={st}><em>{nn(i)}</em>{st}</span>)}</div>
@@ -420,7 +422,7 @@ export const Blueprint = () => {
   );
 };
 export const Different = () => (
-  <V id="v-different" foot="03 Develop  기존 방식과 다른 점">
+  <V id="v-different" foot="03 Ideate  기존 방식과 다른 점">
     <Title eye="What's Different" sub="불이 난 뒤에 하던 확인을 평소로 옮긴 점이 미리의 새로운 관점입니다.">이송 계산부터 소방 인계까지 모두 불이 나기 전의 일이 됐습니다.</Title>
     <div className="c-table c-cmp b-in">
       <div className="c-tr c-th"><span>항목</span><span>기존 방식</span><span>미리</span></div>
@@ -431,7 +433,7 @@ export const Different = () => (
   </V>
 );
 export const CoCreate = () => (
-  <V id="v-cocreate" foot="03 Develop  공동창의">
+  <V id="v-cocreate" foot="03 Ideate  공동창의">
     <Title eye="Co-creation" sub="한 번 듣고 끝내지 않고, 같은 사람과 첫 연락부터 다시 확인까지 여러 번 오갔습니다.">유재용 교수와 이상혁 개발자, 배종수 주무관에게 고친 화면을 다시 보였습니다.</Title>
     <div className="c-co b-in">
       {[
@@ -450,7 +452,7 @@ export const CoCreate = () => (
 
 // ───── AI 적용 ─────
 export const AIWhy = () => (
-  <V id="v-ai-why" foot="03 Develop  AI 적용: 왜 AI인가">
+  <V id="v-ai-why" foot="04 Prototype  AI 적용: 왜 AI인가">
     <Title eye="Why AI" sub="부족분 계산은 명부의 이송 등급에서 시작합니다. 그 등급을 최신으로 유지하는 일을 AI가 맡습니다." right={<div className="c-ai-used r"><b>사용한 AI</b><span className="c-chip">CLOVA OCR</span><span className="c-chip">HyperCLOVA X</span></div>}>AI가 빠지면 명부는 1년에 한 번만 고쳐지고, 계산은 낡은 명부 위에서 돌아갑니다.</Title>
     <div className="c-aiwhy b-in">
       <div className="c-stage">
@@ -469,7 +471,7 @@ export const AIWhy = () => (
 export const AI = () => {
   const zone = { img: '서류 이미지', srv: '서버 규칙', llm: '언어 모델', hum: '담당자' };
   return (
-    <V id="v-ai" foot="03 Develop  AI 적용: 처리 순서">
+    <V id="v-ai" foot="04 Prototype  AI 적용: 처리 순서">
       <Title eye="AI Pipeline" sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다.">서류 사진은 글자 인식에만 보내고, 언어 모델에는 이름과 주소를 지운 글만 보냅니다.</Title>
       <ol className="c-panel c-pipe b-in">
         {AI2.steps.map((st, i) => (
@@ -490,7 +492,7 @@ export const AI = () => {
   );
 };
 export const AIRule = () => (
-  <V id="v-ai-rule" foot="03 Develop  AI 적용: 판정 기준과 안전 규칙">
+  <V id="v-ai-rule" foot="04 Prototype  AI 적용: 판정 기준과 안전 규칙">
     <Title eye="Prompt & Rules" sub="가볍게 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다.">AI는 이동 능력 점수와 근거 문구만 내고, 애매하면 무거운 등급으로 계산합니다.</Title>
     <div className="c-airule b-in">
       <div className="c-prompts">
@@ -508,7 +510,7 @@ export const AIRule = () => (
   </V>
 );
 export const AIModel = () => (
-  <V id="v-ai-model" foot="03 Develop  AI 적용: 모델 비교">
+  <V id="v-ai-model" foot="04 Prototype  AI 적용: 모델 비교">
     <Title eye="Model Selection" sub="정답 일치는 글로 등급을 정할 수 있는 32명, 반복 일치는 3번 읽은 40명 기준입니다.">같은 서류로 규칙과 작은 분류기를 비교해 HyperCLOVA X를 골랐습니다.</Title>
     <div className="c-panel c-chart b-in">
       {[['정답 일치', 'a'], ['3번 읽어 같은 결과', 'b']].map(([lab, key]) => (
@@ -527,7 +529,7 @@ export const AIModel = () => (
 export const AICheck = () => {
   const t = AI2.test;
   return (
-    <V id="v-ai-check" foot="03 Develop  AI 적용: 검증">
+    <V id="v-ai-check" foot="04 Prototype  AI 적용: 검증">
       <Title eye="Validation" sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 한 번 더 시험했습니다.">시험 서류와 봉인 서류 모두 실제보다 가볍게 판정한 사람이 없었습니다.</Title>
       <div className="c-check b-in">
         <div className="c-table c-tt">
@@ -543,7 +545,7 @@ export const AICheck = () => {
 
 // ───── Deliver ─────
 export const EvalPlan = () => (
-  <V id="v-eval-plan" foot="04 Deliver  사용성 평가 계획">
+  <V id="v-eval-plan" foot="05 Evaluate  사용성 평가 계획">
     <Title eye="Usability Test" sub="진행자는 과제 문장만 읽고 누를 곳을 알려 주지 않습니다. 한 과제가 4분을 넘기면 시간 초과로 기록합니다.">처음 보는 담당자가 서류 확인부터 소방 인계까지 혼자 끝내는지 봤습니다.</Title>
     <ol className="c-panel c-tasks b-in">
       {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '확정 뒤 명부에서 대상자 확인', '/v3/scr-03.webp'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 확인', '/v3/scr-02.webp'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상', '/v3/phone-assign.webp'], ['소방 인계', '기한 안에 못 옮긴 분의 인계 문서 열기', '인수 기관과 대상자 칸 확인', '/v3/scr-08.webp']].map(([k, v, ok, img], i) => (
@@ -558,7 +560,7 @@ export const EvalPlan = () => (
 );
 const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 파악', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
 export const EvalResult = () => (
-  <V id="v-eval-result" foot="04 Deliver  수행과 결과">
+  <V id="v-eval-result" foot="05 Evaluate  수행과 결과">
     <Title eye="Achieved" sub="한림대학교 교수와 동해시 공무원 5명이 참여했고, 시간 안에 못 끝낸 과제는 없었습니다.">한림대 교수와 동해시 공무원 모두 서류 확인부터 소방 인계까지 마쳤습니다.</Title>
     <div className="c-evr b-in">
       <div className="c-evr-l">
@@ -573,7 +575,7 @@ export const EvalResult = () => (
   </V>
 );
 export const EvalAnalysis = () => (
-  <V id="v-eval-analysis" foot="04 Deliver  결과 분석">
+  <V id="v-eval-analysis" foot="05 Evaluate  결과 분석">
     <Title eye="Insight from Test">가장 높은 점수와 가장 낮은 점수에서 다음에 고칠 곳을 찾았습니다.</Title>
     <div className="c-ana b-in">
       <div className="c-panel"><Badge>가장 높음 4.8점</Badge><b>AI가 읽은 결과를 서류 원문과 맞대어 확인할 수 있었다</b><p>AI가 초안을 만들고 담당자가 근거 문구를 원문 위에서 확인하는 구조를 믿었습니다.</p><div className="c-card c-shot2"><img src="/v3/scr-03.webp" alt="AI 판독 결과와 원문 대조 화면" /></div></div>
@@ -582,7 +584,7 @@ export const EvalAnalysis = () => (
   </V>
 );
 export const UsedBy = () => (
-  <V id="v-used-by" foot="04 Deliver  직접 사용과 반영">
+  <V id="v-used-by" foot="05 Evaluate  직접 사용과 반영">
     <Title eye="Field Feedback">실제 담당자와 전문가가 공개 화면을 직접 써 보고 고칠 곳을 짚었습니다.</Title>
     <div className="c-table c-ub b-in">
       <div className="c-tr c-th"><span>사용한 사람</span><span>써 본 방식</span><span>바꾼 곳</span></div>
@@ -593,7 +595,7 @@ export const UsedBy = () => (
   </V>
 );
 export const Redesign = () => (
-  <V id="v-redesign" foot="04 Deliver  평가 뒤 수정">
+  <V id="v-redesign" foot="05 Evaluate  평가 뒤 수정">
     <Title eye="Iteration" sub={REDESIGN.study}>같은 일을 휴대폰에서 직접 해 보며 글자와 누르는 횟수를 줄였습니다.</Title>
     <div className="c-rd b-in">
       <div className="c-panel c-rd-l">
@@ -608,7 +610,7 @@ export const Redesign = () => (
 
 // ───── 시연 ─────
 export const Demo = () => (
-  <V id="v-demo" tone="photo" bg="/v3/scr-07.webp" foot="05 Demo">
+  <V id="v-demo" tone="photo" bg="/v3/scr-07.webp" foot="04 Prototype  시연">
     <div className="b-demo">
       <header className="c-head b-in"><div><p className="c-eye">Live Demo</p><h2 className="c-title xl">부족분 계산부터 소방 인계까지<br />실제 화면으로 시연합니다.</h2><p className="c-sub">평가에서 쓴 흐름 그대로 담당자 웹과 도우미 휴대폰을 엽니다. AI 서류 읽기부터 보여 드립니다.</p></div></header>
       <div className="b-demo-links b-in">
@@ -623,7 +625,7 @@ export const Demo = () => (
 // ───── Lessons Learned ─────
 export const Lessons = () => (
   <V id="v-lessons" foot="06 Lessons Learned">
-    <Title eye="Lessons Learned">옥계 산불 기록과 같은 사람에게 받은 재확인이 문제 정의와 화면을 바꿨습니다.</Title>
+    <Title eye="Lessons Learned" sub="학습 내용과 발견점">옥계 산불 기록과 같은 사람에게 받은 재확인이 문제 정의와 화면을 바꿨습니다.</Title>
     <ol className="c-panel c-lessons b-in">
       {[['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 대피 발령 때 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([k, v], i) => (
         <li key={k} className="c-card"><em>{nn(i)}</em><b>{k}</b><p>{v}</p></li>
