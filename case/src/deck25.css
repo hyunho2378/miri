@@ -479,3 +479,37 @@
 .c-steps li { justify-content: flex-start; padding-top: 28px; }
 .c-pipe small { background: var(--pan); border-radius: 12px; padding: 12px; }
 .c-pipe p { font-size: 18px; }
+
+/* AI 전과 후 */
+.c-ba { margin-top: 40px; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 0; }
+.c-ba-col { display: flex; flex-direction: column; gap: 16px; }
+.c-ba-h { display: flex; align-items: center; gap: 14px; }
+.c-ba-h b { font-size: 24px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); }
+.c-ba-col ol { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.c-ba-col li { flex: 1; display: flex; align-items: center; gap: 18px; padding: 16px 24px; }
+.c-ba-col li em { font-style: normal; font-size: 18px; font-weight: 800; color: var(--blue); flex: none; }
+.c-ba-col li p { font-size: 20px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); }
+.c-ba-col li.on { background: var(--blue); }
+.c-ba-col li.on em, .c-ba-col li.on p { color: #FFFFFF; }
+.c-ba-col .c-bub-b { box-shadow: none; }
+.c-ba-col .c-bub-b p { font-size: 19px; }
+.c-ba-col .c-av { width: 56px; height: 56px; }
+.c-ba-r { padding: 20px 24px; }
+.c-ba-r p { font-size: 22px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); }
+.c-ba-r cite { display: block; margin-top: 6px; font-size: 16px; font-style: normal; color: var(--mute); }
+.c-ba-r.bad b { color: var(--red); }
+.c-ba-r.good { background: var(--blue); }
+.c-ba-r.good p, .c-ba-r.good cite { color: #FFFFFF; }
+
+/* AI 현장 소식 화면 */
+.c-notes { margin-top: 40px; flex: 1; display: grid; grid-template-columns: 1.85fr 1fr; gap: 24px; min-height: 0; }
+.c-notes-scr { display: flex; padding: 24px; min-height: 0; }
+.c-notes-scr .c-shot { padding: 0; }
+.c-notes-scr .c-shot img { object-fit: contain; object-position: center; border-radius: 12px; }
+.c-notes-steps { display: flex; flex-direction: column; gap: 16px; }
+.c-notes-steps li { flex: 1; background: var(--pan); box-shadow: none; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px 28px; }
+.c-notes-steps em { font-style: normal; font-size: 18px; font-weight: 800; color: var(--blue); }
+.c-notes-steps p { font-size: 21px; font-weight: 600; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); }
+.c-notes-steps cite { font-size: 16px; font-style: normal; color: var(--mute); }
+.c-notes-steps li.on { background: var(--blue); }
+.c-notes-steps li.on em, .c-notes-steps li.on p { color: #FFFFFF; }

@@ -93,7 +93,7 @@ export const Cover = () => (
         <p className="c-team"><b>Team {TEAM23.no} {TEAM23.name}</b>{TEAM23.people.join('  ')}</p>
       </div>
       <div className="c-cover-r b-in">
-        <div className="c-ai-used"><b>사용한 AI</b><span className="c-chip">CLOVA OCR</span><span className="c-chip">HyperCLOVA X</span><p>서류 글자 인식과 이송 등급 초안</p></div>
+        <div className="c-ai-used"><b>사용한 AI</b><span className="c-chip">CLOVA OCR</span><span className="c-chip">CLOVA Speech</span><span className="c-chip">HyperCLOVA X</span><p>서류와 현장 소식 읽기, 이송 등급 초안</p></div>
         <div className="c-cover-stage">
           <div className="c-card c-cover-main"><img src="/v3/scr-02.webp" alt="미리 담당자 화면, 부족분 계산" /></div>
           <div className="c-card c-float f1"><Ic n="resi" c="s48" /><div><small>이동 불가 인원</small><b>291명 <i>→</i> <em>0명</em></b><span>승용차 20대 협약 시</span></div></div>
@@ -455,9 +455,53 @@ export const CoCreate = () => (
 );
 
 // ───── AI 적용 ─────
+const BA = {
+  before: [
+    '요양보호사가 상태 변화를 담당자에게 전화로 알립니다.',
+    '담당자가 서류와 통화 내용을 한 건씩 읽고 명부에 옮겨 적습니다.',
+    '명단 보충은 1년에 한 번 문서가 내려올 때 합니다.',
+  ],
+  after: [
+    '요양보호사와 생활지원사가 글이나 음성으로 소식을 보냅니다.',
+    'AI가 소식을 받아 적고 바뀐 이송 등급과 근거 문구를 찾습니다.',
+    '담당자는 원문과 대조한 뒤 반영 단추만 누릅니다.',
+  ],
+};
+export const AIBefore = () => (
+  <V id="v-ai-ba" foot="03 Develop  AI 적용: 전과 후">
+    <Title eye="Before & After" sub="AI가 없으면 담당자가 848명의 서류와 소식을 한 건씩 읽고 옮겨 적어야 합니다. 미리는 이 반복을 AI에 맡겨 소식이 들어올 때마다 명부를 고칩니다.">몸 상태가 바뀌어도 명부는 1년에 한 번만 고쳐졌습니다.</Title>
+    <div className="c-ba b-in">
+      <div className="c-panel c-ba-col">
+        <p className="c-ba-h"><Badge k="gray">Before</Badge><b>AI 없이 손으로 옮겨 적던 방식</b></p>
+        <ol>{BA.before.map((t, i) => <li key={t} className="c-card"><em>{nn(i)}</em><p>{t}</p></li>)}</ol>
+        <Bubble who="망상동 재난 담당" av="av-official">“매년 뭐 그런 거 명단이 바뀌면 명단을 추가로 보충을 하고 하라고 문서가 내려오니까”</Bubble>
+        <div className="c-card c-ba-r bad"><p>상태가 나빠진 분이 예전처럼 “보행 가능”으로 남아 <b>부족한 차를 미리 알 수 없었습니다.</b></p><cite>파주소방서 소방관 인터뷰</cite></div>
+      </div>
+      <div className="c-panel c-ba-col">
+        <p className="c-ba-h"><Badge>After</Badge><b>미리, 소식이 올 때마다 AI가 읽는 방식</b></p>
+        <ol>{BA.after.map((t, i) => <li key={t} className={`c-card${i === 1 ? ' on' : ''}`}><em>{nn(i)}</em><p>{t}</p></li>)}</ol>
+        <Bubble who="한림대학교 사회복지학부 이아영 교수" av="av-prof">“돌봄 인력이 쉽게 고친 정보가 읍면동에 바로 공유되어야 합니다.”</Bubble>
+        <div className="c-card c-ba-r good"><p>반영을 누르면 <b>마을별 부족분을 그 자리에서 다시 계산합니다.</b></p><cite>사용한 AI: CLOVA Speech, HyperCLOVA X</cite></div>
+      </div>
+    </div>
+  </V>
+);
+export const AINotes = () => (
+  <V id="v-ai-notes" foot="03 Develop  AI 적용: 현장 소식">
+    <Title eye="AI Feature" sub="AI는 바뀐 등급과 근거 문구만 냅니다. 명부는 담당자가 반영을 누른 뒤에 바뀝니다.">요양보호사의 소식 한 줄로 명부의 이송 등급이 바뀝니다.</Title>
+    <div className="c-notes b-in">
+      <div className="c-panel c-notes-scr"><div className="c-shot"><img src="/v3/scr-notes.jpg" alt="미리 현장 소식 화면, 요양보호사 소식과 AI 변경 후보" /></div></div>
+      <ol className="c-notes-steps">
+        <li className="c-card"><em>01 받은 소식</em><p>“지난주 화장실에서 넘어지신 뒤로는 혼자 서지 못하세요. 이제 휠체어를 타고 이동하시고”</p><cite>요양보호사, 10. 1.</cite></li>
+        <li className="c-card on"><em>02 AI 변경 후보</em><p>부축에서 휠체어로 등급을 올리고 근거 문구가 소식 원문에 있는지 확인합니다.</p></li>
+        <li className="c-card"><em>03 담당자 반영</em><p>등급을 낮추는 소식은 일치도를 한 단계 내려 담당자가 반드시 직접 확인합니다.</p></li>
+      </ol>
+    </div>
+  </V>
+);
 export const AIWhy = () => (
   <V id="v-ai-why" foot="03 Develop  AI 적용: 왜 AI인가">
-    <Title eye="Why AI" sub="부족분 계산은 명부의 이송 등급에서 시작합니다. 그 등급을 최신으로 유지하는 일을 AI가 맡습니다." right={<div className="c-ai-used r"><b>사용한 AI</b><span className="c-chip">CLOVA OCR</span><span className="c-chip">HyperCLOVA X</span></div>}>AI가 빠지면 명부는 1년에 한 번만 고쳐지고,<br />계산은 낡은 명부 위에서 돌아갑니다.</Title>
+    <Title eye="Role of AI" sub="부족분 계산은 명부의 이송 등급에서 시작합니다. 그 등급을 최신으로 유지하는 일만 AI가 맡습니다." right={<div className="c-ai-used r"><b>사용한 AI</b><span className="c-chip">CLOVA OCR</span><span className="c-chip">CLOVA Speech</span><span className="c-chip">HyperCLOVA X</span></div>}>AI는 서류와 소식을 읽고,<br />계산과 결정은 규칙과 담당자가 맡습니다.</Title>
     <div className="c-aiwhy b-in">
       <div className="c-stage">
         <div className="c-card c-doc2"><img src="/v3/doc-card.webp" alt="AI가 읽는 대피 지원 카드" /></div>
@@ -465,7 +509,7 @@ export const AIWhy = () => (
         <div className="c-card c-float g2"><Ic n="approve" c="s48" /><div><small>담당자</small><b>원문 대조 후 확정</b></div></div>
       </div>
       <div className="c-roles">
-        {[['AI', 'sparkle', '서류 읽기와 등급 초안', '서식이 제각각인 서류와 음성 소식을 사람이 매번 옮겨 적기엔 반복이 너무 많습니다.'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 나와야 하므로 AI에 맡기지 않습니다.'], ['사람', 'approve', '등급 확정과 발령', '책임을 지고 결정하는 일은 담당자가 합니다.']].map(([t, ic, k, v], i) => (
+        {[['AI', 'sparkle', '서류와 현장 소식 읽기', '서식이 제각각인 서류와 음성 소식을 사람이 매번 옮겨 적기엔 반복이 너무 많습니다.'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 나와야 하므로 AI에 맡기지 않습니다.'], ['사람', 'approve', '등급 확정과 발령', '책임을 지고 결정하는 일은 담당자가 합니다.']].map(([t, ic, k, v], i) => (
           <div key={t} className={`c-card${i === 0 ? ' on' : ''}`}><Ic n={ic} c="s56" /><div><em>{t}</em><b>{k}</b><p>{v}</p></div></div>
         ))}
       </div>
