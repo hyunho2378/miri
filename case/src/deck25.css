@@ -547,3 +547,21 @@ html.deck #v-define-map .nd.box rect { stroke: none !important; fill: #FFFFFF !i
 .c-kpi { flex-direction: row; align-items: center; gap: 20px; }
 .c-kpi p { margin: 0 !important; }
 .c-kpi > div { display: flex; flex-direction: column; gap: 4px; }
+
+/* 표지: 본선 덱 01_표지 그대로(1640 폭 화면을 1920으로 1.17배) */
+#v-cover .c-canvas { padding: 0; }
+.c-cv { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%); }
+.c-cv > * { position: absolute; margin: 0 !important; }
+.c-cv-eye { left: 91px; top: 96px; font-size: 24px; font-weight: 700; color: #1E6EF4; letter-spacing: -0.02em; }
+.c-cv-tile { left: 103px; top: 241px; width: 112px; height: 112px; border-radius: 24px; }
+.c-cv-name { left: 96px; top: 372px; font-size: 156px; font-weight: 800; line-height: 1; color: #1E6EF4; letter-spacing: -0.04em; }
+.c-cv-t { left: 98px; top: 600px; font-size: 54px; font-weight: 700; line-height: 1.3; color: #111214; letter-spacing: -0.03em; }
+.c-cv-s { left: 98px; top: 808px; font-size: 30px; font-weight: 500; color: #111214; letter-spacing: -0.02em; }
+.c-cv-team { left: 98px; top: 920px; font-size: 26px; font-weight: 700; color: #1E6EF4; }
+.c-cv-shot { left: 888px; top: 248px; width: 990px; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 6px rgba(17, 18, 20, 0.06), 0 16px 40px rgba(17, 18, 20, 0.12); }
+.c-cv-shot img { width: 100%; display: block; }
+.c-cv p.c-cv-eye { font-weight: 700; }
+.c-cv p.c-cv-t { font-weight: 700; }
+.c-cv p.c-cv-s { font-weight: 500; }
+.c-cv p.c-cv-team { font-weight: 700; }
+.c-cv .c-cv-tile { width: 112px; height: 112px; border-radius: 0; }

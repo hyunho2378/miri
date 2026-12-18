@@ -86,15 +86,14 @@ export function useV23Motion() {
 // ───── Title: 원래 표지(Deck24) 그대로 ─────
 export const Cover = () => (
   <V id="v-cover">
-    <div className="b-cover">
-      <div className="b-cover-l b-in">
-        <img className="b-tile" src="/v3/tile.webp" alt="" />
-        <h1>미리</h1>
-        <p className="b-cover-t">걷기 어려운 주민을 옮겨 줄 사람과 차,<br />불이 나기 전에 약속해 둡니다.</p>
-        <p className="b-cover-s">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
-        <p className="b-team"><b>Team {TEAM23.no} {TEAM23.name}</b>{TEAM23.people.join('   ')}</p>
-      </div>
-      <img className="b-cover-img b-in" src="/v3/mock-desk.webp" alt="미리 담당자 화면" />
+    <div className="c-cv">
+      <p className="c-cv-eye b-in">2026 AI 디지털 기반 사회문제 해결 챌린지 서비스 개발</p>
+      <img className="c-cv-tile b-in" src="/logo-mark.svg" alt="" />
+      <h1 className="c-cv-name b-in">미리</h1>
+      <p className="c-cv-t b-in">걷기 어려운 주민을 옮겨 줄 사람과 차,<br />불이 나기 전에 약속해 둡니다.</p>
+      <p className="c-cv-s b-in">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
+      <p className="c-cv-team b-in">Team {TEAM23.name}</p>
+      <div className="c-cv-shot b-in"><img src="/v3/scr-01.webp" alt="미리 담당자 현황판" /></div>
     </div>
   </V>
 );
