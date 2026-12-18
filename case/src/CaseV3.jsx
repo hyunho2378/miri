@@ -1034,7 +1034,7 @@ export default function CaseV3({ deck = false }) {
 function MapV() {
   return (
     <D23.V id="v-define-map" foot="02 Define  이해관계자 지도">
-      <D23.VHead eye="Define 이해관계자 지도" title={<>주민 1명을 옮기려면 여러 기관이 움직여야 합니다.<br />그런데 기관 사이를 잇는 약속이 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
+      <D23.VHead eye="이해관계자 지도" title={<>기관 여러 곳이 주민 1명을 옮기지만, 서로 잇는 약속은 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
       <div className="b-map b-push b-in"><StakeholderMap icon3d /></div>
     </D23.V>
   );
