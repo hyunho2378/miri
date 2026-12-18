@@ -513,3 +513,17 @@
 .c-notes-steps cite { font-size: 16px; font-style: normal; color: var(--mute); }
 .c-notes-steps li.on { background: var(--blue); }
 .c-notes-steps li.on em, .c-notes-steps li.on p { color: #FFFFFF; }
+
+/* 표지: 본선 덱 01_표지 그대로(피그마 1316px 프레임을 1920으로 환산) */
+#v-cover.c-sec.t-light { background: #F5F7FA !important; }
+.c-cv { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%); }
+.c-cv > * { position: absolute; margin: 0 !important; }
+.c-cv p.c-cv-eye { left: 89px; top: 96px; font-size: 22px; font-weight: 700; line-height: 1.4; color: #1E6EF4; letter-spacing: -0.02em; }
+.c-cv .c-cv-tile { left: 100px; top: 232px; width: 110px; height: 110px; }
+.c-cv .c-cv-name { left: 92px; top: 366px; font-size: 136px; font-weight: 800; line-height: 1; color: #1E6EF4; letter-spacing: -0.04em; }
+.c-cv p.c-cv-t { left: 96px; top: 586px; font-size: 46px; font-weight: 700; line-height: 1.38; color: #111214; letter-spacing: -0.03em; }
+.c-cv p.c-cv-s { left: 96px; top: 790px; font-size: 27px; font-weight: 500; line-height: 1.4; color: #111214; letter-spacing: -0.02em; }
+.c-cv p.c-cv-team { left: 96px; top: 894px; font-size: 24px; font-weight: 700; line-height: 1.4; color: #1E6EF4; letter-spacing: -0.01em; }
+.c-cv p.c-cv-team span { margin-left: 24px; font-weight: 500; color: #111214; white-space: pre; }
+.c-cv-shot { left: 864px; top: 240px; width: 960px; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(17, 18, 20, 0.06), 0 16px 40px rgba(17, 18, 20, 0.12); }
+.c-cv-shot img { width: 100%; display: block; }

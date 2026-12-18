@@ -86,20 +86,14 @@ export function useV23Motion() {
 // ───── Title ─────
 export const Cover = () => (
   <V id="v-cover">
-    <div className="c-cover">
-      <div className="c-cover-l b-in">
-        <p className="c-eye big">재난취약자 산불 사전 이송 배정 서비스</p>
-        <h1 className="c-cover-h">걷기 어려운 주민을 옮겨 줄<br />사람과 차를, 불이 나기 전에<br />약속해 두는 <b>미리</b></h1>
-        <p className="c-team"><b>Team {TEAM23.no} {TEAM23.name}</b>{TEAM23.people.join('  ')}</p>
-      </div>
-      <div className="c-cover-r b-in">
-        <div className="c-ai-used"><b>사용한 AI</b><span className="c-chip">CLOVA OCR</span><span className="c-chip">CLOVA Speech</span><span className="c-chip">HyperCLOVA X</span><p>서류와 현장 소식 읽기, 이송 등급 초안</p></div>
-        <div className="c-cover-stage">
-          <div className="c-card c-cover-main"><img src="/v3/scr-02.webp" alt="미리 담당자 화면, 부족분 계산" /></div>
-          <div className="c-card c-float f1"><Ic n="resi" c="s48" /><div><small>이동 불가 인원</small><b>291명 <i>→</i> <em>0명</em></b><span>승용차 20대 협약 시</span></div></div>
-          <div className="c-phone f2"><img src="/v3/phone-assign.webp" alt="도우미 휴대폰 배정 수락 화면" /></div>
-        </div>
-      </div>
+    <div className="c-cv">
+      <p className="c-cv-eye b-in">2026 AI 디지털 기반 사회문제 해결 챌린지 서비스 개발</p>
+      <img className="c-cv-tile b-in" src="/logo-mark.svg" alt="" />
+      <h1 className="c-cv-name b-in">미리</h1>
+      <p className="c-cv-t b-in">걷기 어려운 주민을 옮겨 줄 사람과 차,<br />불이 나기 전에 약속해 둡니다.</p>
+      <p className="c-cv-s b-in">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
+      <p className="c-cv-team b-in">Team {TEAM23.no} {TEAM23.name}<span>{TEAM23.people.join('  ')}</span></p>
+      <div className="c-cv-shot b-in"><img src="/v3/scr-01.webp" alt="미리 담당자 현황판" /></div>
     </div>
   </V>
 );
