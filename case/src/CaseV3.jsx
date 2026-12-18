@@ -1080,6 +1080,7 @@ function CaseDeck() {
       {/* 01 Discover */}
       <D23.Chapter id="discover" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" ko="발견" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 현장부터 확인했습니다." />
       <D23.Fire />
+      <D23.Fire26 />
       <D23.NowSystem />
       <D23.Research />
       <D23.Voices />
@@ -1095,7 +1096,7 @@ function CaseDeck() {
       <D23.Hmw />
 
       {/* 03 Develop */}
-      <D23.Chapter id="develop" photo="/v3/photo-bang.webp" n="03" en="Develop" ko="발상과 시제품" lead="진짜 문제는 도와줄 사람과 차가 그날 올지 모른다는 점이었습니다. 그날 올지 미리 확인하는 방법을 찾았습니다." />
+      <D23.Chapter id="develop" photo="/v3/photo-bang.webp" n="03" en="Develop" ko="발전" lead="진짜 문제는 도와줄 사람과 차가 그날 올지 모른다는 점이었습니다. 그날 올지 미리 확인하는 방법을 찾았습니다." />
       <D23.Method />
       <D23.Manda />
       <D23.Converge />
@@ -1112,7 +1113,7 @@ function CaseDeck() {
       <D23.AICheck />
 
       {/* 04 Deliver */}
-      <D23.Chapter id="deliver" photo="/v3/photo-yoo.webp" n="04" en="Deliver" ko="사용성 평가" lead="만든 서비스가 실제 업무에 쓰일 수 있는지 담당자와 전문가에게 직접 시험했습니다." />
+      <D23.Chapter id="deliver" photo="/v3/photo-yoo.webp" n="04" en="Deliver" ko="전달" lead="만든 서비스가 실제 업무에 쓰일 수 있는지 담당자와 전문가에게 직접 시험했습니다." />
       <D23.EvalPlan />
       <D23.EvalResult />
       <D23.EvalAnalysis />

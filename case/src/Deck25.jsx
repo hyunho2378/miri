@@ -122,24 +122,28 @@ export const Topic = () => (
   </V>
 );
 export const DD = () => (
-  <V id="v-process" foot="Double Diamond 단계별 과업">
-    <Title eye="디자인 과정" sub="넓게 조사하고 좁혀 정의한 뒤, 다시 넓게 발상하고 좁혀 서비스로 만들었습니다.">수업에서 배운 방법을 단계마다 적용했습니다.</Title>
-    <div className="c-panel c-dd b-in">
-      <svg className="c-dd-svg" viewBox="0 0 1600 360" aria-hidden="true">
-        <path d="M4 180 L400 6 L796 180 L400 354 Z" /><path d="M804 180 L1200 6 L1596 180 L1200 354 Z" />
-        {[['Discover', 205], ['Define', 595], ['Develop', 1005], ['Deliver', 1395]].map(([en, x]) => <text key={en} x={x} y="192">{en}</text>)}
+  <V id="v-process" foot="더블 다이아몬드 단계별 과업">
+    <Title eye="디자인 과정" sub="수업에서 배운 더블 다이아몬드 4단계와 단계별 방법을 그대로 따랐습니다.">넓게 조사하고 좁혀 정의한 뒤, 다시 넓혀 발상하고 좁혀 전달했습니다.</Title>
+    <div className="c-dd b-in">
+      <svg className="c-dd-svg" viewBox="0 0 1108 348" aria-hidden="true">
+        <path d="M4 174 L279 4 L554 174 L279 344 Z" /><path d="M554 174 L829 4 L1104 174 L829 344 Z" />
+        <line x1="279" y1="4" x2="279" y2="344" /><line x1="829" y1="4" x2="829" y2="344" />
+        {[['D1', '확산', 160], ['D2', '수렴', 398], ['D3', '확산', 710], ['D4', '수렴', 948]].map(([d, w, x]) => (
+          <g key={d}><text className="d" x={x} y="182">{d}</text><text className="w" x={x} y="222">{w}</text></g>
+        ))}
       </svg>
       <div className="c-dd-cols">
         {[
-          ['발견', ['산불 기록과 위성 영상', '현장 면담과 자문 35곳', '이해관계자 지도']],
-          ['정의', ['말과 행동 비교', '5 Whys', '진짜 문제, POV, HMW 3개']],
-          ['전개', ['What If와 만다라트 24개', '수렴과 약속 4가지', '청사진, 공동창의, AI 검증']],
-          ['전달', ['사용성 평가 과제 4개', '만족도 10문항 4.4점', '직접 사용과 화면 수정']],
-        ].map(([ko, did]) => (
-          <div key={ko} className="c-card"><b>{ko}</b><ul>{did.map((d) => <li key={d}>{d}</li>)}</ul></div>
+          ['D1', '발견', [['배경 조사: 산불 기록과 위성 영상', '04강'], ['데스크 리서치: 대피 체계 문헌', '04강'], ['이해관계자 규명과 지도', '05강'], ['현장 관찰과 인터뷰', '04강']]],
+          ['D2', '정의', [['들은 문제와 진짜 문제 비교', '06강'], ['Five Whys 원인 분석', '06강'], ['진짜 문제 규정', '04강'], ['POV와 HMW 질문', '06강']]],
+          ['D3', '발전', [['What If 아이디어 발산', '09강'], ['만다라트 아이디어 발산', '09강'], ['기준에 맞춘 아이디어 수렴', '09강'], ['공동창의와 서비스 프로토타이핑', '09강']]],
+          ['D4', '전달', [['실제 작동하는 서비스 구현', '04강'], ['서비스 청사진: 운영 가이드', '09강'], ['UX 평가: 사용성 평가', '09강'], ['평가 결과 반영과 패키징', '09강']]],
+        ].map(([d, ko, did]) => (
+          <div key={d}><em>{d}</em><b>{ko}</b><ul>{did.map(([t, l]) => <li key={t}>{t}<span>{l}</span></li>)}</ul></div>
         ))}
       </div>
     </div>
+    <p className="c-src b-in">출처: 한림대학교 서비스 디자인, 강의자료 04강과 05강, 06강, 09강(2026. 2학기)</p>
   </V>
 );
 
@@ -160,7 +164,7 @@ export const Fire = () => {
     <V id="v-context" foot="01 Discover  산불 기록">
       <Title eye="배경" sub="2022. 3. 5. 강릉 옥계에서 난 불이 동해 망상동 마을까지 번졌고, 그날 주민 228명이 대피했습니다.">강릉 산불은 4시간 2분 만에 동해 망상동을 덮쳤습니다.</Title>
       <div className="c-fire b-in">
-        <figure className="c-card c-photo"><img src="/v3/real/nasa.webp" alt="2022. 3. 5. 동해안 산불 위성 영상" /><figcaption>2022. 3. 5. 동해안 산불 위성 영상, NASA</figcaption></figure>
+        <figure className="c-card c-photo"><img src="/v3/real/nasa.webp" alt="2022. 3. 5. 동해안 산불 위성 영상" /></figure>
         <div className="c-panel c-tl">
           <p className="c-panel-t">불이 마을에 닿기까지 걸린 시간</p>
           <div className="c-tl-axis">
@@ -175,10 +179,28 @@ export const Fire = () => {
           <div className="c-tl-foot"><Badge k="red">Pain Point</Badge><p>문자는 닿았지만 혼자 걷지 못하는 주민을 <b>누가 어떤 차로</b> 옮길지는 정해지지 않았습니다.</p></div>
         </div>
       </div>
-      <p className="c-src b-in">출처: 뉴스핌(2022. 3. 5., 동해시 산림당국 발표), 연합뉴스(2022. 3. 5.)</p>
+      <p className="c-src b-in">출처: NASA 위성 영상과 뉴스핌, 연합뉴스(2022. 3. 5.)</p>
     </V>
   );
 };
+export const Fire26 = () => (
+  <V id="v-fire26" foot="01 Discover  최근 산불">
+    <Title eye="최근 산불" sub="2026. 12. 1. 새벽 3시 9분 강릉 성산면 금산리에서 난 불로 주민과 학생 512명이 대피했습니다.">올해 12월 강릉 산불에서도 이웃이 전화로 어르신을 깨웠습니다.</Title>
+    <div className="c-now b-in">
+      <div className="c-panel c-now-t">
+        <p className="c-panel-t">2026. 12. 1. 강릉 성산면 산불</p>
+        {[['03:09', '금산리 야산에서 발화', ''], ['04:01', '강릉시 대피 긴급재난문자', '발화 52분 뒤'], ['10:05', '주불 진화', '발화 6시간 56분 뒤'], ['512명', '주민과 학생 대피', '요양원 입소자 8명 포함']].map(([t, k, v], i) => (
+          <div key={t} className={`c-now-r${i === 1 ? ' on' : ''}`}><b>{t}</b><div><p>{k}</p>{v && <span>{v}</span>}</div></div>
+        ))}
+      </div>
+      <div className="c-panel c-now-q">
+        <div className="c-card"><p>“방송 시설이 없는 집도 있고, 혼자 사시는 어르신들도 있어 전화로 깨워 대피시켰다.”</p><cite>금산리 주민, 연합뉴스 인터뷰</cite></div>
+        <div className="c-tl-foot"><Badge k="blue">기회</Badge><p>걷기 어려운 주민을 깨우고 옮기는 일은 이번에도 <b>이웃의 전화</b>에 맡겨졌습니다. 미리는 이 짝과 차를 불이 나기 전에 정해 둡니다.</p></div>
+      </div>
+    </div>
+    <p className="c-src b-in">출처: 연합뉴스, 새벽 강릉 덮친 산불에 575명 대피와 강릉 산불 7시간 만에 주불 진화 완료(2026. 12. 1.)</p>
+  </V>
+);
 export const NowSystem = () => (
   <V id="v-situation" foot="01 Discover  현행 대피 체계">
     <Title eye="현행 대피 체계" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">동해시에는 제때 옮길 수 있는지 계산하는 단계가 없습니다.</Title>

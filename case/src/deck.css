@@ -6,7 +6,7 @@ html.deck { scroll-behavior: auto; }
 html.deck .portfolio > section:not(.con1) { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 html.deck .portfolio > section.con1 .bg-wh { display: none; }
 
-.dk-count { position: fixed; z-index: 70; right: 28px; bottom: 22px; font-size: 14px; font-weight: 700; color: #111; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
+.dk-count { position: fixed; z-index: 70; right: 28px; bottom: 22px; font-size: 16px; font-weight: 700; color: #111; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-variant-numeric: tabular-nums; }
 .dk-count b { color: var(--blue); }
 
 /* 표지 팀 정보 */
