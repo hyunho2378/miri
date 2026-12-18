@@ -96,7 +96,7 @@ export const Cover = () => (
         <div className="c-ai-used"><b>사용한 AI</b><span className="c-chip">CLOVA OCR</span><span className="c-chip">HyperCLOVA X</span><p>서류 글자 인식과 이송 등급 초안</p></div>
         <div className="c-cover-stage">
           <div className="c-card c-cover-main"><img src="/v3/scr-02.webp" alt="미리 담당자 화면, 부족분 계산" /></div>
-          <div className="c-card c-float f1"><Ic n="resi" c="s48" /><div><small>이동 불가 인원</small><b>291명 <i>→</i> <em>0명</em></b><span>승용차 20대 협약 시</span></div></div>
+          <div className="c-card c-float f1"><Ic n="resi" c="s48" /><div><small>이동 불가 인원</small><b>291명에서 <em>0명</em></b><span>승용차 20대 협약 시</span></div></div>
           <div className="c-phone f2"><img src="/v3/phone-assign.webp" alt="도우미 휴대폰 배정 수락 화면" /></div>
         </div>
       </div>
@@ -111,7 +111,7 @@ export const Topic = () => (
       <dl>
         <dt>대상</dt><dd>동해시 대피 구역 12개 마을의 재가 요양 주민 848명</dd>
         <dt>사용자</dt><dd>동 재난 담당자(웹), 대피 도우미(휴대폰)</dd>
-        <dt>팀</dt><dd>{TEAM23.people.join(', ')}, 4명</dd>
+        <dt>팀</dt><dd>주현호와 허준희, 김서환, 김채린</dd>
       </dl>
       <div className="c-kpis">
         <p><span>사용성 과제 성공률</span><b>100%</b></p>
@@ -146,8 +146,8 @@ export const DD = () => (
       <div className="c-dd-cols">
         {[
           ['발견', ['산불 기록과 위성 영상', '현장 면담과 자문 35곳', '이해관계자 지도']],
-          ['정의', ['말과 행동 비교', '5 Whys', '진짜 문제, POV, HMW 3개']],
-          ['전개', ['What If와 만다라트 24개', '수렴과 약속 4가지', '청사진, 공동창의, AI 검증']],
+          ['정의', ['말과 행동 비교', '5 Whys', '진짜 문제와 POV, HMW 3개']],
+          ['전개', ['What If와 만다라트 24개', '수렴과 약속 4가지', '청사진과 공동창의, AI 검증']],
           ['전달', ['사용성 평가 과제 4개', '만족도 10문항 4.4점', '직접 사용과 화면 수정']],
         ].map(([ko, did]) => (
           <div key={ko} className="c-card"><b>{ko}</b><ul>{did.map((d) => <li key={d}>{d}</li>)}</ul></div>
@@ -186,7 +186,7 @@ export const Fire = () => {
             ))}
             <div className="c-tl-gap" style={{ left: '37.5%', width: '62.5%' }}><span>문자를 받고 불이 닿기까지 2시간 30분</span></div>
           </div>
-          <div className="c-tl-foot"><Badge k="red">Pain Point</Badge><p>문자는 닿았지만 혼자 걷지 못하는 주민을 <b>누가 어떤 차로</b> 옮길지는 정해지지 않았습니다.</p></div>
+          <div className="c-tl-foot"><Badge k="red">문제</Badge><p>문자는 닿았지만 혼자 걷지 못하는 주민을 <b>누가 어떤 차로</b> 옮길지는 정해지지 않았습니다.</p></div>
         </div>
       </div>
       <p className="c-src b-in">출처: 뉴스핌(2022. 3. 5., 동해시 산림당국 발표), 연합뉴스(2022. 3. 5.)</p>
@@ -222,7 +222,7 @@ export const Research = () => (
         {[
           ['av-official', '현장 면담', '망상동 배종수 주무관, 복지관 사회복지사', '연락이 끊길 때의 대책과 와상 환자 좌석 조건'],
           ['av-fire', '소방관 인터뷰', '경기 파주소방서 현직 소방관', '인계 목록에 들어갈 기준 시각과 위치'],
-          ['av-prof', '교수 자문', '한림대 사회복지학부, 간호대학, 데이터사이언스학부', '몸 상태 판정 기준과 AI 판독 검증 방법'],
+          ['av-prof', '교수 자문', '한림대 사회복지학부와 간호대학, 데이터사이언스학부', '몸 상태 판정 기준과 AI 판독 검증 방법'],
           ['safe', '서면 답변과 회신', '동해시청 안전과, 공공기관과 대학, 현장 기관', '대피 계획 주기와 1대1 지정 운영 방식'],
         ].map(([av, k, who, got]) => (
           <div key={k} className="c-method"><Ic n={av} c="s56" /><div><em>{k}</em><b>{who}</b><p>{got}</p></div></div>
@@ -256,7 +256,7 @@ export const Partners = () => {
   const ic = { pub: 'safe', uni: 'av-prof', civ: 'tong' };
   return (
     <V id="v-partners" foot="01 Discover  자문과 검토">
-      <Title eye="Expert Network" sub="서면 자문과 면담, 전화, 공개 화면 직접 사용으로 받은 의견을 계산 규칙과 화면에 옮겼습니다.">공공기관과 대학, 민간과 시민사회<br /><span className="c-hl">{total}곳</span>이 의견을 보냈습니다.</Title>
+      <Title eye="Expert Network" sub="서면 자문과 면담, 전화와 공개 화면 직접 사용으로 받은 의견을 계산 규칙과 화면에 옮겼습니다.">공공기관과 대학, 민간과 시민사회<br /><span className="c-hl">{total}곳</span>이 의견을 보냈습니다.</Title>
       <div className="c-partners b-in">
         {g.map((grp) => (
           <div key={grp.id} className={`c-panel c-pg g-${grp.id}`}>
@@ -275,7 +275,7 @@ export const VoiceToDesign = () => (
       {VOICES.cards.map((c) => (
         <div key={c.who} className="c-vd-i">
           <Bubble who={c.who}>“{c.q}”</Bubble>
-          <div className="c-vd-to"><Badge>반영</Badge><p>{c.c}</p></div>
+          <div className="c-vd-to"><Badge>반영</Badge><p>{c.c.replace('도보와 부축, 휠체어, 침상', '도보와 부축, 휠체어와 침상')}</p></div>
         </div>
       ))}
     </div>
@@ -345,7 +345,7 @@ export const Method = () => (
     <Title eye="Ideation Process" sub="발산과 수렴을 거쳐 사람과 기관이 평소에 맺는 약속으로 묶었습니다.">HMW를 펼치고 기준으로 고른 뒤<br />현장과 여러 번 맞춰 봤습니다.</Title>
     <ol className="c-panel c-steps b-in">
       {[['HMW', '질문 3개에서 출발', 'diverge'], ['What If', '산불 당일 장면 8개 가정', 'diverge'], ['만다라트', 'HMW마다 8칸, 아이디어 24개', 'diverge'], ['수렴', '바람직성, 실현 가능성, 지속 가능성', 'converge'], ['통합', '평소에 맺는 약속 4가지', 'converge'], ['청사진', '단계별 앞무대와 뒷무대', 'converge'], ['공동창의', '같은 사람에게 다시 확인', 'converge']].map(([k, v, ph], i) => (
-        <li key={k} className={`c-card ${ph}${i === 4 ? ' on' : ''}`}><em>{nn(i)}</em><b>{k}</b><p>{v}</p></li>
+        <li key={k} className={`c-card ${ph}${i === 4 ? ' on' : ''}`}><em>{nn(i)}</em><div><b>{k}</b><p>{v}</p></div></li>
       ))}
     </ol>
     <div className="c-phase b-in"><span>발산</span><span>수렴</span></div>
@@ -356,8 +356,8 @@ export const Manda = () => (
     <Title eye="Mandal-Art">HMW마다 8칸씩<br />기능 아이디어를 채웠습니다.</Title>
     <div className="c-manda b-in">
       {[
-        ['못 옮길 사람 수 미리 알기', ['모자라는 인원 계산', '시간대별 다시 계산', '불이 번지는 방향 지도', '차와 도우미 추가 효과 비교', '더 필요한 승용차 대수', '몸 상태 변화 반영', 'AI 서류 읽기', '명부 마지막 확인 날짜']],
-        ['안 오면 다음 사람 바로 찾기', ['수락과 불가 응답', '10분 무응답 교체', '교체 도우미 추천', '개인 차량 등록', '소방 지원 요청', '동 담당자 휴대폰 현황', '보고 다시 보내기', '출발과 도착 보고']],
+        ['못 옮길 인원 사전 파악', ['모자라는 인원 계산', '시간대별 다시 계산', '불이 번지는 방향 지도', '차와 도우미 추가 효과 비교', '더 필요한 승용차 대수', '몸 상태 변화 반영', 'AI 서류 읽기', '명부 마지막 확인 날짜']],
+        ['불참 때 다음 도우미 연결', ['수락과 불가 응답', '10분 무응답 교체', '교체 도우미 추천', '개인 차량 등록', '소방 지원 요청', '동 담당자 휴대폰 현황', '보고 다시 보내기', '출발과 도착 보고']],
         ['사람과 기관의 사전 약속', ['도우미 참여 동의', '본인 동의서와 대리인 칸', '승용차 사전 협약', '가명정보로 명부 계산', '휠체어 특장차 탑승 조건', '통반장 명단 확인', '생활지원사 소식 경로', '소방 사전 인계 목록']],
       ].map(([c, cells], i) => {
         const g = [...cells.slice(0, 4), c, ...cells.slice(4)];
@@ -391,13 +391,17 @@ export const Promise4 = () => (
   <V id="v-promise" foot="03 Develop  통합: 약속 4가지">
     <Title eye="Solution" sub="이해관계자 지도에서 찾은 끊긴 연결 3곳이 약속의 출발점입니다.">끊긴 연결마다 평소 약속을 만들어 두고,<br />그래도 남는 분은 소방에 미리 넘깁니다.</Title>
     <div className="c-panel c-promise b-in">
+      <div className="c-pr-h"><span /><span>대상</span><span>지금</span><span /><span>미리의 약속</span></div>
       {[
         ['도우미', '서류에 지정된 도우미가 그날 올 수 있는지 불이 난 뒤에야 확인됩니다.', '도우미 동의와 그날 수락', 'helper'],
         ['차량', '택시와 버스는 재난 때 교통 부서가 그때 요청해 몇 대가 올지 알 수 없습니다.', '택시 운송조합 승용차 협약', 'taxi'],
         ['몸 상태', '요양보호사와 생활지원사가 아는 변화가 명부까지 닿지 않습니다.', '돌봄 인력 현장 소식과 동 담당 승인', 'pulse'],
         ['소방', '그래도 옮기지 못할 분은 발령 뒤에야 소방에 알려집니다.', '불이 닿기 전 위치와 함께 소방 인계', 'firetruck'],
       ].map(([k, v, p, ic], i) => (
-        <div key={k} className="c-card"><Ic n={ic} c="s96" /><em>약속 {nn(i)}  {k}</em><b>{p}</b><div className="c-before"><Badge k="red">지금</Badge><p>{v}</p></div></div>
+        <div key={k} className="c-pr">
+          <Ic n={ic} c="s72" /><b className="c-pr-k"><em>약속 {i + 1}</em>{k}</b>
+          <p className="c-pr-now">{v}</p><span className="c-arrow" /><p className="c-pr-to">{p}</p>
+        </div>
       ))}
     </div>
   </V>
@@ -483,7 +487,7 @@ export const AI = () => {
             <Ic n={['scan', 'mask', 'shield', 'split', 'sparkle', 'search', 'approve'][i]} c="s72" />
             <span className={`c-zone z-${st.zone}`}>{zone[st.zone]}</span>
             <b>{nn(i)} {st.t}</b>
-            <p>{st.v}</p>
+            <p>{st.v.replace('이름과 연락처, 주소, 생년월일, 주민번호', '이름과 연락처, 주소와 생년월일, 주민번호')}</p>
             {st.f ? <small>멈춤: {st.f}</small> : null}
           </li>
         ))}
@@ -502,12 +506,12 @@ export const AIRule = () => (
       <div className="c-prompts">
         <div className="c-card c-prompt"><em>작업 목적</em><p><u>대피 지원 서류에서 이동 능력 6가지 점수와 근거 문구를 뽑아</u> 주세요. 등급은 정하지 않습니다.</p></div>
         <div className="c-card c-prompt"><em>생성 규칙</em><p><u>근거 문구는 원문에서 그대로 옮기고</u>, 원문에 없으면 빈칸으로 둡니다.</p></div>
-        <div className="c-card c-prompt"><em>판정 기준 6차원</em><div className="c-rub">{AI2.rubric.map((r) => <span key={r.k}><b>{r.k}</b>{r.t}</span>)}</div></div>
+        <div className="c-card c-prompt"><em>판정 기준 6차원</em><div className="c-rub">{AI2.rubric.map((r, i) => <span key={r.k}><b>{i + 1}</b>{r.t}</span>)}</div></div>
       </div>
       <div className="c-panel c-rules">
         <p className="c-panel-t">확인 필요 규칙</p>
         {AI2.rules.map((r) => (
-          <div key={r.k} className="c-card c-rule"><div><b>{r.k}</b><small>{r.s}</small></div><Badge k={/그대로/.test(r.g) ? 'gray' : 'blue'}>{r.g}</Badge></div>
+          <div key={r.k} className="c-card c-rule"><div><b>{r.k.replace('지팡이, 보행기, 부축', '지팡이와 보행기, 부축')}</b><small>{r.s}</small></div><Badge k={/그대로/.test(r.g) ? 'gray' : 'blue'}>{r.g}</Badge></div>
         ))}
       </div>
     </div>
@@ -552,20 +556,23 @@ export const EvalPlan = () => (
   <V id="v-eval-plan" foot="04 Deliver  사용성 평가 계획">
     <Title eye="Usability Test" sub="진행자는 과제 문장만 읽고 누를 곳을 알려 주지 않습니다. 한 과제가 4분을 넘기면 시간 초과로 기록합니다.">처음 보는 사람이 혼자서<br />핵심 과제 4개를 끝낼 수 있는지 봤습니다.</Title>
     <ol className="c-panel c-tasks b-in">
-      {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '확정 뒤 명부에서 대상자 찾기', 'doc'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 찾기', 'car'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상', 'helper'], ['소방 인계', '기한 안에 못 옮긴 분의 인계 문서 열기', '인수 기관과 대상자 칸 찾기', 'firetruck']].map(([k, v, ok, ic], i) => (
-        <li key={k} className="c-card"><Ic n={ic} c="s72" /><em>과제 {i + 1}</em><b>{k}</b><p>{v}</p><small><Badge k="gray">성공 기준</Badge>{ok}</small></li>
+      {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '확정 뒤 명부에서 대상자 확인', '/v3/scr-03.webp'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 확인', '/v3/scr-02.webp'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상', '/v3/phone-assign.webp'], ['소방 인계', '기한 안에 못 옮긴 분의 인계 문서 열기', '인수 기관과 대상자 칸 확인', '/v3/scr-08.webp']].map(([k, v, ok, img], i) => (
+        <li key={k} className="c-card">
+          <div className={`c-shot${img.includes('phone') ? ' ph' : ''}`}><img src={img} alt="" /></div>
+          <em>과제 {i + 1}</em><b>{k}</b><p>{v}</p><small><Badge k="gray">성공 기준</Badge>{ok}</small>
+        </li>
       ))}
     </ol>
     <p className="c-src b-in">과제를 마친 뒤 유용성과 이해 쉬움, 현장 적용 가능성, 신뢰와 재사용 의향을 5점 척도 10문항으로 물었습니다.</p>
   </V>
 );
-const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
+const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 파악', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
 export const EvalResult = () => (
   <V id="v-eval-result" foot="04 Deliver  수행과 결과">
     <Title eye="Achieved" sub="한림대학교 교수와 동해시 공무원 5명이 참여했고, 시간 안에 못 끝낸 과제는 없었습니다.">5명 모두 과제 4개를<br /><span className="c-hl">끝까지 마쳤습니다.</span></Title>
     <div className="c-evr b-in">
       <div className="c-evr-l">
-        <div className="c-panel c-kpi"><Ic n="approve" c="s64" /><p>과제 성공률</p><b className="c-hl">100%</b><span>5명 x 4과제, 시간 초과 0건</span></div>
+        <div className="c-panel c-kpi"><Ic n="approve" c="s64" /><p>과제 성공률</p><b className="c-hl">100%</b><span>5명이 과제 4개씩, 시간 초과 0건</span></div>
         <div className="c-panel c-kpi"><Ic n="sparkle" c="s64" /><p>만족도, 5점 만점</p><b className="c-hl">4.4점</b><span>10문항 평균</span></div>
       </div>
       <div className="c-panel c-bars">
@@ -627,9 +634,9 @@ export const Demo = () => (
 export const Lessons = () => (
   <V id="v-lessons" foot="06 Lessons Learned">
     <Title eye="Lessons Learned">현장 기록과 같은 사람과의 반복 확인이<br />문제와 화면을 바꿨습니다.</Title>
-    <ol className="c-lessons b-in">
-      {[['doc', '말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['helper', '부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 그날 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['search', 'AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['approve', '같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([ic, k, v], i) => (
-        <li key={k} className="c-panel"><Ic n={ic} c="s72" /><div><em>Lesson {nn(i)}</em><b>{k}</b><p>{v}</p></div></li>
+    <ol className="c-panel c-lessons b-in">
+      {[['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 그날 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([k, v], i) => (
+        <li key={k} className="c-card"><em>{nn(i)}</em><b>{k}</b><p>{v}</p></li>
       ))}
     </ol>
   </V>

@@ -1034,7 +1034,7 @@ export default function CaseV3({ deck = false }) {
 function MapV() {
   return (
     <D23.V id="v-define-map" foot="02 Define  이해관계자 지도">
-      <D23.VHead eye="Define 이해관계자 지도" title={<>주민 1명을 옮기려면 여러 기관이 움직여야 합니다.<br />그런데 기관 사이를 잇는 약속이 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
+      <D23.VHead eye="Stakeholder Map" title={<>주민 1명을 옮기려면 여러 기관이 움직여야 합니다.<br />그런데 기관 사이를 잇는 약속이 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
       <div className="b-map b-push b-in"><StakeholderMap icon3d /></div>
     </D23.V>
   );
@@ -1050,7 +1050,7 @@ function CalcV() {
   }, [vis, user]);
   return (
       <D23.V id="v-shortage" foot="05 Demo  부족분 계산">
-        <D23.VHead eye="시연 부족분 계산" title="승용차 20대를 평소에 협약해 둘 경우 이동 불가 인원은 0명이 됩니다." sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
+        <D23.VHead eye="Shortage Calculator" title={<>승용차 20대를 평소에 협약해 두면<br />이동 불가 인원은 0명이 됩니다.</>} sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
         <div className="b-calc b-push">
           <div className="b-calc-t">
             <p className="b-in"><em>계산식</em><b>차량 수 × 회차 수 × 정원 = 이동 가능 인원</b><span>회차 수는 쓸 수 있는 시간을 왕복 시간으로 나눈 값입니다.</span></p>
