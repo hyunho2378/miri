@@ -535,3 +535,15 @@ html.deck #v-define-map .nd.box rect { stroke: none !important; fill: #FFFFFF !i
 .c-canvas ol.c-lessons { padding: 24px; }
 .c-title .c-hl, .c-cover-h b { font-weight: 800 !important; }
 .c-pr-now { font-size: 21px; }
+/* 2026. 12. 18. 숫자 강조 디자인 줄임, 제목 한 줄 */
+.c-title { max-width: none; }
+.c-kpi { justify-content: center; }
+.c-kpi b { font-size: 40px; }
+.c-zero { padding: 16px; gap: 12px; justify-content: flex-start; }
+.c-zero img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top left; border-radius: 12px; }
+.c-zero figcaption { font-size: 19px; color: var(--sub); line-height: 1.5; text-align: left; }
+.c-tl-pt b { font-size: 30px; }
+.c-sum { justify-content: flex-start; }
+.c-kpi { flex-direction: row; align-items: center; gap: 20px; }
+.c-kpi p { margin: 0 !important; }
+.c-kpi > div { display: flex; flex-direction: column; gap: 4px; }

@@ -1034,7 +1034,7 @@ export default function CaseV3({ deck = false }) {
 function MapV() {
   return (
     <D23.V id="v-define-map" foot="02 Define  이해관계자 지도">
-      <D23.VHead eye="Stakeholder Map" title={<>주민 1명을 옮기려면 여러 기관이 움직여야 합니다.<br />그런데 기관 사이를 잇는 약속이 없습니다.</>} sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
+      <D23.VHead eye="Stakeholder Map" title="동 담당자와 소방, 택시조합 사이에 대피 발령 때 지킬 약속이 없습니다." sub="빨간 선은 산불 당일 확인되지 않는 연결 3곳입니다. 지도 위 기관을 누르면 연결이 강조됩니다." />
       <div className="b-map b-push b-in"><StakeholderMap icon3d /></div>
     </D23.V>
   );
@@ -1050,11 +1050,11 @@ function CalcV() {
   }, [vis, user]);
   return (
       <D23.V id="v-shortage" foot="05 Demo  부족분 계산">
-        <D23.VHead eye="Shortage Calculator" title={<>승용차 20대를 평소에 협약해 두면<br />이동 불가 인원은 0명이 됩니다.</>} sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
+        <D23.VHead eye="Shortage Calculator" title="승용차 20대를 평소에 협약해 두면 이동 불가 인원이 남지 않습니다." sub="이동 가능 인원은 차량 수와 회차, 정원을 곱해 구하고, 부족분은 대상자 수에서 이 값을 뺍니다. 서비스 계산 코드를 그대로 불러 승용차를 1대씩 늘립니다." />
         <div className="b-calc b-push">
           <div className="b-calc-t">
             <p className="b-in"><em>계산식</em><b>차량 수 × 회차 수 × 정원 = 이동 가능 인원</b><span>회차 수는 쓸 수 있는 시간을 왕복 시간으로 나눈 값입니다.</span></p>
-            <p className="b-in"><em>동해 기준</em><b>대상 848명, 지금 차량 39대로 이동 불가 291명</b><span>대피 구역 12개 마을의 재가 요양 주민을 공개 통계로 추정한 숫자입니다.</span></p>
+            <p className="b-in"><em>동해 기준</em><b>대상 848명, 지금 차량 39대로 이동 불가 291명</b><span>대피 구역 12개 마을의 재가 요양 주민 공개 통계로 계산했습니다.</span></p>
           </div>
           <div className="b-calc-w b-in"><ShortageCalc value={cars} onChange={(v) => { setUser(true); setCars(v); }} /></div>
         </div>
@@ -1078,7 +1078,7 @@ function CaseDeck() {
       <D23.DD />
 
       {/* 01 Discover */}
-      <D23.Chapter id="discover" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" ko="발견" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 현장부터 확인했습니다." />
+      <D23.Chapter id="discover" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" ko="발견" lead="산불이 났을 때 혼자 피하기 어려운 주민을 누가 어떻게 옮기는지 망상동 행정복지센터와 복지관을 찾아가 확인했습니다." />
       <D23.Fire />
       <D23.NowSystem />
       <D23.Research />
@@ -1088,14 +1088,14 @@ function CaseDeck() {
       <D23.SayDo />
 
       {/* 02 Define */}
-      <D23.Chapter id="define" photo="/v3/real/mukho-hill.webp" n="02" en="Define" ko="정의" lead="현장에서 들은 말과 실제 기록이 달랐습니다. 그 차이가 생기는 원인을 찾았습니다." />
+      <D23.Chapter id="define" photo="/v3/real/mukho-hill.webp" n="02" en="Define" ko="정의" lead="담당자가 면담에서 한 말과 2022년 산불 기록이 달랐고, 그 차이가 생기는 원인을 찾았습니다." />
       <MapV />
       <D23.Whys />
       <D23.Real />
       <D23.Hmw />
 
       {/* 03 Develop */}
-      <D23.Chapter id="develop" photo="/v3/photo-bang.webp" n="03" en="Develop" ko="발상과 시제품" lead="진짜 문제는 도와줄 사람과 차가 그날 올지 모른다는 점이었습니다. 그날 올지 미리 확인하는 방법을 찾았습니다." />
+      <D23.Chapter id="develop" photo="/v3/photo-bang.webp" n="03" en="Develop" ko="발상과 시제품" lead="진짜 문제는 도와줄 사람과 차가 대피 발령 때 올지 모른다는 점이었습니다. 발령 전에 확인하는 방법을 찾았습니다." />
       <D23.Method />
       <D23.Manda />
       <D23.Converge />
