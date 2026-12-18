@@ -326,7 +326,7 @@ export const Real = () => (
 );
 export const Hmw = () => (
   <V id="v-hmw" foot="02 Define  POV와 HMW">
-    <Title eye="POV & HMW">문제를 한 사람의 관점으로 쓰고,<br />질문 3개로 바꿨습니다.</Title>
+    <Title eye="POV & HMW">문제를 사용자 1명의 관점으로 쓰고,<br />질문 3개로 바꿨습니다.</Title>
     <div className="c-hmw b-in">
       <div className="c-panel c-pov">
         <p className="c-panel-t">POV</p>
@@ -438,7 +438,7 @@ export const Different = () => (
 );
 export const CoCreate = () => (
   <V id="v-cocreate" foot="03 Develop  공동창의">
-    <Title eye="Co-creation" sub="한 번 듣고 끝내지 않고, 같은 사람과 첫 연락부터 다시 확인까지 여러 번 오갔습니다.">같은 담당자와 전문가에게 화면을 보이고<br />고친 뒤 다시 확인받았습니다.</Title>
+    <Title eye="Co-creation" sub="1번 듣고 끝내지 않고, 같은 사람과 첫 연락부터 다시 확인까지 여러 번 오갔습니다.">같은 담당자와 전문가에게 화면을 보이고<br />고친 뒤 다시 확인받았습니다.</Title>
     <div className="c-co b-in">
       {[
         ['av-prof', '한림대학교 응급의학', '유재용 교수', [['10. 20.', 'AI 판독 결과를 어디까지 믿어야 하는지 메일로 여쭘'], ['10. 22.', '상황판과 서류 읽기를 써 보고 정답지와 반복 시험을 조언'], ['반영', '판정 기준표 6차원과 5회 반복 판독, AI 정보 창'], ['다시 확인', '고친 화면으로 본선 사용성 평가에 참여']]],
@@ -458,8 +458,8 @@ export const CoCreate = () => (
 const BA = {
   before: [
     '요양보호사가 상태 변화를 담당자에게 전화로 알립니다.',
-    '담당자가 서류와 통화 내용을 한 건씩 읽고 명부에 옮겨 적습니다.',
-    '명단 보충은 1년에 한 번 문서가 내려올 때 합니다.',
+    '담당자가 서류와 통화 내용을 1건씩 읽고 명부에 옮겨 적습니다.',
+    '명단 보충은 1년에 1번 문서가 내려올 때 합니다.',
   ],
   after: [
     '요양보호사와 생활지원사가 글이나 음성으로 소식을 보냅니다.',
@@ -469,7 +469,7 @@ const BA = {
 };
 export const AIBefore = () => (
   <V id="v-ai-ba" foot="03 Develop  AI 적용: 전과 후">
-    <Title eye="Before & After" sub="AI가 없으면 담당자가 848명의 서류와 소식을 한 건씩 읽고 옮겨 적어야 합니다. 미리는 이 반복을 AI에 맡겨 소식이 들어올 때마다 명부를 고칩니다.">몸 상태가 바뀌어도 명부는 1년에 한 번만 고쳐졌습니다.</Title>
+    <Title eye="Before & After" sub="AI가 없으면 담당자가 848명의 서류와 소식을 1건씩 읽고 옮겨 적어야 합니다. 미리는 이 반복을 AI에 맡겨 소식이 들어올 때마다 명부를 고칩니다.">몸 상태가 바뀌어도 명부는 1년에 1번만 고쳐졌습니다.</Title>
     <div className="c-ba b-in">
       <div className="c-panel c-ba-col">
         <p className="c-ba-h"><Badge k="gray">Before</Badge><b>AI 없이 손으로 옮겨 적던 방식</b></p>
@@ -488,13 +488,13 @@ export const AIBefore = () => (
 );
 export const AINotes = () => (
   <V id="v-ai-notes" foot="03 Develop  AI 적용: 현장 소식">
-    <Title eye="AI Feature" sub="AI는 바뀐 등급과 근거 문구만 냅니다. 명부는 담당자가 반영을 누른 뒤에 바뀝니다.">요양보호사의 소식 한 줄로 명부의 이송 등급이 바뀝니다.</Title>
+    <Title eye="AI Feature" sub="AI는 바뀐 등급과 근거 문구만 냅니다. 명부는 담당자가 반영을 누른 뒤에 바뀝니다.">요양보호사가 보낸 소식으로 명부의 이송 등급이 바뀝니다.</Title>
     <div className="c-notes b-in">
       <div className="c-panel c-notes-scr"><div className="c-shot"><img src="/v3/scr-notes.jpg" alt="미리 현장 소식 화면, 요양보호사 소식과 AI 변경 후보" /></div></div>
       <ol className="c-notes-steps">
         <li className="c-card"><em>01 받은 소식</em><p>“지난주 화장실에서 넘어지신 뒤로는 혼자 서지 못하세요. 이제 휠체어를 타고 이동하시고”</p><cite>요양보호사, 10. 1.</cite></li>
         <li className="c-card on"><em>02 AI 변경 후보</em><p>부축에서 휠체어로 등급을 올리고 근거 문구가 소식 원문에 있는지 확인합니다.</p></li>
-        <li className="c-card"><em>03 담당자 반영</em><p>등급을 낮추는 소식은 일치도를 한 단계 내려 담당자가 반드시 직접 확인합니다.</p></li>
+        <li className="c-card"><em>03 담당자 반영</em><p>등급을 낮추는 소식은 일치도를 1단계 내려 담당자가 반드시 직접 확인합니다.</p></li>
       </ol>
     </div>
   </V>
@@ -578,12 +578,12 @@ export const AICheck = () => {
   const t = AI2.test;
   return (
     <V id="v-ai-check" foot="03 Develop  AI 적용: 검증">
-      <Title eye="Validation" sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 한 번 더 시험했습니다.">실제보다 가볍게 판정한 사람은<br />두 시험 모두 0명이었습니다.</Title>
+      <Title eye="Validation" sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은<br />두 시험 모두 0명이었습니다.</Title>
       <div className="c-check b-in">
         <div className="c-table c-tt">
           <div className="c-tr c-th"><span>항목</span><span>시험 서류 40명</span><span>봉인 서류 24명</span></div>
           {t.rows.map((r, i) => <div key={r.k} className={`c-tr${i === 3 ? ' on' : ''}`}><span className="k">{r.k}</span><span>{r.a}</span><span>{r.b}</span></div>)}
-          <div className="c-tr"><span className="k">서류 한 장 처리</span><span>평균 5.4초</span><span /></div>
+          <div className="c-tr"><span className="k">서류 1장 처리</span><span>평균 5.4초</span><span /></div>
         </div>
         <div className="c-card c-zero"><Ic n="shield" c="s96" /><small>가볍게 판정</small><b>0명</b><p>틀린 판정은 모두 무거운 쪽이라 차가 남는 방향입니다.</p></div>
       </div>

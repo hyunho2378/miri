@@ -384,7 +384,7 @@ export const Different = () => (
 );
 export const CoCreate = () => (
   <V id="v-cocreate" foot="03 Develop  공동창의">
-    <Title sub="한 번 듣고 끝내지 않고, 같은 사람과 첫 연락부터 다시 확인까지 여러 번 오갔습니다.">같은 담당자와 전문가에게 화면을 보이고 고친 뒤 다시 확인받았습니다.</Title>
+    <Title sub="1번 듣고 끝내지 않고, 같은 사람과 첫 연락부터 다시 확인까지 여러 번 오갔습니다.">같은 담당자와 전문가에게 화면을 보이고 고친 뒤 다시 확인받았습니다.</Title>
     <div className="b-cols3 b-push b-co">
       {[
         ['한림대학교 응급의학', '유재용 교수', [['10. 20.', 'AI 판독 결과를 어디까지 믿어야 하는지 메일로 여쭘'], ['10. 22.', '상황판과 서류 읽기를 직접 써 보고 정답지와 반복 시험을 조언'], ['반영', '판정 기준표 6차원과 5회 반복 판독, AI 정보 창'], ['다시 확인', '고친 화면으로 본선 사용성 평가에 참여']]],
@@ -478,13 +478,13 @@ export const AICheck = () => {
     <V id="v-ai-check" foot="03 Develop  AI 적용: 검증">
       <div className="b-two">
         <div>
-          <Title sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 한 번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
+          <Title sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
           <p className="b-hero-n b-in"><span data-n="0" data-u="명">0명</span></p>
         </div>
         <div className="b-tt b-in">
           <span /><p className="b-lab">시험 서류 40명</p><p className="b-lab">봉인 서류 24명</p>
           {t.rows.map((r, i) => [<b key={r.k} className={i === 3 ? 'on' : ''}>{r.k}</b>, <span key={r.k + 'a'} className={i === 3 ? 'on' : ''}>{r.a}</span>, <span key={r.k + 'b'} className={i === 3 ? 'on' : ''}>{r.b}</span>])}
-          <b>서류 한 장 처리</b><span>평균 5.4초</span><span />
+          <b>서류 1장 처리</b><span>평균 5.4초</span><span />
         </div>
       </div>
     </V>
