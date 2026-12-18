@@ -532,3 +532,4 @@
 .c-canvas > .c-head:first-child, .c-canvas > header.c-head { margin-top: 0 !important; }
 .c-head .c-title { white-space: nowrap; }
 .c-head .c-sub { white-space: normal; }
+.c-strip figcaption { flex: none; height: 120px; }

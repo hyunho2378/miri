@@ -115,7 +115,7 @@ export const Topic = () => (
       ].map(([img, k, v, ic], i) => (
         <figure key={k}>
           <div className={`c-shot${img.includes('phone') ? ' ph' : ''}`}><img src={img} alt="" /></div>
-          <figcaption><Ic n={ic} c="s44" /><div><em>Step {nn(i)}</em><b>{k}</b><span>{v}</span></div></figcaption>
+          <figcaption><Ic n={ic} c="s44" /><div><em>{i + 1}단계</em><b>{k}</b><span>{v}</span></div></figcaption>
         </figure>
       ))}
     </div>
