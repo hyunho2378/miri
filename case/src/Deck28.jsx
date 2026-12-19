@@ -1,0 +1,328 @@
+// 12. 20. 다시 그린 장. VORTEX 덱(ppt-three-pi) 방식: 사진이 장을 이끌고 글자는 절제한다.
+// 큰 숫자 강조, 동그라미 도식, 연결선, 1칸만 칠하는 강조를 쓰지 않는다.
+import { V, Title, Ic, SCORES } from './Deck25.jsx';
+import { AI2 } from './caseCopy4.js';
+import './deck28.css';
+
+// ───── 주제 선정 ─────
+export const DeskTopic = () => (
+  <V id="v-desk">
+    <Title eye="Topic Selection">재난 알림은 닿지만 스스로 나갈 수 없는 고령자는 남겨집니다.</Title>
+    <div className="f-desk b-in">
+      <figure className="ph"><img src="/v3/real/fire22-mukho.webp" alt="동해 묵호동 산불" /><figcaption>동해 묵호동 산불</figcaption></figure>
+      <div className="tx">
+        <dl>
+          <div><dt>동해시 고령 인구</dt><dd>65세 이상 인구가 23.6%로 전국 20.0%보다 많습니다.</dd></div>
+          <div><dt>영남 산불 사망자</dt><dd>31명 가운데 90.3%가 60대 이상이었습니다.</dd></div>
+          <div><dt>대피 포기</dt><dd>고령자 57.7%가 스스로 대피를 포기했습니다.</dd></div>
+        </dl>
+        <p className="end">재난 알림 체계는 갖춰졌지만 거동이 불편한 주민을 옮기는 이송 체계는 비어 있었습니다.</p>
+      </div>
+    </div>
+  </V>
+);
+
+// ───── 왜 동해인가 ─────
+export const WhyDonghae = () => (
+  <V id="v-why">
+    <Title eye="Why Donghae">동해는 산불 피해를 겪었고 이송 자원이 모자란 도시입니다.</Title>
+    <div className="f-why b-in">
+      <figure className="ph"><img src="/v3/real/mukho-hill.webp" alt="동해 묵호 언덕 마을" /><figcaption>동해 묵호 언덕 마을</figcaption></figure>
+      <div className="cols">
+        {[
+          ['Real Damage', '실제 피해 이력', ['강릉에서 난 산불이 동해 시가지까지 번졌습니다.']],
+          ['Resource Gap', '이송 자원 결핍', ['119 구급차는 6대입니다.', '산림과 맞닿은 마을은 18곳입니다.', '장기요양 인정자는 3,120명입니다.']],
+          ['Right Timing', '위기 확정 전 단계', ['인구감소관심지역으로 새로 지정됐습니다.', '인구감소지역 바로 전 단계입니다.']],
+        ].map(([en, k, rows]) => (
+          <section key={en}>
+            <p className="en">{en}</p>
+            <h3>{k}</h3>
+            {rows.map((r) => <p key={r} className="r">{r}</p>)}
+          </section>
+        ))}
+      </div>
+    </div>
+  </V>
+);
+
+// ───── 강릉 산불 ─────
+export const Fire = () => (
+  <V id="v-context">
+    <Title eye="Background" sub="강릉 옥계에서 난 불이 동해 망상동 마을까지 번져 주민 228명이 대피했습니다.">강릉 산불은 4시간 만에 동해 망상동 마을을 덮쳤습니다.</Title>
+    <div className="f-fire b-in">
+      <figure className="ph"><img src="/v3/real/fire22-house.webp" alt="불이 옮겨붙은 동해 망상동 주택" /><figcaption>불이 옮겨붙은 동해 망상동 주택</figcaption></figure>
+      <div className="tl">
+        <div className="hd"><span>시각</span><span>일어난 일</span><span>불이 난 뒤</span></div>
+        {[
+          ['01:08', '강릉 옥계면 남양리에서 불이 났습니다.', '발화'],
+          ['02:40', '망상동 만우마을에 대피 문자가 갔습니다.', '1시간 32분'],
+          ['05:10', '불이 망상동 마을까지 번졌습니다.', '4시간 2분'],
+        ].map(([t, k, e]) => (
+          <div key={t} className="row"><b>{t}</b><p>{k}</p><span>{e}</span></div>
+        ))}
+        <p className="end">문자를 받고 불이 닿기까지 2시간 30분이 있었지만 혼자 걷지 못하는 주민을 누가 어떤 차로 옮길지는 정해지지 않았습니다.</p>
+      </div>
+    </div>
+    <p className="c-src b-in">출처: 연합뉴스와 뉴스핌</p>
+  </V>
+);
+
+// ───── 처음 세운 가설 ─────
+export const Hypo = () => (
+  <V id="v-situation">
+    <Title eye="Initial Hypothesis">처음에는 차와 사람이 모자라 옮기지 못한다고 가설을 세웠습니다.</Title>
+    <div className="f-hypo b-in">
+      <p className="lb">Observation</p>
+      <div className="obs">
+        <div className="c"><Ic n="pulse" c="s64" /><div><b>재난문자</b><p>대피 명령은 휴대폰으로 바로 전해지지만 혼자 걷지 못하는 주민은 문자를 받아도 움직이지 못합니다.</p></div></div>
+        <div className="c"><Ic n="car" c="s64" /><div><b>이송 자원 부족</b><p>울진 삼척 산불 때 요양시설 이송 차량과 담당자가 모자랐습니다.</p></div></div>
+      </div>
+      <p className="lb">Hypothesis</p>
+      <div className="hy"><b>계산 도구 부재</b><p>재난 때 필요한 차와 담당자를 미리 계산해 주는 서비스가 없다고 봤습니다.</p></div>
+    </div>
+  </V>
+);
+
+// ───── 사용자 조사 ─────
+const PEOPLE = [
+  ['av-official', '공무원과 공공기관', ['동해시청 안전과 이주영 주무관', '망상동 행정복지센터 배종수 주무관', '한림봉사센터 박영란 담당자', '공공데이터활용지원센터 민원관리자', '가명정보 지원 플랫폼 담당자']],
+  ['av-social', '돌봄과 복지 현장', ['동해시노인종합복지관 사회복지사', '동해시 유케어센터 담당자']],
+  ['av-fire', '소방', ['경기 파주소방서 박○찬 소방관', '소방안전 빅데이터 플랫폼 운영담당자']],
+  ['av-elder', '장애인과 시민단체', ['한국척수장애인협회 임형빈 담당자', '사단법인 오픈넷 윤홍기 연구원']],
+  ['doc', '언론', ['디멘시아뉴스 황교진 기자', '뉴스타파 김강민 기자']],
+  ['av-dev', '기업과 개발자', ['SafetyNevi 이상혁 개발자', '경상국립대학교 문기준 개발자', '김현규 개발자']],
+];
+const PROF = ['한림대학교 방기석 교수', '한림대학교 유재용 교수', '한림대학교 이아영 조교수', '한림대학교 김수희 부교수', '한림대학교 최정원 조교수', '강원대학교 최충익 교수', '충북대학교 이주호 교수', '창신대학교 김순희 교수', '세명대학교 나영우 교수', '호남대학교 문현철 교수'];
+export const Research = () => (
+  <V id="v-research">
+    <Title eye="User Research">공무원과 소방관 돌봄 종사자와 교수에게 직접 물었습니다.</Title>
+    <div className="f-res b-in">
+      <div className="photos">
+        {[['/v3/photo-mangsang.webp', '망상동 행정복지센터 배종수 주무관'], ['/v3/photo-welfare.webp', '동해시노인종합복지관 사회복지사'], ['/v3/photo-yoo.webp', '한림대학교 유재용 교수'], ['/v3/photo-bang.webp', '한림대학교 방기석 교수']].map(([src, cap]) => (
+          <figure key={src}><img src={src} alt={cap} /><figcaption>{cap}</figcaption></figure>
+        ))}
+      </div>
+      <div className="grp">
+        <section className="prof">
+          <h3><Ic n="av-prof" c="s40" />대학 교수와 연구자<span>{PROF.length}명</span></h3>
+          <ul>{PROF.map((t) => <li key={t}>{t}</li>)}</ul>
+        </section>
+        {PEOPLE.map(([av, g, list]) => (
+          <section key={g}>
+            <h3><Ic n={av} c="s40" />{g}<span>{list.length}명</span></h3>
+            <ul>{list.map((t) => <li key={t}>{t}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </V>
+);
+
+// ───── 인터뷰 인사이트 ─────
+export const Voices = () => (
+  <V id="v-voices">
+    <Title eye="Interview Insight">동해시의 1대1 도우미 지정 체계에는 도우미가 오지 않을 때의 대책이 없었습니다.</Title>
+    <div className="f-voice b-in">
+      {[
+        ['av-official', '김정훈', '동 행정복지센터 재난 담당', '만약에 연락이 안되면 더 이상 할 방도가 없죠', '지정 도우미 연락 두절 시 대책 없음'],
+        ['av-official', '김정훈', '동 행정복지센터 재난 담당', '체계는 갖춰 두었지만 지정된 사람이 오지 않는 경우는 대비하지 못했습니다.', '지정 도우미 불참 대비 없음'],
+        ['av-social', '이수진', '주간보호센터 사회복지사', '누워서 이동하는 분이 있으면 차 한 대에 한 명만 탈 수 있습니다.', '와상 환자 차량 1대에 1명 탑승'],
+      ].map(([av, nm, role, q, p]) => (
+        <section key={q}>
+          <p className="q">“{q}”</p>
+          <div className="who"><Ic n={av} c="s56" /><div><b>{nm}</b><span>{role}</span></div></div>
+          <p className="p">{p}</p>
+        </section>
+      ))}
+    </div>
+  </V>
+);
+
+// ───── 말과 행동 ─────
+export const SayDo = () => (
+  <V id="v-saydo">
+    <Title eye="Say vs Do">도와줄 사람을 지정해 두었지만 실제로 올 수 있는지는 확인하지 않았습니다.</Title>
+    <div className="f-saydo b-in">
+      <div className="hd"><p>Say<span>담당자 답변</span></p><p className="do">Do<span>실제 기록</span></p></div>
+      {[
+        ['지정을 해서 그분들 대피하게끔 (중략) 구조를 만들어 놨어요', '망상동 배종수 주무관', '지정만 있고 출동 확인 없음', '막 발로 뛰면서 대피 먼저 시켰으니까', '옥계 산불 당시 망상동 배종수 주무관'],
+        ['통반장과 자율방재단 인력의 거동불편자 1대1 매칭', '동해시청 안전과', '실제 운용 사례 없음', '실제 사례는 없으나 대피지원단 인원이 실제 상황 발생 시 상이할 것으로 판단됨', '동해시청 안전과'],
+        ['명단이 바뀌면 명단을 추가로 보충을 하고 하라고 문서가 내려오니까', '망상동 배종수 주무관', '명부 갱신 1년 1번', '이사 간 사람과 “보행 가능”으로 남은 어르신이 그대로인 명부', '파주소방서 소방관'],
+      ].map(([a, aw, gap, b, bw]) => (
+        <div key={a} className="row">
+          <div className="say"><p>“{a}”</p><cite>{aw}</cite></div>
+          <div className="do"><em>{gap}</em><p>{b}</p><cite>{bw}</cite></div>
+        </div>
+      ))}
+    </div>
+  </V>
+);
+
+// ───── 5 Whys ─────
+const WHY5 = [
+  ['거동이 불편한 어르신은 왜 남겨지나', '데리러 올 사람이 오지 않거나 늦습니다.'],
+  ['도와줄 사람은 왜 오지 않나', '정해 둔 사람과 연락이 끊기거나 다른 곳에 있습니다.'],
+  ['왜 미리 알지 못했나', '지정만 하고 올 수 있는지는 확인하지 않았습니다.'],
+  ['사람은 왜 산불이 난 뒤에야 부탁하나', '시가 일방적으로 지정했고 지정된 사람은 생업 때문에 훈련에도 나오지 않습니다.'],
+  ['차는 왜 산불이 난 뒤에야 부탁하나', '택시와 버스와 맺은 약속이 없어 산불이 난 뒤 교통 부서가 요청합니다.'],
+];
+export const Whys = () => (
+  <V id="v-whys">
+    <Title eye="5 Whys">어르신이 남겨지는 원인을 5번 물어 찾았습니다.</Title>
+    <div className="f-whys b-in">
+      <div className="hd"><span>Why</span><span>질문</span><span>현장에서 들은 답</span></div>
+      {WHY5.map(([q, a], i) => (
+        <div key={q} className="row"><span className="n">Why {i + 1}</span><b>{q}</b><p>{a}</p></div>
+      ))}
+      <p className="end">사람과 차 모두 산불이 나기 전에 올 수 있는지 확인하는 절차가 없었습니다.</p>
+    </div>
+  </V>
+);
+
+// ───── 진짜 문제(화살표 3번) ─────
+export const Real = () => (
+  <V id="v-problem" steps={3}>
+    <Title eye="Problem Reframing">진짜 문제</Title>
+    <div className="f-real" data-noanim="">
+      <section className="s1"><p className="lb">처음 생각한 문제</p><p className="t">차와 사람이 모자라서 거동이 불편한 주민을 대피 기한 안에 옮기지 못한다.</p></section>
+      <section className="s2"><p className="lb">현장에서 확인한 사실</p><p className="t">도와줄 사람과 차는 이미 정해져 있었다.</p></section>
+      <section className="s3"><p className="lb">진짜 문제</p><p className="t">동 재난 담당자는 주민을 옮겨 줄 사람과 차가 실제로 올지 불이 난 뒤에야 알게 된다.</p></section>
+    </div>
+  </V>
+);
+
+// ───── 발상 과정 ─────
+const METHOD = [
+  ['d', 'HMW', 'HMW 질문 3개를 세웠습니다.'],
+  ['d', 'What If', '산불 장면 8개를 상상했습니다.'],
+  ['d', 'Mandal-Art', '기능 아이디어 24개를 펼쳤습니다.'],
+  ['c', '수렴 기준', '기준 3가지로 골랐습니다.'],
+  ['c', '통합', '사전 약속 4가지로 묶었습니다.'],
+  ['c', '서비스 청사진', '단계 7개로 그렸습니다.'],
+  ['c', '공동창의', '10곳에 다시 물었습니다.'],
+];
+export const Method = () => (
+  <V id="v-method">
+    <Title eye="Ideation Process">HMW에서 사전 약속 4가지까지의 발산과 수렴</Title>
+    <div className="f-method b-in" data-noanim="">
+      <div className="g d"><p className="gl">Diverge</p><div className="row">{METHOD.filter((m) => m[0] === 'd').map(([, k, s]) => <section key={k}><b>{k}</b><p>{s}</p></section>)}</div></div>
+      <div className="g c"><p className="gl">Converge</p><div className="row">{METHOD.filter((m) => m[0] === 'c').map(([, k, s]) => <section key={k}><b>{k}</b><p>{s}</p></section>)}</div></div>
+    </div>
+  </V>
+);
+
+// ───── 판정 기준과 안전 규칙 ─────
+export const AIRule = () => (
+  <V id="v-ai-rule">
+    <Title eye="Rubric & Guardrails">AI는 6가지 기준의 점수와 근거만 내고 애매하면 무거운 등급으로 계산합니다.</Title>
+    <div className="f-rule b-in">
+      <div className="prompt">
+        <p className="tg">Prompt</p>
+        <p className="pl"><em>작업 목적</em>대피 지원 서류에서 이동 능력 6가지 점수와 근거 문구를 뽑아 주세요. 등급은 정하지 않습니다.</p>
+        <p className="pl"><em>생성 규칙</em>근거 문구는 원문에서 그대로 옮기고 원문에 없으면 빈칸으로 둡니다.</p>
+        <p className="tg">6가지 기준</p>
+        <div className="dims">{AI2.rubric.map((r) => <span key={r.k}><em>{r.k}</em>{r.t}</span>)}</div>
+      </div>
+      <div className="rules">
+        <p className="tg">애매할 때 계산 규칙</p>
+        {AI2.rules.map((r) => (
+          <div key={r.k} className="rr"><div><b>{r.k}</b><p>{r.s}</p></div><span>{r.g === '등급 유지' ? '등급 유지' : '휠체어로 계산'}</span></div>
+        ))}
+      </div>
+    </div>
+  </V>
+);
+
+// ───── 시스템 구성 ─────
+const NODE = ({ ic, k, s }) => <div className="nd"><Ic n={ic} c="s40" /><div><b>{k}</b><span>{s}</span></div></div>;
+export const Arch = () => (
+  <V id="v-arch">
+    <Title eye="System Architecture">화면과 서버와 AI가 모두 네이버 클라우드 국내에서 돌아갑니다.</Title>
+    <div className="f-arch b-in">
+      <div className="side">
+        <p className="cap">사용자</p>
+        <NODE ic="av-official" k="시와 동 담당자" s="컴퓨터 화면" />
+        <NODE ic="av-social" k="현장 담당자" s="휴대폰 화면" />
+        <NODE ic="helper" k="대피 도우미" s="문자로 받은 서명 링크" />
+        <NODE ic="av-care" k="돌봄 인력" s="글과 음성 소식" />
+        <p className="via">https로 접속</p>
+      </div>
+      <div className="vpc">
+        <p className="vh"><span className="nv">N</span>NAVER CLOUD 한국 VPC</p>
+        <div className="in">
+          <div className="grp">
+            <p className="gt">Server miri-api-1<span>Ubuntu 24.04 vCPU 2 메모리 4GB</span></p>
+            <NODE ic="shield" k="Caddy" s="https 인증서 자동 발급과 갱신" />
+            <NODE ic="split" k="Node 22 서버" s="부족분 계산과 권한 검사" />
+            <NODE ic="doc" k="Redis" s="발령 상태와 도우미 보고 보관" />
+            <p className="via">서버가 CLOVA AI에 서류 사진과 개인정보를 지운 글과 음성을 보냅니다.</p>
+          </div>
+          <div className="grp">
+            <p className="gt">CLOVA AI<span>네이버 클라우드 안에서 처리</span></p>
+            <NODE ic="scan" k="CLOVA OCR" s="서류 글자 인식" />
+            <NODE ic="sparkle" k="HyperCLOVA X" s="HCX-005 등급 초안" />
+            <NODE ic="pulse" k="CLOVA Speech" s="음성 받아쓰기" />
+            <NODE ic="approve" k="Object Storage" s="화면 사본과 배포 기록" />
+          </div>
+        </div>
+        <p className="note"><Ic n="mask" c="s40" />AI에는 이름과 주소를 지운 글만 보냅니다.</p>
+      </div>
+      <div className="side">
+        <p className="cap">바깥 자료</p>
+        <NODE ic="doc" k="공공데이터포털 9종" s="산불위험예보와 기상특보와 장기요양기관" />
+        <NODE ic="firetruck" k="소방 기록" s="소방청 구급통계와 119 신고접수" />
+        <NODE ic="car" k="카카오모빌리티 길찾기" s="마을과 대피소 214쌍 경로" />
+        <p className="via">서버가 불러와 계산에 씁니다.</p>
+      </div>
+    </div>
+  </V>
+);
+
+// ───── AI 검증 ─────
+export const AICheck = () => {
+  const [c1, c2] = AI2.test.cols;
+  return (
+    <V id="v-ai-check">
+      <Title eye="AI Validation" sub="판독 모델은 HyperCLOVA X HCX-005입니다. 교수 자문 라벨링 지침으로 정답지 60명을 만들고 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
+      <div className="f-check b-in">
+        <div className="tb">
+          <div className="hd"><span>확인한 항목</span><span>{c1} 40명</span><span>{c2} 24명</span></div>
+          {AI2.test.rows.map((r) => <div key={r.k} className="row"><b>{r.k}</b><p>{r.a}</p><p>{r.b}</p></div>)}
+          <div className="row"><b>서류 1장 처리</b><p>평균 5.4초</p><p>평균 5.4초</p></div>
+        </div>
+        <div className="how">
+          <p className="tg">시험 방법</p>
+          {AI2.test.how.map((h) => <p key={h} className="h">{h.replace(/:/g, '')}</p>)}
+        </div>
+      </div>
+    </V>
+  );
+};
+
+// ───── 결과 분석 ─────
+export const EvalAnalysis = () => {
+  const sorted = [...SCORES].sort((a, b) => b[1] - a[1]);
+  return (
+    <V id="v-eval-analysis">
+      <Title eye="Analysis">가장 높은 점수와 가장 낮은 점수에서 다음에 고칠 곳을 찾았습니다.</Title>
+      <div className="f-ana b-in">
+        <div className="list">
+          <p className="tg">문항 10개 점수</p>
+          {sorted.map(([k, v]) => <div key={k} className="li"><span>{k}</span><b>{v.toFixed(1)}점</b></div>)}
+        </div>
+        <section>
+          <figure><img src="/v3/scr-03.webp" alt="AI 판독 결과와 원문 대조 화면" /></figure>
+          <p className="tg">가장 높은 문항 4.8점</p>
+          <b>AI가 읽은 결과를 서류 원문과 맞대어 확인할 수 있었다</b>
+          <p>AI가 초안을 만들고 담당자가 근거 문구를 원문 위에서 확인하는 구조를 믿었습니다.</p>
+        </section>
+        <section>
+          <figure><img src="/v3/scr-07.webp" alt="훈련 발령 화면" /></figure>
+          <p className="tg">가장 낮은 문항 3.6점</p>
+          <b>처음 보는 화면에서 다음에 누를 곳을 찾을 수 있었다</b>
+          <p>점수 50개 중 3점 3개가 모두 이 문항입니다. 화면마다 쓰는 법을 알려 주는 안내 단추를 훈련 발령에서 함께 확인합니다.</p>
+        </section>
+      </div>
+    </V>
+  );
+};

@@ -25,7 +25,7 @@ import { FirstProblem, SayDo, FiveWhys, RealProblem, Contributors, PartnerMap, S
 import './backstage.css';
 import * as D23 from './Deck25.jsx';
 import * as D26 from './Deck26.jsx';
-import * as D27 from './Deck27.jsx';
+import * as D27 from './Deck28.jsx';
 import { useDeckNav, useDeckMotion, DeckCounter, HeroTeam, Terms, DIAMOND_DECK, Ideate, Mandala, Converge, Different, CoCreate, EvalPlan, EvalResult, EvalAnalysis, DemoChapter, Lessons, Award, TEAM, AIUse, AIFlow, AICheck, PSlide } from './DeckExtra.jsx';
 
 gsap.registerPlugin(ScrollTrigger);

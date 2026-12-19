@@ -1,0 +1,199 @@
+/* 12. 20. 다시 그린 장. VORTEX 덱 방식: 사진 중심, 절제한 글자, 같은 크기 칸. 큰 숫자, 동그라미, 연결선, 1칸 강조 없음.
+   캔버스 안쪽 1728 x 904. 색은 --blue #1E6EF4, --red #E5484D, --ink #111214, --sub #5B6573, --pan #F5F7FA. */
+
+.f-tg, .c-sec .tg { font-size: 18px; font-weight: 700; color: var(--blue); }
+.c-sec figure figcaption { position: absolute; left: 20px; bottom: 18px; padding: 8px 14px; border-radius: 8px; background: rgba(17, 18, 20, 0.72); color: #FFFFFF; font-size: 16px; font-weight: 600; }
+
+/* 주제 선정: 사진 왼쪽 큰 면, 오른쪽 사실 3줄 */
+.f-desk { margin-top: 48px; flex: 1; min-height: 0; display: grid; grid-template-columns: 1040px 1fr; gap: 64px; }
+.f-desk .ph { position: relative; margin: 0; border-radius: 24px; overflow: hidden; }
+.f-desk .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.f-desk .tx { display: flex; flex-direction: column; justify-content: center; gap: 56px; }
+.f-desk dl { margin: 0; display: flex; flex-direction: column; gap: 36px; }
+.f-desk dt { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+.f-desk dd { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
+.f-desk .end { font-size: 22px; font-weight: 500; line-height: 1.6; color: var(--sub); }
+
+/* 왜 동해: 위에 넓은 동해 사진, 아래 같은 폭 3단 */
+.f-why { margin-top: 40px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 44px; }
+.f-why .ph { position: relative; margin: 0; height: 380px; flex: none; border-radius: 24px; overflow: hidden; }
+.f-why .ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; }
+.f-why .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; }
+.f-why .en { font-size: 18px; font-weight: 700; color: var(--blue); }
+.f-why h3 { margin: 8px 0 18px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.f-why .r { font-size: 22px; font-weight: 500; line-height: 1.7; color: var(--ink); }
+
+/* 강릉 산불: 사진과 시각표 */
+.f-fire { margin-top: 40px; flex: 1; min-height: 0; display: grid; grid-template-columns: 760px 1fr; gap: 64px; }
+.f-fire .ph { position: relative; margin: 0; border-radius: 24px; overflow: hidden; }
+.f-fire .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.f-fire .tl { display: flex; flex-direction: column; justify-content: center; }
+.f-fire .hd, .f-fire .row { display: grid; grid-template-columns: 130px 1fr 170px; column-gap: 24px; align-items: baseline; }
+.f-fire .hd { padding: 0 28px 14px; font-size: 18px; font-weight: 700; color: var(--sub); }
+.f-fire .row { padding: 26px 28px; border-radius: 16px; background: var(--pan); margin-bottom: 12px; }
+.f-fire .row b { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.f-fire .row p { font-size: 22px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.f-fire .row span { font-size: 22px; font-weight: 700; color: var(--red); text-align: right; }
+.f-fire .end { margin-top: 32px; font-size: 24px; font-weight: 700; line-height: 1.6; letter-spacing: -0.02em; color: var(--ink); }
+
+/* 처음 가설: 관찰 2칸 위, 가설 1줄 아래. 같은 폭 격자 */
+.f-hypo { margin-top: 56px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.f-hypo .lb { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 16px; }
+.f-hypo .obs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 56px; }
+.f-hypo .c { display: flex; gap: 28px; align-items: flex-start; padding: 40px 44px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 6px 28px rgba(17, 18, 20, 0.07); }
+.f-hypo .c b, .f-hypo .hy b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 12px; }
+.f-hypo .c p { font-size: 22px; line-height: 1.6; color: var(--sub); font-weight: 500; }
+.f-hypo .hy { padding: 40px 44px; border-radius: 24px; background: var(--pan); display: grid; grid-template-columns: 300px 1fr; align-items: baseline; }
+.f-hypo .hy b { margin: 0; }
+.f-hypo .hy p { font-size: 28px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; color: var(--ink); }
+
+/* 사용자 조사: 사진 4장 같은 크기, 교수 칸만 길고 나머지 6칸 같은 크기 */
+.f-res { margin-top: 36px; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 28px; }
+.f-res .photos { flex: none; height: 200px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.f-res figure { position: relative; margin: 0; border-radius: 18px; overflow: hidden; }
+.f-res figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.f-res figure figcaption { left: 14px; bottom: 12px; font-size: 15px; padding: 6px 12px; }
+.f-res .grp { flex: 1; min-height: 0; display: grid; grid-template-columns: 400px repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 24px 28px; }
+.f-res section { display: flex; flex-direction: column; padding: 22px 26px 24px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 6px 24px rgba(17, 18, 20, 0.07); }
+.f-res section.prof { grid-row: 1 / 3; }
+.f-res h3 { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+.f-res h3 span { margin-left: auto; font-size: 18px; font-weight: 700; color: var(--sub); }
+.f-res ul { flex: 1; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-between; }
+.f-res li { font-size: 18px; font-weight: 500; line-height: 1.45; color: var(--ink); }
+.f-res .prof ul { justify-content: flex-start; gap: 0; }
+.f-res .prof li { line-height: 1.95; font-size: 19px; }
+
+/* 인터뷰: 인용이 주인공인 3단 */
+.f-voice { margin-top: 56px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.f-voice section { display: flex; flex-direction: column; padding: 48px 40px 40px; border-radius: 24px; background: var(--pan); }
+.f-voice .q { flex: 1; font-size: 32px; font-weight: 700; line-height: 1.55; letter-spacing: -0.03em; color: var(--ink); }
+.f-voice .who { display: flex; align-items: center; gap: 16px; margin: 32px 0 24px; }
+.f-voice .who b { display: block; font-size: 22px; font-weight: 800; color: var(--ink); }
+.f-voice .who span { font-size: 18px; font-weight: 500; color: var(--sub); }
+.f-voice .p { padding-top: 4px; font-size: 22px; font-weight: 700; color: var(--blue); }
+
+/* 말과 행동: 2단 표. 줄마다 높이를 맞춘다 */
+.f-saydo { margin-top: 48px; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(3, 1fr); column-gap: 32px; row-gap: 16px; }
+.f-saydo .hd, .f-saydo .row { display: contents; }
+.f-saydo .hd p { font-size: 30px; font-weight: 800; color: var(--blue); display: flex; align-items: baseline; gap: 12px; padding-left: 8px; }
+.f-saydo .hd p.do { color: var(--red); }
+.f-saydo .hd span { font-size: 20px; font-weight: 600; color: var(--sub); }
+.f-saydo .row .say, .f-saydo .row .do { display: flex; flex-direction: column; justify-content: center; padding: 28px 36px; border-radius: 20px; }
+.f-saydo .row .say { background: var(--pan); }
+.f-saydo .row .do { background: #FDEEEE; }
+.f-saydo p { font-size: 25px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; color: var(--ink); }
+.f-saydo cite { margin-top: 10px; font-style: normal; font-size: 18px; font-weight: 500; color: var(--sub); }
+.f-saydo em { font-style: normal; font-size: 18px; font-weight: 800; color: var(--red); margin-bottom: 8px; }
+
+/* 5 Whys: 질문과 답을 맞춘 5줄 표, 아래에 결론 */
+.f-whys { margin-top: 44px; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.f-whys .hd, .f-whys .row { display: grid; grid-template-columns: 140px 620px 1fr; column-gap: 40px; align-items: center; }
+.f-whys .hd { padding: 0 36px 12px; font-size: 18px; font-weight: 700; color: var(--sub); }
+.f-whys .row { padding: 24px 36px; margin-bottom: 12px; border-radius: 16px; background: var(--pan); }
+.f-whys .n { font-size: 20px; font-weight: 800; color: var(--blue); }
+.f-whys .row b { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.f-whys .row p { font-size: 22px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+.f-whys .end { margin-top: 28px; padding: 0 36px; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+
+/* 진짜 문제: 같은 폭 3단, 화살표 1번에 1단 */
+.f-real { margin-top: 64px; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; align-items: stretch; padding-bottom: 80px; }
+.f-real section { display: flex; flex-direction: column; padding: 48px 44px; border-radius: 24px; background: var(--pan); transition: opacity 0.5s ease, transform 0.5s ease; }
+.f-real .lb { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 24px; }
+.f-real .t { font-size: 34px; font-weight: 800; line-height: 1.5; letter-spacing: -0.03em; color: var(--ink); }
+#v-problem .f-real .s2, #v-problem .f-real .s3 { opacity: 0; transform: translateY(16px); }
+#v-problem[data-step="1"] .f-real .s2, #v-problem[data-step="2"] .f-real .s2, #v-problem[data-step="2"] .f-real .s3 { opacity: 1; transform: none; }
+
+/* 발상 과정: 발산 3칸과 수렴 4칸, 칸 크기 같음 */
+.f-method { margin-top: 56px; flex: 1; min-height: 0; display: grid; grid-template-columns: 3fr 4fr; gap: 32px; align-content: center; }
+.f-method .gl { font-size: 24px; font-weight: 800; color: var(--blue); margin-bottom: 20px; }
+.f-method .row { display: grid; gap: 20px; }
+.f-method .d .row { grid-template-columns: repeat(3, 1fr); }
+.f-method .c .row { grid-template-columns: repeat(4, 1fr); }
+.f-method section { height: 300px; display: flex; flex-direction: column; justify-content: space-between; padding: 32px 28px; border-radius: 20px; background: var(--pan); }
+.f-method .c section { background: #FFFFFF; box-shadow: 0 6px 24px rgba(17, 18, 20, 0.08); }
+.f-method section b { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.f-method section p { font-size: 21px; font-weight: 600; line-height: 1.5; color: var(--sub); }
+
+/* 판정 기준: 왼쪽 프롬프트 판, 오른쪽 규칙 목록 */
+.f-rule { margin-top: 48px; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.f-rule .prompt { padding: 44px 48px; border-radius: 24px; background: #101925; color: #FFFFFF; display: flex; flex-direction: column; }
+.f-rule .prompt .tg { color: #8FB4FA; margin-bottom: 14px; }
+.f-rule .pl { font-size: 22px; font-weight: 500; line-height: 1.6; color: #E8ECF2; margin-bottom: 22px; }
+.f-rule .pl em { display: block; font-style: normal; font-size: 17px; font-weight: 700; color: #C4CCD8; margin-bottom: 4px; }
+.f-rule .prompt .tg + .dims { margin-top: 0; }
+.f-rule .prompt .pl + .tg { margin-top: auto; }
+.f-rule .dims { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.f-rule .dims span { padding: 14px 18px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); font-size: 19px; font-weight: 600; color: #FFFFFF; }
+.f-rule .dims em { font-style: normal; font-weight: 800; color: #8FB4FA; margin-right: 10px; }
+.f-rule .rules { display: flex; flex-direction: column; gap: 14px; }
+.f-rule .rules .tg { margin-bottom: 4px; }
+.f-rule .rr { flex: 1; display: grid; grid-template-columns: 1fr 180px; gap: 24px; align-items: center; padding: 22px 32px; border-radius: 20px; background: var(--pan); }
+.f-rule .rr b { display: block; font-size: 23px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
+.f-rule .rr p { margin-top: 6px; font-size: 19px; font-weight: 500; color: var(--sub); }
+.f-rule .rr > span { font-size: 21px; font-weight: 800; color: var(--blue); text-align: right; }
+
+/* 시스템 구성: 연결선 없이 세 구역 */
+.f-arch { margin-top: 44px; flex: 1; min-height: 0; display: grid; grid-template-columns: 330px 1fr 360px; gap: 36px; }
+.f-arch .side { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.f-arch .cap { font-size: 20px; font-weight: 800; color: var(--blue); }
+.f-arch .via { margin-top: 6px; font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--sub); }
+.f-arch .nd { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 4px 20px rgba(17, 18, 20, 0.07); }
+.f-arch .nd b { display: block; font-size: 21px; font-weight: 800; color: var(--ink); }
+.f-arch .nd span { font-size: 16px; font-weight: 500; color: var(--sub); }
+.f-arch .vpc { padding: 32px 32px 26px; border-radius: 24px; background: #101925; display: flex; flex-direction: column; }
+.f-arch .vh { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; color: #FFFFFF; }
+.f-arch .nv { width: 30px; height: 30px; border-radius: 50%; background: #03C75A; display: grid; place-items: center; font-size: 15px; }
+.f-arch .in { flex: 1; margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.f-arch .grp { display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, 0.06); }
+.f-arch .gt { font-size: 20px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+.f-arch .gt span { display: block; margin-top: 4px; font-size: 16px; font-weight: 500; color: #C4CCD8; }
+.f-arch .grp .via { margin-top: auto; color: #C4CCD8; font-size: 17px; }
+.f-arch .note { margin-top: 20px; display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; color: #FFFFFF; }
+
+/* AI 검증: 2열 비교 표와 시험 방법 */
+.f-check { margin-top: 48px; flex: 1; min-height: 0; display: grid; grid-template-columns: 1080px 1fr; gap: 56px; align-content: start; }
+.f-check .hd, .f-check .row { display: grid; grid-template-columns: 1fr 260px 260px; column-gap: 24px; align-items: center; }
+.f-check .hd { padding: 0 36px 14px; font-size: 19px; font-weight: 700; color: var(--sub); }
+.f-check .hd span + span, .f-check .row p { text-align: right; }
+.f-check .row { padding: 26px 36px; margin-bottom: 12px; border-radius: 16px; background: var(--pan); }
+.f-check .row b { font-size: 24px; font-weight: 800; color: var(--ink); }
+.f-check .row p { font-size: 24px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.f-check .how { display: flex; flex-direction: column; gap: 18px; padding-top: 8px; }
+.f-check .how .h { font-size: 21px; font-weight: 500; line-height: 1.6; color: var(--ink); }
+
+/* 결과 분석: 문항 목록과 화면 2장 */
+.f-ana { margin-top: 44px; flex: 1; min-height: 0; display: grid; grid-template-columns: 500px 1fr 1fr; gap: 40px; }
+.f-ana .list { display: flex; flex-direction: column; }
+.f-ana .list .tg { margin-bottom: 10px; }
+.f-ana .li { flex: 1; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-radius: 12px; }
+.f-ana .li:nth-child(odd) { background: var(--pan); }
+.f-ana .li span { font-size: 20px; font-weight: 600; color: var(--ink); }
+.f-ana .li b { font-size: 20px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.f-ana section { display: flex; flex-direction: column; }
+.f-ana figure { margin: 0 0 24px; height: 380px; border-radius: 20px; overflow: hidden; background: var(--pan); box-shadow: 0 6px 24px rgba(17, 18, 20, 0.08); }
+.f-ana figure img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.f-ana section .tg { margin-bottom: 10px; }
+.f-ana section > b { font-size: 26px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
+.f-ana section > p:last-child { margin-top: 12px; font-size: 20px; font-weight: 500; line-height: 1.6; color: var(--sub); }
+
+/* 보정: 글자 크기와 빈 공간 */
+.f-desk dd { font-size: 32px; }
+.f-desk dt { font-size: 22px; }
+.f-desk .end { font-size: 24px; }
+.f-why .r { font-size: 24px; }
+.f-why h3 { font-size: 32px; }
+.f-hypo .c { padding: 48px 48px; }
+.f-hypo .c b, .f-hypo .hy b { font-size: 34px; }
+.f-hypo .c p { font-size: 24px; }
+.f-hypo .hy { padding: 48px; }
+.f-hypo .hy p { font-size: 30px; }
+.f-voice { align-content: center; }
+.f-voice section { min-height: 560px; }
+.f-voice .q { font-size: 38px; }
+.f-real { align-items: start; padding-bottom: 0; align-content: center; }
+.f-real section { min-height: 420px; }
+.f-real .t { font-size: 40px; }
+.f-method section { height: 380px; padding: 36px 30px; }
+.f-method section b { font-size: 30px; }
+.f-method section p { font-size: 23px; }
+.f-voice section { min-height: 440px; }
