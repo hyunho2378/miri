@@ -27,7 +27,7 @@ export function V({ id, tone = 'light', bg, steps, children }) {
   const { k, w, h } = useFit();
   const stage = useContext(StageCtx);
   return (
-    <section className={`b-sec c-sec t-${tone}`} id={id} data-steps={steps || undefined} data-static={stage === 'Prototype' ? '' : undefined}>
+    <section className={`b-sec c-sec t-${tone}`} id={id} data-steps={steps || undefined} data-static={stage === 'Prototype' || id === 'v-mandala' ? '' : undefined}>
       {bg ? <div className="b-bg" style={{ backgroundImage: `url(${bg})` }} aria-hidden="true" /> : null}
       <div className="b-canvas c-canvas" style={{ width: w, height: h, transform: `translate(-50%, -50%) scale(${k})` }}>
         {children}
@@ -40,7 +40,7 @@ export const Title = ({ eye, children, sub, right }) => {
   return (
   <header className="c-head b-in">
     <div>
-      {eye ? <p className="c-eye">{stage ? <span className="c-stg">{stage}</span> : null}{eye}</p> : null}
+      {eye ? <p className="c-eye">{eye}</p> : null}
       <h2 className="c-title">{children}</h2>
       {sub ? <p className="c-sub">{sub}</p> : null}
     </div>
@@ -212,7 +212,7 @@ export const NowSystem = () => (
     <div className="c-panel c-flow b-in">
       <p className="c-panel-t">지금의 대피 지원 흐름</p>
       <div className="c-flow-row">
-        <div className="c-card"><Ic n="pulse" c="s64" /><Badge k="gray">있음</Badge><b>재난문자</b><p>대피 명령은 휴대폰으로 바로 전해집니다. 하지만 혼자 못 걷는 주민은 문자를 받아도 움직이지 못합니다.</p></div>
+        <div className="c-card"><Ic n="pulse" c="s64" /><Badge k="gray">있음</Badge><b>재난문자</b><p>대피 명령은 휴대폰으로 바로 전해집니다. 하지만 혼자 걷지 못하는 주민은 문자를 받아도 움직이지 못합니다.</p></div>
         <span className="c-arrow" />
         <div className="c-card"><Ic n="tong" c="s64" /><Badge k="gray">있음</Badge><b>1대1 대피 도우미</b><p>거동불편자마다 통반장이나 자율방재단원을 지정하고 결과를 서류에 기록합니다.</p></div>
         <span className="c-arrow" />
@@ -369,7 +369,7 @@ export const Manda = () => (
     <Title eye="만다라트">HMW마다 8칸씩 기능 아이디어를 채웠습니다.</Title>
     <div className="c-manda b-in">
       {[
-        ['못 옮길 사람 수 미리 알기', ['모자라는 인원 계산', '시간대별 다시 계산', '불이 번지는 방향 지도', '차와 도우미 추가 효과 비교', '더 필요한 승용차 대수', '몸 상태 변화 반영', 'AI 서류 읽기', '명부 마지막 확인 날짜']],
+        ['옮기지 못할 사람 수 미리 알기', ['모자라는 인원 계산', '시간대별 다시 계산', '불이 번지는 방향 지도', '차와 도우미 추가 효과 비교', '더 필요한 승용차 대수', '몸 상태 변화 반영', 'AI 서류 읽기', '명부 마지막 확인 날짜']],
         ['안 오면 다음 사람 바로 찾기', ['수락과 불가 응답', '10분 무응답 교체', '교체 도우미 추천', '개인 차량 등록', '소방 지원 요청', '동 담당자 휴대폰 현황', '보고 다시 보내기', '출발과 도착 보고']],
         ['사람과 기관의 사전 약속', ['도우미 참여 동의', '본인 동의서와 대리인 칸', '승용차 사전 협약', '가명정보로 명부 계산', '휠체어 특장차 탑승 조건', '통반장 명단 확인', '생활지원사 소식 경로', '소방 사전 인계 목록']],
       ].map(([c, cells], i) => {
@@ -418,7 +418,7 @@ export const Promise4 = () => (
 export const Blueprint = () => {
   const stages = ['평시 명부 확인', '부족분 계산', '발령', '배정', '이송', '재배정', '소방 인계'];
   const rows = [
-    ['고객 행동', ['돌봄 인력이 몸 상태 변화를 알림', '주민 접점 없음', '재난문자를 받고 대기', '도우미가 문자 링크로 수락', '탑승해 대피소로 이동', '늦으면 다른 차를 기다림', '못 옮긴 분은 소방 구조 대기']],
+    ['고객 행동', ['돌봄 인력이 몸 상태 변화를 알림', '주민 접점 없음', '재난문자를 받고 대기', '도우미가 문자 링크로 수락', '탑승해 대피소로 이동', '늦으면 다른 차를 기다림', '옮기지 못한 분은 소방 구조 대기']],
     ['앞무대', ['명부와 서류 읽기, 현장 소식', '부족분 계산과 현황판', '마을별 발령 기한', '배정 알림과 배정 검토', '도우미 단계 버튼과 진행 현황', '실패 건 위로 올림과 교체 후보', '소방 인계 목록과 이송 기록'], [1, 1, 0, 0, 1, 0, 1]],
     ['뒷무대', ['AI 판독 초안과 개인정보 가림', '차량과 정원으로 규칙 계산', '마을별 도달 시각 계산', '추천 배정과 서명 링크 발급', '도착 지연 경고와 보고 저장', '10분 무응답 도우미 제외', '종료 집계와 링크 거부']],
     ['지원 프로세스', ['CLOVA OCR과 HyperCLOVA X', '대피시설과 길찾기 경로', '산불위험예보와 기상특보', '협약 차량과 도우미 명단', '대피소 운영 기관', '추가 차량 요청 경로', '소방 구급 자료 3종']],
@@ -443,7 +443,7 @@ export const Different = () => (
     <Title eye="기존 방식과 다른 점" sub="불이 난 뒤에 하던 확인을 평소로 옮긴 점이 미리의 새로운 관점입니다.">이송 계산부터 소방 인계까지 모두 불이 나기 전의 일이 됐습니다.</Title>
     <div className="c-table c-cmp b-in">
       <div className="c-tr c-th"><span>항목</span><span>기존 방식</span><span>미리</span></div>
-      {[['이송 계산', '1대1 지정만 있고 부족 인원은 모름', '평소에 마을별 부족분을 계산', 'safe'], ['도우미', '불이 난 뒤 전화로 확인', '평소 동의와 그날 수락, 10분 무응답 교체', 'helper'], ['차량', '재난 때 교통 부서가 그때 요청', '택시 운송조합과 승용차 사전 협약', 'taxi'], ['몸 상태', '명부까지 닿는 길이 없음', '돌봄 인력 현장 소식과 AI 서류 판독', 'pulse'], ['소방', '발령 뒤에 못 옮긴 사람을 파악', '불이 닿기 전에 위치와 함께 인계', 'firetruck']].map(([k, a, b, ic]) => (
+      {[['이송 계산', '1대1 지정만 있고 부족 인원은 모름', '평소에 마을별 부족분을 계산', 'safe'], ['도우미', '불이 난 뒤 전화로 확인', '평소 동의와 그날 수락, 10분 무응답 교체', 'helper'], ['차량', '재난 때 교통 부서가 그때 요청', '택시 운송조합과 승용차 사전 협약', 'taxi'], ['몸 상태', '명부까지 닿는 길이 없음', '돌봄 인력 현장 소식과 AI 서류 판독', 'pulse'], ['소방', '발령 뒤에 옮기지 못한 사람을 파악', '불이 닿기 전에 위치와 함께 인계', 'firetruck']].map(([k, a, b, ic]) => (
         <div key={k} className="c-tr"><span className="k"><Ic n={ic} c="s40" />{k}</span><span className="a">{a}</span><span className="m">{b}</span></div>
       ))}
     </div>
@@ -607,7 +607,7 @@ export const EvalPlan = () => (
   <V id="v-eval-plan" foot="04 Deliver  사용성 평가 계획">
     <Title eye="Usability Test" sub="진행자는 과제 문장만 읽고 누를 곳을 알려 주지 않습니다. 한 과제가 4분을 넘기면 시간 초과로 기록합니다.">처음 보는 사람이 혼자서 핵심 과제 4개를 끝낼 수 있는지 봤습니다.</Title>
     <ol className="c-panel c-tasks b-in">
-      {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '확정 뒤 명부에서 대상자 찾기', 'doc'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 찾기', 'car'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상', 'helper'], ['소방 인계', '기한 안에 못 옮긴 분의 인계 문서 열기', '인수 기관과 대상자 칸 찾기', 'firetruck']].map(([k, v, ok, ic], i) => (
+      {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '확정 뒤 명부에서 대상자 찾기', 'doc'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 찾기', 'car'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상', 'helper'], ['소방 인계', '기한 안에 옮기지 못한 분의 인계 문서 열기', '인수 기관과 대상자 칸 찾기', 'firetruck']].map(([k, v, ok, ic], i) => (
         <li key={k} className="c-card"><Ic n={ic} c="s72" /><em>과제 {i + 1}</em><b>{k}</b><p>{v}</p><small><Badge k="gray">성공 기준</Badge>{ok}</small></li>
       ))}
     </ol>
@@ -616,7 +616,7 @@ export const EvalPlan = () => (
 export const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
 export const EvalResult = () => (
   <V id="v-eval-result" foot="04 Deliver  수행과 결과">
-    <Title eye="Results" sub="한림대학교 교수와 동해시 공무원 5명이 참여했고 시간 안에 못 끝낸 과제는 없었습니다.">5명 모두 과제 4개를 <span className="c-hl">끝까지 마쳤습니다.</span></Title>
+    <Title eye="Results" sub="한림대학교 교수와 동해시 공무원 5명이 참여했고 시간 안에 끝내지 못한 과제는 없었습니다.">5명 모두 과제 4개를 <span className="c-hl">끝까지 마쳤습니다.</span></Title>
     <div className="c-evr b-in">
       <div className="c-evr-l">
         <div className="c-panel c-kpi"><Ic n="approve" c="s64" /><p>과제 성공률</p><b className="c-hl">100%</b><span>5명 x 4과제 시간 초과 0건</span></div>
@@ -697,7 +697,7 @@ export const Award = () => (
         <div><dt>Theme</dt><dd>자연재난과 사회적 재난 같은 국가적 위기 상황을 민관협력과 디지털 기술로 극복</dd></div>
         <div><dt>Scale</dt><dd>참가 629팀 중 서비스 개발 부문 본선 7팀</dd></div>
         <div className="win"><dt>Award</dt><dd><b>서비스 개발 부문 특별상</b><span>한국클라우드컴퓨팅연구조합 이사장상</span></dd></div>
-        <div><dt>Ceremony</dt><dd>2026 민관협력 위기대응 프로젝트 성과공유회<span>서울 코엑스 컨퍼런스룸 300</span></dd></div>
+        <div><dt>Ceremony</dt><dd>2026 민관협력 위기대응 프로젝트 성과공유회</dd></div>
       </dl>
       <div className="phs">
         <div className="ph"><img src="/v3/award/hq-give2.jpg" alt="시상 장면" /></div>

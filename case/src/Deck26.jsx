@@ -112,7 +112,7 @@ export const NowSystem = () => (
     <Band src="/v3/real/gn2019.webp" />
     <Title eye="Current System" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">동해시에는 제때 옮길 수 있는지 계산하는 단계가 없습니다.</Title>
     <div className="d-flow b-in">
-      <div className="d-card"><Ic n="pulse" c="s72" /><b>재난문자</b><p><Lines t={['대피 명령은 휴대폰으로 바로 전해집니다.', '하지만 혼자 못 걷는 주민은', '문자를 받아도 움직이지 못합니다.']} /></p></div>
+      <div className="d-card"><Ic n="pulse" c="s72" /><b>재난문자</b><p><Lines t={['대피 명령은 휴대폰으로 바로 전해집니다.', '하지만 혼자 걷지 못하는 주민은', '문자를 받아도 움직이지 못합니다.']} /></p></div>
       <span className="d-arrow" />
       <div className="d-card"><Ic n="tong" c="s72" /><b>1대1 대피 도우미</b><p><Lines t={['거동이 불편한 주민마다', '통반장이나 자율방재단원을 지정하고', '결과를 서류에 기록합니다.']} /></p></div>
       <span className="d-arrow" />
@@ -474,7 +474,7 @@ export const Different = () => (
     <Title eye="As-Is / To-Be">산불 발생 뒤의 확인을 평소 준비로 전환</Title>
     <div className="d-table d-cmp b-in">
       <div className="tr th"><span /><span>As-Is</span><span /><span>To-Be</span></div>
-      {[['이송 계산', '1대1 지정만 있고 부족 인원 파악 불가', '평소 마을별 부족 인원 계산', 'safe'], ['도우미', '산불 발생 뒤 전화로 출동 확인', '평소 동의와 발령 시 수락 확인', 'helper'], ['차량', '재난 발생 뒤 교통 부서의 요청', '택시 운송조합과 승용차 사전 협약', 'taxi'], ['몸 상태', '명부까지 닿는 경로 없음', '돌봄 인력 현장 소식과 AI 서류 판독', 'pulse'], ['소방', '발령 뒤에야 이송 못 한 주민 파악', '불이 닿기 전 위치와 함께 소방 인계', 'firetruck']].map(([k, a, b, ic]) => (
+      {[['이송 계산', '1대1 지정만 있고 부족 인원 파악 불가', '평소 마을별 부족 인원 계산', 'safe'], ['도우미', '산불 발생 뒤 전화로 출동 확인', '평소 동의와 발령 시 수락 확인', 'helper'], ['차량', '재난 발생 뒤 교통 부서의 요청', '택시 운송조합과 승용차 사전 협약', 'taxi'], ['몸 상태', '명부까지 닿는 경로 없음', '돌봄 인력 현장 소식과 AI 서류 판독', 'pulse'], ['소방', '발령 뒤에야 이송하지 못한 주민 파악', '불이 닿기 전 위치와 함께 소방 인계', 'firetruck']].map(([k, a, b, ic]) => (
         <div key={k} className="tr"><span className="k"><Ic n={ic} c="s56" />{k}</span><span className="a">{a}</span><span className="ar" aria-hidden="true" /><span className="m">{b}</span></div>
       ))}
     </div>

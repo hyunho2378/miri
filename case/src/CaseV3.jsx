@@ -1078,6 +1078,7 @@ function CaseDeck() {
       <D26.Topic />
       <D26.DD />
 
+      <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" />
       <D23.StageCtx.Provider value="Empathize">
         <D26.Fire />
         <D26.NowSystem />
@@ -1087,12 +1088,14 @@ function CaseDeck() {
         <D26.MapV />
       </D23.StageCtx.Provider>
 
+      <D26.Chapter id="define" photo="/v3/real/fire22-mukho.webp" n="02" en="Define" />
       <D23.StageCtx.Provider value="Define">
         <D26.Whys />
         <D26.Real />
         <D26.Hmw />
       </D23.StageCtx.Provider>
 
+      <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Ideate" />
       <D23.StageCtx.Provider value="Ideate">
         <D26.Method />
         <D26.Manda />
@@ -1102,6 +1105,7 @@ function CaseDeck() {
         <D26.Different />
       </D23.StageCtx.Provider>
 
+      <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Prototype" />
       <D23.StageCtx.Provider value="Prototype">
         <D23.AIBefore />
         <D23.AINotes />
@@ -1114,6 +1118,7 @@ function CaseDeck() {
         {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
       </D23.StageCtx.Provider>
 
+      <D26.Chapter id="evaluate" photo="/v3/mock-hand.webp" n="05" en="Evaluate" />
       <D23.StageCtx.Provider value="Evaluate">
         <D23.EvalPlan />
         <D23.EvalResult />
@@ -1123,6 +1128,7 @@ function CaseDeck() {
         <D26.Impact />
       </D23.StageCtx.Provider>
 
+      <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="06" en="Lessons Learned" />
       <D26.Lessons2 />
       <D26.Contributors />
       <D23.Award />
