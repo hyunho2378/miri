@@ -748,3 +748,6 @@ html.deck .con-scr.phone-row .auto-stage { width: min(320px, calc((100vh - 440px
 .c-ai-rules2 span { flex: none; font-size: 16px; font-weight: 800; color: #FFFFFF; background: var(--blue); border-radius: 999px; padding: 6px 12px; }
 .d-md .g span { cursor: default; }
 html.deck .portfolio > section.con-scr { height: 100vh; min-height: 0; padding-top: 72px !important; padding-bottom: 56px !important; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.d-flow .d-card.hyp { box-shadow: 0 0 0 3px var(--blue), var(--sh); }
+.d-flow .d-card.hyp .d-hyp-tag { align-self: flex-start; font-style: normal; padding: 6px 14px; border-radius: 999px; background: var(--blue); color: #FFFFFF; font-size: 18px; font-weight: 800; }
+.d-topic2 .d-card .d-topic-logo { flex: none; width: 48px; height: 48px; border-radius: 12px; }

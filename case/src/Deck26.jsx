@@ -18,7 +18,7 @@ export const Topic = () => (
     <div className="d-topic2 b-in">
       <div className="d-card"><Ic n="av-elder" c="s48" /><div><em>Who</em><b>거동이 불편해 혼자 대피하지 못하는 재난취약자</b></div></div>
       <div className="d-card"><Ic n="tong" c="s48" /><div><em>How</em><b>통반장과 자율방재단원을 주민마다 1대1로 지정</b></div></div>
-      <div className="d-card miss"><span className="x" aria-hidden="true" /><div><em>Problem</em><b>지정한 사람과 차가 실제로 올 수 있는지 산불이 난 뒤에야 확인</b></div></div>
+      <div className="d-card"><img className="d-topic-logo" src="/logo-mark.svg" alt="" /><div><em>Service</em><b>지정한 도우미와 차량이 실제로 올 수 있는지 산불 전에 확인하는 서비스 미리</b></div></div>
     </div>
   </V>
 );
@@ -110,15 +110,15 @@ export const Fire26 = () => (
 export const NowSystem = () => (
   <V id="v-situation">
     <Band src="/v3/real/gn2019.webp" />
-    <Title eye="Current System" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">동해시에는 제때 옮길 수 있는지 계산하는 단계가 없습니다.</Title>
+    <Title eye="Initial Hypothesis" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">처음에는 차와 사람이 모자라 제때 옮기지 못한다고 가설을 세웠습니다.</Title>
     <div className="d-flow b-in">
       <div className="d-card"><Ic n="pulse" c="s72" /><b>재난문자</b><p><Lines t={['대피 명령은 휴대폰으로 바로 전해집니다.', '하지만 혼자 걷지 못하는 주민은', '문자를 받아도 움직이지 못합니다.']} /></p></div>
       <span className="d-arrow" />
-      <div className="d-card"><Ic n="tong" c="s72" /><b>1대1 대피 도우미</b><p><Lines t={['거동이 불편한 주민마다', '통반장이나 자율방재단원을 지정하고', '결과를 서류에 기록합니다.']} /></p></div>
+      <div className="d-card"><Ic n="car" c="s72" /><b>이송 자원 부족</b><p><Lines t={['울진 삼척 산불 때', '요양시설 이송 차량과', '담당자가 모자랐습니다.']} /></p></div>
       <span className="d-arrow" />
-      <div className="d-card miss"><span className="x" aria-hidden="true" /><b>이송 계산 단계 없음</b><p><Lines t={['차량과 도우미로 기한 안에', '모두 옮길 수 있는지', '계산하는 단계가 없습니다.']} /></p></div>
+      <div className="d-card hyp"><em className="d-hyp-tag">Hypothesis</em><b>계산 도구 부재</b><p><Lines t={['재난 때 필요한 차와 담당자를', '미리 계산해 주는 서비스가', '없다고 봤습니다.']} /></p></div>
     </div>
-    <p className="c-src b-in">출처: 행정안전부 초고속 산불 대비 주민대피 체계 개선방안</p>
+    <p className="c-src b-in">출처: 행정안전부 초고속 산불 대비 주민대피 체계 개선방안과 팀 주제 선정 발표 데스크 리서치</p>
   </V>
 );
 
