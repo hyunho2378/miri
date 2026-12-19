@@ -1082,6 +1082,7 @@ function CaseDeck() {
         <D26.Fire />
         <D26.NowSystem />
         <D26.Research />
+        <D26.Voices />
         <D26.SayDo />
         <D26.MapV />
       </D23.StageCtx.Provider>
@@ -1093,24 +1094,30 @@ function CaseDeck() {
       </D23.StageCtx.Provider>
 
       <D23.StageCtx.Provider value="Ideate">
+        <D26.Method />
         <D26.Manda />
         <D26.Converge />
         <D26.Promise4 />
         <D26.Blueprint />
+        <D26.Different />
       </D23.StageCtx.Provider>
 
       <D23.StageCtx.Provider value="Prototype">
         <D23.AIBefore />
+        <D23.AINotes />
         <D23.AIWhy />
         <D23.AI />
+        <D23.AIRule />
         <D26.Arch />
+        <D23.AICheck />
         <D23.Demo />
+        {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
       </D23.StageCtx.Provider>
 
       <D23.StageCtx.Provider value="Evaluate">
-        <D26.EvalPR />
+        <D23.EvalPlan />
+        <D23.EvalResult />
         <D23.EvalAnalysis />
-        <D23.AICheck />
         <D26.CoCreate />
         <D26.VoiceToDesign />
         <D26.Impact />

@@ -746,3 +746,4 @@ html.deck .con-scr.phone-row .auto-stage { width: min(320px, calc((100vh - 440px
 .c-ai-rules2 .c-card { background: #FFFFFF; box-shadow: var(--sh); border-radius: 16px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .c-ai-rules2 b { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.35; }
 .c-ai-rules2 span { flex: none; font-size: 16px; font-weight: 800; color: #FFFFFF; background: var(--blue); border-radius: 999px; padding: 6px 12px; }
+.d-md .g span { cursor: default; }

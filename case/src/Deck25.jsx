@@ -547,10 +547,6 @@ export const AI = () => {
         <div className="c-card"><Badge>개인정보 전송</Badge><p>판독한 서류 26장에서 언어 모델로 넘어간 개인정보 문자열 <b className="c-hl">0건</b></p></div>
         <div className="c-card"><Badge>원문 대조</Badge><p>AI가 낸 근거 문구가 원문에 그대로 없으면 <b>등급을 비우고 담당자 확인</b>으로 넘깁니다.</p></div>
       </div>
-      <div className="c-ai-rules2 b-in">
-        <p className="t">애매하면 무거운 등급으로 계산하는 규칙</p>
-        <div className="row">{AI2.rules.map((r) => <div key={r.k} className="c-card"><b>{r.k}</b><span>{r.g}</span></div>)}</div>
-      </div>
     </V>
   );
 };

@@ -366,13 +366,9 @@ const MANDA = [
   ['사전 이송 약속', ['도우미 참여 동의', '본인 동의서와 대리인 칸', '승용차 사전 협약', '가명정보로 명부 계산', '휠체어 특장차 탑승 조건', '통반장 명단 확인', '생활지원사 소식 경로', '소방 사전 인계 목록']],
 ];
 export const Manda = () => {
-  const [hov, setHov] = useState(null);
   return (
-    <V id="v-mandala" steps={3}>
+    <V id="v-mandala">
       <Title eye="Mandal-Art">만다라트</Title>
-      <ol className="d-mstrip b-in" data-noanim="">
-        {METHOD.map(([k, v], i) => <li key={k} className={`${i < 3 ? 'dv' : 'cv'}${i === 2 ? ' on' : ''}`}><em>{nn(i)}</em><b>{k}</b><span>{v}</span></li>)}
-      </ol>
       <div className="d-manda b-in">
         {MANDA.map(([c, cells], i) => {
           const g = [...cells.slice(0, 4), c, ...cells.slice(4)];
@@ -381,7 +377,7 @@ export const Manda = () => {
               <em>HMW {nn(i)}</em>
               <div className="g">
                 {g.map((t, j) => (
-                  <span key={t} className={`${j === 4 ? 'c' : ''}${hov === `${i}-${j}` ? ' on' : ''}`} onMouseEnter={() => setHov(`${i}-${j}`)} onMouseLeave={() => setHov(null)}>{t}</span>
+                  <span key={t} className={j === 4 ? 'c' : ''}>{t}</span>
                 ))}
               </div>
             </div>
