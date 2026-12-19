@@ -87,14 +87,14 @@ export const Cover = () => (
   <V id="v-cover">
     <div className="c-cv">
       <div className="c-cv-l">
-        <p className="c-eye b-in">서비스 디자인 기말 프로젝트</p>
+        <p className="c-eye b-in">2026-2 SERVICE DESIGN</p>
         <div className="c-cv-mid b-in">
           <img className="c-cv-tile" src="/logo-mark.svg" alt="" />
           <h1 className="c-cv-name">미리</h1>
           <p className="c-cv-t">걷기 어려운 주민을 옮겨 줄 사람과 차를<br />불이 나기 전에 약속해 둡니다.</p>
           <p className="c-cv-s">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
         </div>
-        <p className="c-cv-team b-in">{TEAM23.no}팀 {TEAM23.name}<span>{TEAM23.people.join('  ')}</span></p>
+        <p className="c-cv-team b-in">Team {TEAM23.no} {TEAM23.name}:<span>{TEAM23.people.join(' ')}</span></p>
       </div>
       <div className="c-cv-shot b-in"><img src="/v3/scr-cover.webp" alt="미리 담당자 현황판" /></div>
     </div>

@@ -158,8 +158,8 @@ export const Voices = () => (
       <div className="tr th"><span>응답자</span><span>역할</span><span>답변</span><span>드러난 문제</span></div>
       {[
         ['av-official', '김정훈', '동 행정복지센터 재난 담당', '만약에 연락이 안되면 더 이상 할 방도가 없죠', '지정 도우미 연락 두절 시 대책 없음', true],
-        ['av-social', '이수진', '주간보호센터 사회복지사', '누워서 이동하는 분이 있으면 차 한 대에 한 명만 탈 수 있습니다.', '와상 환자 차량 1대에 1명 탑승'],
         ['av-official', '김정훈', '동 행정복지센터 재난 담당', '체계는 갖춰 두었지만 지정된 사람이 오지 않는 경우는 대비하지 못했습니다.', '지정 도우미 불참 대비 없음', true],
+        ['av-social', '이수진', '주간보호센터 사회복지사', '누워서 이동하는 분이 있으면 차 한 대에 한 명만 탈 수 있습니다.', '와상 환자 차량 1대에 1명 탑승'],
       ].map(([av, nm, role, q, p, hot], i) => (
         <div key={i} className={`tr${hot ? ' hot' : ''}`}>
           <span className="who"><Ic n={av} c="s56" /><b>{nm}</b></span>
@@ -223,45 +223,54 @@ const MN = {
 };
 const TW = 300; const TH = 104;
 const HUB = [864, 386, 104];
+// [x1,y1,x2,y2, 색, 설명, 설명x, 설명y, 정렬, 끊김]
 const MLINKS = [
-  { p: 'M620 124 C620 200 760 260 790 300', c: 'b', t: '진행 방향을 알려 줌', x: 600, y: 222, a: 'end' },
-  { p: 'M1030 124 C1030 200 960 250 935 300', c: 'b', t: '대피 계획을 매년 내려보냄', x: 1040, y: 222, a: 'start' },
-  { p: 'M1538 124 L1538 318', c: 'b', t: '필요할 때 그때 부탁', x: 1556, y: 228, a: 'start' },
-  { p: 'M760 356 C600 340 480 360 352 370', c: 'b', t: '명단 확인과 동의를 맡김', x: 560, y: 334, a: 'middle' },
-  { p: 'M760 420 C600 436 480 420 352 412', c: 'r', t: '산불 발생 당일 올지 확인한 적 없음', x: 560, y: 470, a: 'middle', m: [556, 426] },
-  { p: 'M968 386 C1120 386 1240 386 1376 386', c: 'r', t: '차가 산불 발생 당일 올지 약속 없음', x: 1172, y: 360, a: 'middle', m: [1172, 386] },
-  { p: 'M190 446 L190 628', c: 'b', t: '도와줄 사람으로 정함', x: 208, y: 546, a: 'start' },
-  { p: 'M864 490 C864 540 850 580 850 628', c: 'r', t: '몸 상태 변화가 명단에 닿는 길 없음', x: 884, y: 556, a: 'start', m: [858, 560] },
-  { p: 'M648 692 L352 692', c: 'b', t: '평소 방문하며 몸 상태를 앎', x: 520, y: 672, a: 'middle' },
-  { p: 'M1376 692 L1072 692', c: 'b', t: '직원으로 두고 관리', x: 1194, y: 672, a: 'middle' },
+  [640, 134, 800, 300, 'b', '진행 방향을 알려 줌', 690, 240, 'end'],
+  [1030, 134, 930, 290, 'b', '대피 계획을 매년 내려보냄', 1010, 240, 'start'],
+  [1538, 134, 1538, 322, 'b', '필요할 때 그때 부탁', 1566, 236, 'start'],
+  [760, 350, 352, 350, 'b', '명단 확인과 동의를 맡김', 556, 322, 'middle'],
+  [760, 424, 352, 424, 'r', '산불 발생 당일 올지 확인한 적 없음', 556, 476, 'middle', 1],
+  [968, 386, 1376, 386, 'r', '차가 산불 발생 당일 올지 약속 없음', 1172, 352, 'middle', 1],
+  [190, 444, 190, 632, 'b', '도와줄 사람으로 정함', 218, 546, 'start'],
+  [864, 500, 864, 632, 'r', '몸 상태 변화가 명단에 닿는 길 없음', 894, 572, 'start', 1],
+  [648, 692, 352, 692, 'b', '평소 방문하며 몸 상태를 앎', 500, 664, 'middle'],
+  [1376, 692, 1072, 692, 'b', '직원으로 두고 관리', 1224, 664, 'middle'],
 ];
-export function Map3D() {
-  const [act, setAct] = useState(null);
+function Arrow({ l: [x1, y1, x2, y2, c, , , , , cut], i }) {
+  const dx = x2 - x1; const dy = y2 - y1; const L = Math.hypot(dx, dy); const ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+  const H = cut ? 0 : 40; const W = 22; const HW = 30;
+  const col = c === 'r' ? ['#FF9A9D', '#E5484D'] : ['#8DB6FF', '#1E6EF4'];
   return (
-    <svg className={`d-map${act ? ' focus' : ''}`} viewBox="0 0 1728 770" role="img" aria-label="이해관계자 지도">
+    <g transform={`translate(${x1} ${y1}) rotate(${ang})`}>
       <defs>
-        <filter id="tile-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#1E3A8A" floodOpacity="0.16" /></filter>
-        <filter id="hub-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="18" floodColor="#1E6EF4" floodOpacity="0.35" /></filter>
-        <linearGradient id="hub-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4C8DFF" /><stop offset="1" stopColor="#1554D1" /></linearGradient>
-        <marker id="ah-b" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="#1E6EF4" /></marker>
+        <linearGradient id={`ag${i}`} x1="0" y1="0" x2={L} y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor={col[0]} stopOpacity="0" /><stop offset="0.45" stopColor={col[0]} /><stop offset="1" stopColor={col[1]} />
+        </linearGradient>
       </defs>
-      {MLINKS.map((l) => (
-        <g key={l.t} className={`lk ${l.c}`}>
-          <path className="ln" d={l.p} markerEnd={l.c === 'b' ? 'url(#ah-b)' : undefined} />
-          {l.m ? <g className="cut" transform={`translate(${l.m[0]} ${l.m[1]})`}><circle r="17" /><path d="M-6 -6 L6 6 M6 -6 L-6 6" /></g> : null}
-          <text className="lb" x={l.x} y={l.y} textAnchor={l.a}>{l.t}</text>
-        </g>
-      ))}
+      <path d={cut ? `M0 ${-W / 2} H${L} V${W / 2} H0 Z` : `M0 ${-W / 2} H${L - H} V${-HW} L${L} 0 L${L - H} ${HW} V${W / 2} H0 Z`} fill={`url(#ag${i})`} />
+      {cut ? <g transform={`translate(${L / 2} 0) rotate(${-ang})`} className="cut"><circle r="22" /><path d="M-8 -8 L8 8 M8 -8 L-8 8" /></g> : null}
+    </g>
+  );
+}
+export function Map3D() {
+  return (
+    <svg className="d-map" viewBox="0 0 1728 770" role="img" aria-label="이해관계자 지도">
+      <defs>
+        <filter id="tile-sh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="18" floodColor="#1E3A8A" floodOpacity="0.18" /></filter>
+        <filter id="hub-sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="22" floodColor="#1E6EF4" floodOpacity="0.4" /></filter>
+        <linearGradient id="hub-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5A97FF" /><stop offset="1" stopColor="#1554D1" /></linearGradient>
+        <linearGradient id="tile-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#F4F7FD" /></linearGradient>
+      </defs>
+      {MLINKS.map((l, i) => <Arrow key={i} l={l} i={i} />)}
+      {MLINKS.map(([, , , , c, t, x, y, a]) => <text key={t} className={`lb ${c}`} x={x} y={y} textAnchor={a}>{t}</text>)}
       {Object.entries(MN).map(([id, [x, y, name, w = TW]]) => (
-        <g key={id} className={`tile${act === id ? ' act' : ''}`} onMouseEnter={() => setAct(id)} onMouseLeave={() => setAct(null)}>
-          <rect className="base" x={x} y={y + 10} width={w} height={TH} rx="22" />
-          <rect className="face" x={x} y={y} width={w} height={TH} rx="22" filter="url(#tile-sh)" />
+        <g key={id} className="tile">
+          <rect x={x} y={y} width={w} height={TH} rx="22" fill="url(#tile-g)" filter="url(#tile-sh)" />
           <image href={`/v3/ic/${id}.png`} x={x + 22} y={y + 20} width="64" height="64" />
           <text className="nm" x={x + 100} y={y + 62}>{name}</text>
         </g>
       ))}
       <g className="hub">
-        <circle className="hub-base" cx={HUB[0]} cy={HUB[1] + 12} r={HUB[2]} />
         <circle cx={HUB[0]} cy={HUB[1]} r={HUB[2]} fill="url(#hub-g)" filter="url(#hub-sh)" />
         <image href="/v3/ic/av-official.png" x={HUB[0] - 30} y={HUB[1] - 70} width="60" height="60" />
         <text x={HUB[0]} y={HUB[1] + 24} textAnchor="middle">동 재난</text>
@@ -330,27 +339,23 @@ export const Hmw = () => (
 
 // ───── Develop: 발상 과정(발산과 수렴 도식) ─────
 const METHOD = [
-  ['HMW', '질문 3개', 300], ['What If', '산불 장면 8개', 560], ['Mandal-Art', '아이디어 24개', 820],
-  ['수렴 기준', '3가지 기준', 1080], ['통합', '사전 약속 4가지', 1300], ['청사진', '단계별 역할', 1490], ['공동창의', '같은 사람과 재확인', 1640],
+  ['HMW', '질문', 3, 'd'], ['What If', '산불 장면', 8, 'd'], ['Mandal-Art', '기능 아이디어', 24, 'd'],
+  ['수렴 기준', '기준', 3, 'c'], ['통합', '사전 약속', 4, 'c', 1], ['서비스 청사진', '단계', 7, 'c'], ['공동창의', '같은 사람 재확인', 3, 'c'],
 ];
 export const Method = () => (
   <V id="v-method">
     <Title eye="Ideation Process">HMW에서 사전 약속 4가지까지의 발산과 수렴</Title>
-    <div className="d-method b-in">
-      <svg viewBox="0 0 1728 560" aria-hidden="true">
-        <path className="wedge" d="M120 280 L960 30 L1728 280 L960 530 Z" />
-        <line className="mid" x1="960" y1="30" x2="960" y2="530" />
-        <text className="ph" x="540" y="90">Diverge</text><text className="ph" x="1340" y="90">Converge</text>
-        <line className="axis" x1="160" y1="280" x2="1690" y2="280" />
-        {METHOD.map(([k, v, x], i) => (
-          <g key={k} className={`nd${i === 4 ? ' key' : ''}`} transform={`translate(${x} 280)`}>
-            <circle r={i === 4 ? 40 : 30} />
-            <text className="n" y="9">{nn(i)}</text>
-          </g>
+    <div className="d-method2 b-in">
+      <div className="ph"><b>Diverge</b><b>Converge</b></div>
+      <ol>
+        {METHOD.map(([k, u, n, ph, key], i) => (
+          <li key={k} className={`d-card ${ph}${key ? ' key' : ''}`}>
+            <em>{nn(i)}</em>
+            <b>{k}</b>
+            <div className="dots">{Array.from({ length: n }, (_, j) => <i key={j} />)}</div>
+            <p><strong>{n}</strong>{u}</p>
+          </li>
         ))}
-      </svg>
-      <ol className="d-method-l">
-        {METHOD.map(([k, v], i) => <li key={k} className={i === 4 ? 'key' : ''}><em>{nn(i)}</em><b>{k}</b><span>{v}</span></li>)}
       </ol>
     </div>
   </V>
@@ -507,7 +512,7 @@ const CONTRIB = [
 ];
 export const Contributors = () => (
   <V id="v-partners">
-    <Title eye="Contributors">미리를 검토하고 의견을 준 사람들</Title>
+    <Title eye="Contributors">자문과 검토 53곳</Title>
     <div className="d-contrib b-in">
       {[[0, 1, 2], [3], [4, 5, 6]].map((col, ci) => (
         <div key={ci} className={`col c${ci}`}>
