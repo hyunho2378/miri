@@ -1081,7 +1081,6 @@ function CaseDeck() {
       {/* 01 Empathize */}
       <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" />
       <D26.Fire />
-      <D26.Fire26 />
       <D26.NowSystem />
       <D26.Research />
       <D26.Voices />
@@ -1122,7 +1121,6 @@ function CaseDeck() {
       <D23.EvalAnalysis />
       <D26.CoCreate />
       <D26.VoiceToDesign />
-      <D23.UsedBy />
       <D26.Impact />
 
       {/* 06 Lessons Learned */}
