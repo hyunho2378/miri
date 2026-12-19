@@ -26,6 +26,7 @@ import './backstage.css';
 import * as D23 from './Deck25.jsx';
 import * as D26 from './Deck26.jsx';
 import * as D27 from './Deck28.jsx';
+import * as D29 from './Deck29.jsx';
 import { useDeckNav, useDeckMotion, DeckCounter, HeroTeam, Terms, DIAMOND_DECK, Ideate, Mandala, Converge, Different, CoCreate, EvalPlan, EvalResult, EvalAnalysis, DemoChapter, Lessons, Award, TEAM, AIUse, AIFlow, AICheck, PSlide } from './DeckExtra.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1076,7 +1077,7 @@ function CaseDeck() {
 
       {/* Title, 주제 요약 */}
       <D23.Cover />
-      <D26.Topic />
+      <D29.Topic />
       <D26.DD />
 
       <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" />
@@ -1095,15 +1096,15 @@ function CaseDeck() {
       <D23.StageCtx.Provider value="Define">
         <D27.Whys />
         <D27.Real />
-        <D26.Hmw />
+        <D29.Hmw />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Ideate" />
       <D23.StageCtx.Provider value="Ideate">
         <D27.Method />
         <D26.Manda />
-        <D26.Converge />
-        <D26.Promise4 />
+        <D29.Converge />
+        <D29.Promise4 />
         <D27.Service />
         <D26.Blueprint />
         <D27.Different />
@@ -1111,10 +1112,10 @@ function CaseDeck() {
 
       <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Prototype" />
       <D23.StageCtx.Provider value="Prototype">
-        <D23.AIBefore />
-        <D23.AINotes />
-        <D23.AIWhy />
-        <D23.AI />
+        <D29.AIBefore />
+        <D29.AINotes />
+        <D29.AIWhy />
+        <D29.AI />
         <D27.AIRule />
         <D27.Arch />
         <D27.Data />
@@ -1125,17 +1126,17 @@ function CaseDeck() {
 
       <D26.Chapter id="evaluate" photo="/v3/mock-hand.webp" n="05" en="Evaluate" />
       <D23.StageCtx.Provider value="Evaluate">
-        <D23.EvalPlan />
-        <D23.EvalResult />
+        <D29.EvalPlan />
+        <D29.EvalResult />
         <D27.EvalAnalysis />
-        <D26.CoCreate />
-        <D26.VoiceToDesign />
-        <D26.Impact />
+        <D29.CoCreate />
+        <D29.VoiceToDesign />
+        <D29.Impact />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="06" en="Lessons Learned" />
-      <D26.Lessons2 />
-      <D26.Contributors />
+      <D29.Lessons2 />
+      <D29.Contributors />
       <D23.Award />
       <Credits deck noLinks />
     </div>

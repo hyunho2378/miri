@@ -1,5 +1,5 @@
 // 12. 20. 다시 그린 장. 사진과 도식이 장을 이끌고 글자는 절제한다.
-// 도식은 미리 상세기획서와 개발보고서 그림을 우리 디자인 시스템(파랑 #1E6EF4, 빨강 #E5484D, 먹 #111214, 회색 면 #F5F7FA, 3D 아이콘)으로 다시 그렸다.
+// 도식은 미리 상세기획서와 개발보고서 그림을 우리 디자인 시스템(파랑 #1E6EF4, 빨강 #E5484D, 먹 #111214, 흰 면, 3D 아이콘)으로 다시 그렸다.
 // 투명도만 낮춘 틴트, 새 색, 큰 숫자 강조, 1칸만 칠하는 강조를 쓰지 않는다.
 import { V, Title, Ic, SCORES } from './Deck25.jsx';
 import { AI2 } from './caseCopy4.js';
@@ -7,9 +7,9 @@ import './deck28.css';
 
 // 도식 화살표: 실선 3px과 삼각 머리
 // 절 덩어리: '|'로 나눈 절을 줄 안에서 끊기지 않게 묶는다
-const K = ({ t }) => t.split('|').flatMap((c, i) => (i ? [' ', <span key={i} className="kc">{c}</span>] : [<span key={i} className="kc">{c}</span>]));
+export const K = ({ t }) => t.split('|').flatMap((c, i) => (i ? [' ', <span key={i} className="kc">{c}</span>] : [<span key={i} className="kc">{c}</span>]));
 
-const Arrow = ({ d = 'r', len = 64 }) => (
+export const Arrow = ({ d = 'r', len = 64 }) => (
   <span className={`f-arw ${d}`} style={d === 'r' || d === 'l' ? { width: len } : { height: len }} aria-hidden="true"><i /></span>
 );
 
@@ -168,6 +168,7 @@ export const SayDo = () => (
       ].map(([a, aw, gap, b, bw]) => (
         <div key={a} className="row">
           <div className="say"><p>“{a}”</p><cite>{aw}</cite></div>
+          <Arrow len={72} />
           <div className="do"><em>{gap}</em><p>{b}</p><cite>{bw}</cite></div>
         </div>
       ))}
@@ -401,7 +402,7 @@ export const EvalAnalysis = () => {
       <div className="f-ana b-in">
         <div className="list">
           <p className="tg">문항 10개 점수</p>
-          {sorted.map(([k, v]) => <div key={k} className="li"><span>{k}</span><b>{v.toFixed(1)}점</b></div>)}
+          {sorted.map(([k, v]) => <div key={k} className={`li${v === 4.8 ? ' hi' : v === 3.6 ? ' lo' : ''}`}><span>{k}</span><b>{v.toFixed(1)}점</b></div>)}
         </div>
         <section className="hi">
           <figure><img src="/v3/ai-evidence.jpg" alt="AI가 읽은 근거 문구와 서류 원문 대조 화면" /><figcaption>AI가 읽은 근거 문구와 서류 원문</figcaption></figure>
