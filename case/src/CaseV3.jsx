@@ -1104,8 +1104,9 @@ function CaseDeck() {
         <D26.Manda />
         <D26.Converge />
         <D26.Promise4 />
+        <D27.Service />
         <D26.Blueprint />
-        <D26.Different />
+        <D27.Different />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Prototype" />
@@ -1116,6 +1117,7 @@ function CaseDeck() {
         <D23.AI />
         <D27.AIRule />
         <D27.Arch />
+        <D27.Data />
         <D27.AICheck />
         <D23.Demo />
         {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}

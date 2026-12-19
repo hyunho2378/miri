@@ -132,7 +132,30 @@ function revealAt(y, delay = 0) {
   tl.fromTo(head, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity' });
   tl.fromTo(items, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: Math.min(0.14, 1.4 / Math.max(1, items.length)), clearProps: 'transform,opacity' }, 0.18);
 }
+// 한국어 고아 방지: 2줄 이상인 글의 마지막 줄이 1어절이면 마지막 두 어절 사이를 붙임표 없는 공백(NBSP)으로 묶는다
+function fixWidows() {
+  const sel = 'html.deck .portfolio p, html.deck .portfolio li, html.deck .portfolio dd, html.deck .portfolio dt, html.deck .portfolio cite, html.deck .portfolio figcaption, html.deck .portfolio h2, html.deck .portfolio h3, html.deck .portfolio b, html.deck .portfolio span, html.deck .portfolio em';
+  document.querySelectorAll(sel).forEach((el) => {
+    if ([...el.children].some((c) => !['BR', 'SPAN', 'B', 'EM', 'STRONG', 'I'].includes(c.tagName))) return;
+    const words = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { const re = /\S+/g; let m; while ((m = re.exec(n.data))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const r = rg.getClientRects()[0]; if (r && r.width) words.push({ n, i: m.index, top: r.top }); } }
+    if (words.length < 3) return;
+    const lastTop = words[words.length - 1].top; const firstTop = words[0].top;
+    if (Math.abs(lastTop - firstTop) < 6) return;
+    const onLast = words.filter((x) => Math.abs(x.top - lastTop) < 6);
+    if (onLast.length !== 1) return;
+    const lw = onLast[0]; const d = lw.n.data; const sp = d.lastIndexOf(' ', lw.i - 1);
+    if (sp >= 0 && sp === lw.i - 1) lw.n.data = d.slice(0, sp) + '\u00A0' + d.slice(sp + 1);
+  });
+}
+
 export function useDeckNav() {
+  useEffect(() => {
+    let t = 0; const run = () => { clearTimeout(t); t = setTimeout(() => { if (document.documentElement.classList.contains('deck')) { fixWidows(); fixWidows(); } }, 600); };
+    (document.fonts?.ready || Promise.resolve()).then(run);
+    window.addEventListener('resize', run);
+    return () => window.removeEventListener('resize', run);
+  }, []);
   const [pos, setPos] = useState([1, 1]);
   const busy = useRef(false);
   useEffect(() => {
