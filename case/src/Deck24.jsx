@@ -82,7 +82,7 @@ export const Cover = () => (
       <div className="b-cover-l b-in">
         <img className="b-tile" src="/v3/tile.webp" alt="" />
         <h1>미리</h1>
-        <p className="b-cover-t">걷기 어려운 주민을 옮겨 줄 사람과 차,<br />불이 나기 전에 약속해 둡니다.</p>
+        <p className="b-cover-t">걷기 어려운 주민을 옮겨 줄 사람과 차를<br />불이 나기 전에 약속해 둡니다.</p>
         <p className="b-cover-s">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
         <p className="b-team"><b>Team {TEAM23.no} {TEAM23.name}</b>{TEAM23.people.join('   ')}</p>
       </div>
@@ -419,7 +419,7 @@ export const AI = () => {
   const zone = { img: '서류 이미지', srv: '서버 규칙', llm: '언어 모델', hum: '담당자' };
   return (
     <V id="v-ai" tone="dark" foot="03 Develop  AI 적용: 처리 순서">
-      <Title sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다.">서류 사진은 글자 인식에만 보내고, 언어 모델에는 이름과 주소를 지운 글만 보냅니다.</Title>
+      <Title sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다.">서류 사진은 글자 인식에만 보내고 언어 모델에는 이름과 주소를 지운 글만 보냅니다.</Title>
       <ol className="b-pipe b-push">
         {AI2.steps.map((st, i) => {
           const I = ['scan', 'mask', 'shield', 'split', 'sparkle', 'search', 'approve'][i];
@@ -443,7 +443,7 @@ export const AI = () => {
 };
 export const AIRule = () => (
   <V id="v-ai-rule" foot="03 Develop  AI 적용: 판정 기준과 안전 규칙">
-    <Title sub="가벼운 등급으로 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다.">AI는 6가지 기준의 점수와 근거만 내고, 애매하면 무거운 등급으로 계산합니다.</Title>
+    <Title sub="가벼운 등급으로 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다.">AI는 6가지 기준의 점수와 근거만 내고 애매하면 무거운 등급으로 계산합니다.</Title>
     <div className="b-two b-push">
       <div className="b-in">
         <p className="b-lab">판정 기준표 6차원</p>
@@ -460,7 +460,7 @@ export const AIRule = () => (
 );
 export const AIModel = () => (
   <V id="v-ai-model" tone="blue" foot="03 Develop  AI 적용: 모델 비교">
-    <Title sub="정답 일치는 글로 등급을 정할 수 있는 32명, 반복 일치는 3번 읽은 40명 기준입니다.">같은 서류를 규칙과 작은 분류기, HyperCLOVA X로 읽혀 보고 HyperCLOVA X를 골랐습니다.</Title>
+    <Title sub="정답 일치는 글로 등급을 정할 수 있는 32명 기준이고 반복 일치는 3번 읽은 40명 기준입니다.">같은 서류를 규칙과 작은 분류기, HyperCLOVA X로 읽혀 보고 HyperCLOVA X를 골랐습니다.</Title>
     <div className="b-models b-push">
       {AI2.models.map((x) => (
         <div key={x.k} className={`b-in${x.pick ? ' on' : ''}`}>
@@ -478,7 +478,7 @@ export const AICheck = () => {
     <V id="v-ai-check" foot="03 Develop  AI 적용: 검증">
       <div className="b-two">
         <div>
-          <Title sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
+          <Title sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
           <p className="b-hero-n b-in"><span data-n="0" data-u="명">0명</span></p>
         </div>
         <div className="b-tt b-in">
@@ -500,7 +500,7 @@ export const EvalPlan = () => (
         <li key={k} className="b-in"><em>{i + 1}</em><b>{k}</b><span>{v}</span><small>성공 기준: {ok}</small></li>
       ))}
     </ol>
-    <p className="b-note b-in">과제를 마친 뒤 유용성과 이해 쉬움, 현장 적용 가능성, 신뢰와 재사용 의향을 5점 척도 10문항으로 물었습니다.</p>
+    <p className="b-note b-in">과제를 마친 뒤 유용성과 이해 쉬움과 현장 적용 가능성과 신뢰와 재사용 의향을 5점 척도 10문항으로 물었습니다.</p>
   </V>
 );
 const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
@@ -508,7 +508,7 @@ export const EvalResult = () => (
   <V id="v-eval-result" foot="04 Deliver  수행과 결과">
     <div className="b-evr">
       <div className="b-evr-l">
-        <Title sub="한림대학교 교수와 동해시 공무원 5명이 참여했고, 시간 안에 못 끝낸 과제는 없었습니다.">5명 모두 과제 4개를 끝까지 마쳤습니다.</Title>
+        <Title sub="한림대학교 교수와 동해시 공무원 5명이 참여했고 시간 안에 못 끝낸 과제는 없었습니다.">5명 모두 과제 4개를 끝까지 마쳤습니다.</Title>
         <div className="b-kpi">
           <p className="b-in"><b data-n="100" data-u="%">100%</b><span>과제 성공률</span></p>
           <p className="b-in"><b data-n="4.4" data-u="점">4.4점</b><span>만족도, 5점 만점</span></p>
@@ -571,7 +571,7 @@ export const Lessons = () => (
   <V id="v-lessons" foot="06 Lessons Learned">
     <Title>현장 기록과 같은 사람과의 반복 확인이 문제와 화면을 바꿨습니다.</Title>
     <ol className="b-lessons b-push">
-      {[['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 그날 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([k, v], i) => (
+      {[['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 실제로 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수와 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([k, v], i) => (
         <li key={k} className="b-in"><em>{nn(i)}</em><b>{k}</b><p>{v}</p></li>
       ))}
     </ol>

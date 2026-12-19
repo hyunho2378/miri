@@ -90,7 +90,7 @@ export const Cover = () => (
       <div className="v-cover-l v-in">
         <img className="v-tile" src="/v3/tile.webp" alt="" />
         <h1>미리</h1>
-        <p className="v-cover-t">걷기 어려운 주민을 옮겨 줄 사람과 차,<br />불이 나기 전에 약속해 둡니다.</p>
+        <p className="v-cover-t">걷기 어려운 주민을 옮겨 줄 사람과 차를<br />불이 나기 전에 약속해 둡니다.</p>
         <p className="v-cover-s">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
         <div className="v-team"><b>Team {TEAM23.no} {TEAM23.name}</b>{TEAM23.people.map((n) => <span key={n}>{n}</span>)}</div>
       </div>
@@ -480,7 +480,7 @@ export const AI = () => {
   const zone = { img: '서류 이미지', srv: '서버', llm: '언어 모델', hum: '담당자' };
   return (
     <V id="v-ai">
-      <Head eye="AI 적용 처리 순서" title="서류 사진은 글자 인식에만 보내고, 언어 모델에는 이름과 주소를 지운 글만 보냅니다." sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다." />
+      <Head eye="AI 적용 처리 순서" title="서류 사진은 글자 인식에만 보내고 언어 모델에는 이름과 주소를 지운 글만 보냅니다." sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다." />
       <div className="v-pipe v-gap">
         {AI2.steps.map((st, i) => (
           <div key={st.t} className={`v-card v-in z-${st.zone}`}>
@@ -503,7 +503,7 @@ export const AI = () => {
 };
 export const AIRule = () => (
   <V id="v-ai-rule">
-    <Head eye="AI 적용 판정 기준과 안전 규칙" title="AI는 6가지 기준의 점수와 근거만 내고, 애매하면 무거운 등급으로 계산합니다." sub="가벼운 등급으로 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다." />
+    <Head eye="AI 적용 판정 기준과 안전 규칙" title="AI는 6가지 기준의 점수와 근거만 내고 애매하면 무거운 등급으로 계산합니다." sub="가벼운 등급으로 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다." />
     <div className="v-row2 v-gap v-airule">
       <div className="v-card v-in">
         <p className="v-lab">판정 기준표 6차원</p>
@@ -525,7 +525,7 @@ export const AIModel = () => {
   const m = AI2.models;
   return (
     <V id="v-ai-model">
-      <Head eye="AI 적용 모델 비교" title="같은 서류를 규칙과 작은 분류기, HyperCLOVA X로 읽혀 보고 HyperCLOVA X를 골랐습니다." sub="정답 일치는 글로 등급을 정할 수 있는 32명, 반복 일치는 3번 읽은 40명 기준입니다." />
+      <Head eye="AI 적용 모델 비교" title="같은 서류를 규칙과 작은 분류기, HyperCLOVA X로 읽혀 보고 HyperCLOVA X를 골랐습니다." sub="정답 일치는 글로 등급을 정할 수 있는 32명 기준이고 반복 일치는 3번 읽은 40명 기준입니다." />
       <div className="v-row2 v-gap v-models">
         {[['정답 일치', 'a'], ['3번 읽어 같은 결과', 'b']].map(([t, key]) => (
           <div key={t} className="v-card v-in">
@@ -548,7 +548,7 @@ export const AICheck = () => {
   const t = AI2.test;
   return (
     <V id="v-ai-check">
-      <Head eye="AI 적용 검증" title="정답지와 봉인 서류로 시험해 실제보다 가볍게 판정한 사람이 0명임을 확인했습니다." sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다." />
+      <Head eye="AI 적용 검증" title="정답지와 봉인 서류로 시험해 실제보다 가볍게 판정한 사람이 0명임을 확인했습니다." sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다." />
       <div className="v-aic v-gap">
         <div className="v-card v-in">
           <div className="v-tt">
@@ -579,7 +579,7 @@ export const EvalPlan = () => (
         <div key={k} className="v-card v-in"><p className="v-lab">과제 {i + 1}</p><b className="v-k">{k}</b><p className="v-v">{v}</p><div className="v-ok"><span>성공 기준</span>{ok}</div></div>
       ))}
     </div>
-    <div className="v-card v-wide v-in"><b className="v-k sm">만족도 설문</b><p className="v-v">과제를 마친 뒤 유용성과 이해 쉬움, 현장 적용 가능성, 신뢰와 재사용 의향을 5점 척도 10문항으로 묻습니다. 이름과 연락처는 받지 않습니다.</p></div>
+    <div className="v-card v-wide v-in"><b className="v-k sm">만족도 설문</b><p className="v-v">과제를 마친 뒤 유용성과 이해 쉬움과 현장 적용 가능성과 신뢰와 재사용 의향을 5점 척도 10문항으로 묻습니다. 이름과 연락처는 받지 않습니다.</p></div>
   </V>
 );
 const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
@@ -655,7 +655,7 @@ export const Lessons = () => (
   <V id="v-lessons">
     <Head eye="Lessons Learned 발견점" title="현장 기록과 같은 사람과의 반복 확인이 문제와 화면을 바꿨습니다." sub="과정에서 얻은 발견점 4가지입니다." />
     <div className="v-row4 v-gap">
-      {[['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 그날 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([k, v], i) => (
+      {[['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 실제로 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수와 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([k, v], i) => (
         <div key={k} className="v-card v-in"><p className="v-lab">{nn(i)}</p><b className="v-k">{k}</b><p className="v-v">{v}</p></div>
       ))}
     </div>
@@ -668,7 +668,7 @@ export const Award = () => (
         <p className="v-eye">Award</p>
         <h2 className="v-title">서비스 개발 부문 특별상</h2>
         <p className="v-award-s">한국클라우드컴퓨팅연구조합 이사장상</p>
-        <dl className="v-award-dl"><dt>대회</dt><dd>2026 AI 디지털 기반 사회문제 해결 챌린지</dd><dt>본선 발표</dt><dd>2026. 12. 2.</dd><dt>시상</dt><dd>2026. 12. 15. 민관협력 위기대응 프로젝트 성과공유회</dd></dl>
+        <dl className="v-award-dl"><dt>대회</dt><dd>2026 AI 디지털 기반 사회문제 해결 챌린지</dd><dt>시상</dt><dd>민관협력 위기대응 프로젝트 성과공유회</dd></dl>
       </div>
       <div className="v-award-ph">
         <img className="v-in" src="/v3/award/award-give.jpg" alt="시상 장면" />

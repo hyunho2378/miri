@@ -82,7 +82,7 @@ html.deck .portfolio > section.con1 .bg-wh { display: none; }
 /* ───── 발표 모드 공통 규칙: 케이스 스터디 장을 한 가지 틀로 맞춘다 ─────
    제목은 가운데, 줄 길이 고르게, 좌우 여백 같게. 그림자와 그라데이션은 쓰지 않는다 */
 html.deck, html.deck body, html.deck .portfolio { background: #fff; }
-html.deck *, html.deck *::before, html.deck *::after { box-shadow: none !important; text-shadow: none !important; }
+html.deck *, html.deck *::before, html.deck *::after { text-shadow: none !important; }
 html.deck .hero-bg { background: #fff; }
 html.deck .portfolio > section:not(.con1):not(.ch-insight):not(.plus) { padding-left: 8% !important; padding-right: 8% !important; padding-top: 110px !important; padding-bottom: 100px !important; }
 html.deck .portfolio > section > .txt-wrap,

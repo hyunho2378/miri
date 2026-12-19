@@ -11,7 +11,7 @@ import './deck25.css';
 
 gsap.registerPlugin(ScrollTrigger);
 const nn = (i) => String(i + 1).padStart(2, '0');
-const Ic = ({ n, c = '' }) => <img className={`c-ic ${c}`} src={`/v3/ic/${n}.png`} alt="" aria-hidden="true" />;
+export const Ic = ({ n, c = '' }) => <img className={`c-ic ${c}`} src={`/v3/ic/${n}.png`} alt="" aria-hidden="true" />;
 export const TEAM23 = { no: '5', name: '오아시스', people: ['주현호', '허준희', '김서환', '김채린'] };
 
 function useFit() {
@@ -22,19 +22,18 @@ function useFit() {
   }, []);
   return f;
 }
-export function V({ id, tone = 'light', bg, foot, children }) {
+export function V({ id, tone = 'light', bg, steps, children }) {
   const { k, w, h } = useFit();
   return (
-    <section className={`b-sec c-sec t-${tone}`} id={id}>
+    <section className={`b-sec c-sec t-${tone}`} id={id} data-steps={steps || undefined}>
       {bg ? <div className="b-bg" style={{ backgroundImage: `url(${bg})` }} aria-hidden="true" /> : null}
       <div className="b-canvas c-canvas" style={{ width: w, height: h, transform: `translate(-50%, -50%) scale(${k})` }}>
         {children}
-        {foot ? <p className="b-foot">{foot}</p> : null}
       </div>
     </section>
   );
 }
-const Title = ({ eye, children, sub, right }) => (
+export const Title = ({ eye, children, sub, right }) => (
   <header className="c-head b-in">
     <div>
       {eye ? <p className="c-eye">{eye}</p> : null}
@@ -46,7 +45,7 @@ const Title = ({ eye, children, sub, right }) => (
 );
 export const VHead = ({ eye, title, sub }) => <Title eye={eye} sub={sub}>{title}</Title>;
 const avatarOf = (who) => (/교수/.test(who) ? 'av-prof' : /사회복지|돌봄|요양/.test(who) ? 'av-social' : /소방/.test(who) ? 'av-fire' : /개발|SafetyNevi/.test(who) ? 'av-dev' : /기자|시민|협회/.test(who) ? 'av-elder' : 'av-official');
-const Bubble = ({ who, children, av, c = '' }) => (
+export const Bubble = ({ who, children, av, c = '' }) => (
   <div className={`c-bub ${c}`}>
     <Ic n={av || avatarOf(who)} c="c-av" />
     <div className="c-bub-b"><p>{children}</p>{who ? <cite>{who}</cite> : null}</div>
@@ -92,7 +91,7 @@ export const Cover = () => (
         <div className="c-cv-mid b-in">
           <img className="c-cv-tile" src="/logo-mark.svg" alt="" />
           <h1 className="c-cv-name">미리</h1>
-          <p className="c-cv-t">걷기 어려운 주민을 옮겨 줄 사람과 차,<br />불이 나기 전에 약속해 둡니다.</p>
+          <p className="c-cv-t">걷기 어려운 주민을 옮겨 줄 사람과 차를<br />불이 나기 전에 약속해 둡니다.</p>
           <p className="c-cv-s">재난취약자를 위한 산불 사전 이송 배정 서비스</p>
         </div>
         <p className="c-cv-team b-in">{TEAM23.no}팀 {TEAM23.name}<span>{TEAM23.people.join('  ')}</span></p>
@@ -477,7 +476,7 @@ const BA = {
 };
 export const AIBefore = () => (
   <V id="v-ai-ba" foot="03 Develop  AI 적용: 전과 후">
-    <Title eye="AI 도입 전과 후" sub="AI가 없으면 담당자가 848명의 서류와 소식을 1건씩 읽고 옮겨 적어야 합니다. 미리는 이 반복을 AI에 맡겨 소식이 들어올 때마다 명부를 고칩니다.">몸 상태가 바뀌어도 명부는 1년에 1번만 고쳐졌습니다.</Title>
+    <Title eye="Before & After" sub="AI가 없으면 담당자가 848명의 서류와 소식을 1건씩 읽고 옮겨 적어야 합니다. 미리는 이 반복을 AI에 맡겨 소식이 들어올 때마다 명부를 고칩니다.">몸 상태가 바뀌어도 명부는 1년에 1번만 고쳐졌습니다.</Title>
     <div className="c-ba b-in">
       <div className="c-panel c-ba-col">
         <p className="c-ba-h"><Badge k="gray">Before</Badge><b>AI 없이 손으로 옮겨 적던 방식</b></p>
@@ -486,21 +485,21 @@ export const AIBefore = () => (
         <div className="c-card c-ba-r bad"><p>상태가 나빠진 분이 예전처럼 “보행 가능”으로 남아 <b>부족한 차를 미리 알 수 없었습니다.</b></p><cite>파주소방서 소방관 인터뷰</cite></div>
       </div>
       <div className="c-panel c-ba-col">
-        <p className="c-ba-h"><Badge>After</Badge><b>미리, 소식이 올 때마다 AI가 읽는 방식</b></p>
+        <p className="c-ba-h"><Badge>After</Badge><b>미리: 소식이 올 때마다 AI가 읽는 방식</b></p>
         <ol>{BA.after.map((t, i) => <li key={t} className={`c-card${i === 1 ? ' on' : ''}`}><em>{nn(i)}</em><p>{t}</p></li>)}</ol>
         <Bubble who="한림대학교 사회복지학부 이아영 교수" av="av-prof">“돌봄 인력이 쉽게 고친 정보가 읍면동에 바로 공유되어야 합니다.”</Bubble>
-        <div className="c-card c-ba-r good"><p>반영을 누르면 <b>마을별 부족분을 그 자리에서 다시 계산합니다.</b></p><cite>사용한 AI: CLOVA Speech, HyperCLOVA X</cite></div>
+        <div className="c-card c-ba-r good"><p>반영을 누르면 <b>마을별 부족분을 그 자리에서 다시 계산합니다.</b></p><cite>사용한 AI: CLOVA Speech와 HyperCLOVA X</cite></div>
       </div>
     </div>
   </V>
 );
 export const AINotes = () => (
   <V id="v-ai-notes" foot="03 Develop  AI 적용: 현장 소식">
-    <Title eye="AI 기능: 현장 소식" sub="AI는 바뀐 등급과 근거 문구만 냅니다. 명부는 담당자가 반영을 누른 뒤에 바뀝니다.">요양보호사가 보낸 소식으로 명부의 이송 등급이 바뀝니다.</Title>
+    <Title eye="AI Feature" sub="AI는 바뀐 등급과 근거 문구만 냅니다. 명부는 담당자가 반영을 누른 뒤에 바뀝니다.">요양보호사가 보낸 소식으로 명부의 이송 등급이 바뀝니다.</Title>
     <div className="c-notes b-in">
       <div className="c-panel c-notes-scr"><div className="c-shot"><img src="/v3/scr-notes.jpg" alt="미리 현장 소식 화면, 요양보호사 소식과 AI 변경 후보" /></div></div>
       <ol className="c-notes-steps">
-        <li className="c-card"><em>01 받은 소식</em><p>“지난주 화장실에서 넘어지신 뒤로는 혼자 서지 못하세요. 이제 휠체어를 타고 이동하시고”</p><cite>요양보호사, 10. 1.</cite></li>
+        <li className="c-card"><em>01 받은 소식</em><p>“지난주 화장실에서 넘어지신 뒤로는 혼자 서지 못하세요. 이제 휠체어를 타고 이동하시고”</p><cite>요양보호사</cite></li>
         <li className="c-card on"><em>02 AI 변경 후보</em><p>부축에서 휠체어로 등급을 올리고 근거 문구가 소식 원문에 있는지 확인합니다.</p></li>
         <li className="c-card"><em>03 담당자 반영</em><p>등급을 낮추는 소식은 일치도를 1단계 내려 담당자가 반드시 직접 확인합니다.</p></li>
       </ol>
@@ -509,7 +508,7 @@ export const AINotes = () => (
 );
 export const AIWhy = () => (
   <V id="v-ai-why" foot="03 Develop  AI 적용: 왜 AI인가">
-    <Title eye="AI의 역할" sub="부족분 계산은 명부의 이송 등급에서 시작합니다. 그 등급을 최신으로 유지하는 일만 AI(CLOVA OCR과 CLOVA Speech, HyperCLOVA X)가 맡습니다.">AI는 서류와 소식을 읽고, 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
+    <Title eye="AI Role" sub="부족분 계산은 명부의 이송 등급에서 시작합니다. 그 등급을 최신으로 유지하는 일만 AI(CLOVA OCR과 CLOVA Speech와 HyperCLOVA X)가 맡습니다.">AI는 서류와 소식을 읽고 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
     <div className="c-aiwhy b-in">
       <div className="c-stage">
         <div className="c-card c-doc2"><img src="/v3/doc-card.webp" alt="AI가 읽는 대피 지원 카드" /></div>
@@ -528,7 +527,7 @@ export const AI = () => {
   const zone = { img: '서류 이미지', srv: '서버 규칙', llm: '언어 모델', hum: '담당자' };
   return (
     <V id="v-ai" foot="03 Develop  AI 적용: 처리 순서">
-      <Title eye="AI 처리 순서" sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다.">서류 사진은 글자 인식에만 보내고, 언어 모델에는 이름과 주소를 지운 글만 보냅니다.</Title>
+      <Title eye="AI Pipeline" sub="AI 단계 사이마다 서버 규칙이 끼어 개인정보와 지어낸 문구를 걸러 냅니다.">서류 사진은 글자 인식에만 보내고 언어 모델에는 이름과 주소를 지운 글만 보냅니다.</Title>
       <ol className="c-panel c-pipe b-in">
         {AI2.steps.map((st, i) => (
           <li key={st.t} className={`c-card z-${st.zone}`}>
@@ -549,11 +548,11 @@ export const AI = () => {
 };
 export const AIRule = () => (
   <V id="v-ai-rule" foot="03 Develop  AI 적용: 판정 기준과 안전 규칙">
-    <Title eye="판정 기준과 안전 규칙" sub="가볍게 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다.">AI는 6가지 기준의 점수와 근거만 내고, 애매하면 무거운 등급으로 계산합니다.</Title>
+    <Title eye="Rubric & Guardrails" sub="가볍게 잘못 읽으면 차가 모자라도 모릅니다. 그래서 틀리더라도 무거운 쪽으로 틀리게 만들었습니다.">AI는 6가지 기준의 점수와 근거만 내고 애매하면 무거운 등급으로 계산합니다.</Title>
     <div className="c-airule b-in">
       <div className="c-prompts">
         <div className="c-card c-prompt"><em>작업 목적</em><p><u>대피 지원 서류에서 이동 능력 6가지 점수와 근거 문구를 뽑아</u> 주세요. 등급은 정하지 않습니다.</p></div>
-        <div className="c-card c-prompt"><em>생성 규칙</em><p><u>근거 문구는 원문에서 그대로 옮기고</u>, 원문에 없으면 빈칸으로 둡니다.</p></div>
+        <div className="c-card c-prompt"><em>생성 규칙</em><p><u>근거 문구는 원문에서 그대로 옮기고</u> 원문에 없으면 빈칸으로 둡니다.</p></div>
         <div className="c-card c-prompt"><em>판정 기준 6차원</em><div className="c-rub">{AI2.rubric.map((r) => <span key={r.k}><b>{r.k}</b>{r.t}</span>)}</div></div>
       </div>
       <div className="c-panel c-rules">
@@ -567,7 +566,7 @@ export const AIRule = () => (
 );
 export const AIModel = () => (
   <V id="v-ai-model" foot="03 Develop  AI 적용: 모델 비교">
-    <Title eye="모델 비교" sub="정답 일치는 글로 등급을 정할 수 있는 32명, 반복 일치는 3번 읽은 40명 기준입니다.">같은 서류를 3가지 방식으로 읽혀 보고 HyperCLOVA X를 골랐습니다.</Title>
+    <Title eye="Model Comparison" sub="정답 일치는 글로 등급을 정할 수 있는 32명 기준이고 반복 일치는 3번 읽은 40명 기준입니다.">같은 서류를 3가지 방식으로 읽혀 보고 HyperCLOVA X를 골랐습니다.</Title>
     <div className="c-panel c-chart b-in">
       {[['정답 일치', 'a'], ['3번 읽어 같은 결과', 'b']].map(([lab, key]) => (
         <div key={key} className="c-chart-g">
@@ -586,7 +585,7 @@ export const AICheck = () => {
   const t = AI2.test;
   return (
     <V id="v-ai-check" foot="03 Develop  AI 적용: 검증">
-      <Title eye="AI 검증" sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고, 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
+      <Title eye="AI Validation" sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
       <div className="c-check b-in">
         <div className="c-table c-tt">
           <div className="c-tr c-th"><span>항목</span><span>시험 서류 40명</span><span>봉인 서류 24명</span></div>
@@ -602,23 +601,23 @@ export const AICheck = () => {
 // ───── Deliver ─────
 export const EvalPlan = () => (
   <V id="v-eval-plan" foot="04 Deliver  사용성 평가 계획">
-    <Title eye="사용성 평가" sub="진행자는 과제 문장만 읽고 누를 곳을 알려 주지 않습니다. 한 과제가 4분을 넘기면 시간 초과로 기록합니다.">처음 보는 사람이 혼자서 핵심 과제 4개를 끝낼 수 있는지 봤습니다.</Title>
+    <Title eye="Usability Test" sub="진행자는 과제 문장만 읽고 누를 곳을 알려 주지 않습니다. 한 과제가 4분을 넘기면 시간 초과로 기록합니다.">처음 보는 사람이 혼자서 핵심 과제 4개를 끝낼 수 있는지 봤습니다.</Title>
     <ol className="c-panel c-tasks b-in">
       {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '확정 뒤 명부에서 대상자 찾기', 'doc'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 찾기', 'car'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상', 'helper'], ['소방 인계', '기한 안에 못 옮긴 분의 인계 문서 열기', '인수 기관과 대상자 칸 찾기', 'firetruck']].map(([k, v, ok, ic], i) => (
         <li key={k} className="c-card"><Ic n={ic} c="s72" /><em>과제 {i + 1}</em><b>{k}</b><p>{v}</p><small><Badge k="gray">성공 기준</Badge>{ok}</small></li>
       ))}
     </ol>
-    <p className="c-src b-in">과제를 마친 뒤 유용성과 이해 쉬움, 현장 적용 가능성, 신뢰와 재사용 의향을 5점 척도 10문항으로 물었습니다.</p>
+    <p className="c-src b-in">과제를 마친 뒤 유용성과 이해 쉬움과 현장 적용 가능성과 신뢰와 재사용 의향을 5점 척도 10문항으로 물었습니다.</p>
   </V>
 );
 const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
 export const EvalResult = () => (
   <V id="v-eval-result" foot="04 Deliver  수행과 결과">
-    <Title eye="성과" sub="한림대학교 교수와 동해시 공무원 5명이 참여했고, 시간 안에 못 끝낸 과제는 없었습니다.">5명 모두 과제 4개를 <span className="c-hl">끝까지 마쳤습니다.</span></Title>
+    <Title eye="Results" sub="한림대학교 교수와 동해시 공무원 5명이 참여했고 시간 안에 못 끝낸 과제는 없었습니다.">5명 모두 과제 4개를 <span className="c-hl">끝까지 마쳤습니다.</span></Title>
     <div className="c-evr b-in">
       <div className="c-evr-l">
-        <div className="c-panel c-kpi"><Ic n="approve" c="s64" /><p>과제 성공률</p><b className="c-hl">100%</b><span>5명 x 4과제, 시간 초과 0건</span></div>
-        <div className="c-panel c-kpi"><Ic n="sparkle" c="s64" /><p>만족도, 5점 만점</p><b className="c-hl">4.4점</b><span>10문항 평균</span></div>
+        <div className="c-panel c-kpi"><Ic n="approve" c="s64" /><p>과제 성공률</p><b className="c-hl">100%</b><span>5명 x 4과제 시간 초과 0건</span></div>
+        <div className="c-panel c-kpi"><Ic n="sparkle" c="s64" /><p>만족도 5점 만점</p><b className="c-hl">4.4점</b><span>10문항 평균</span></div>
       </div>
       <div className="c-panel c-bars">
         <p className="c-panel-t">문항별 점수</p>
@@ -629,7 +628,7 @@ export const EvalResult = () => (
 );
 export const EvalAnalysis = () => (
   <V id="v-eval-analysis" foot="04 Deliver  결과 분석">
-    <Title eye="평가 분석">가장 높은 점수와 가장 낮은 점수에서 다음에 고칠 곳을 찾았습니다.</Title>
+    <Title eye="Analysis">가장 높은 점수와 가장 낮은 점수에서 다음에 고칠 곳을 찾았습니다.</Title>
     <div className="c-ana b-in">
       <div className="c-panel"><Badge>가장 높음 4.8점</Badge><b>AI가 읽은 결과를 서류 원문과 맞대어 확인할 수 있었다</b><p>AI가 초안을 만들고 담당자가 근거 문구를 원문 위에서 확인하는 구조를 믿었습니다.</p><div className="c-card c-shot2"><img src="/v3/scr-03.webp" alt="AI 판독 결과와 원문 대조 화면" /></div></div>
       <div className="c-panel"><Badge k="red">가장 낮음 3.6점</Badge><b>처음 보는 화면에서 다음에 누를 곳을 찾을 수 있었다</b><p>점수 50개 중 3점 3개가 모두 이 문항입니다. 화면마다 쓰는 법을 알려 주는 안내 단추를 훈련 발령에서 함께 확인합니다.</p><div className="c-card c-shot2"><img src="/v3/scr-07.webp" alt="훈련 발령 화면" /></div></div>
@@ -638,7 +637,7 @@ export const EvalAnalysis = () => (
 );
 export const UsedBy = () => (
   <V id="v-used-by" foot="04 Deliver  직접 사용과 반영">
-    <Title eye="현장 사용 의견">실제 담당자와 전문가가 공개 화면을 직접 써 보고 고칠 곳을 짚었습니다.</Title>
+    <Title eye="Field Feedback">실제 담당자와 전문가가 공개 화면을 직접 써 보고 고칠 곳을 짚었습니다.</Title>
     <div className="c-table c-ub b-in">
       <div className="c-tr c-th"><span>사용한 사람</span><span>써 본 방식</span><span>바꾼 곳</span></div>
       {USED_BY.rows.map((r) => (
@@ -649,7 +648,7 @@ export const UsedBy = () => (
 );
 export const Redesign = () => (
   <V id="v-redesign" foot="04 Deliver  평가 뒤 수정">
-    <Title eye="평가 뒤 수정" sub={REDESIGN.study}>같은 일을 휴대폰에서 직접 해 보며 글자와 누르는 횟수를 줄였습니다.</Title>
+    <Title eye="Iteration" sub={REDESIGN.study}>같은 일을 휴대폰에서 직접 해 보며 글자와 누르는 횟수를 줄였습니다.</Title>
     <div className="c-rd b-in">
       <div className="c-panel c-rd-l">
         {REDESIGN.rows.map((r) => (
@@ -665,7 +664,7 @@ export const Redesign = () => (
 export const Demo = () => (
   <V id="v-demo" tone="photo" bg="/v3/scr-07.webp" foot="05 Demo">
     <div className="b-demo">
-      <header className="c-head b-in"><div><p className="c-eye">실제 화면 시연</p><h2 className="c-title xl">부족분 계산부터 소방 인계까지 실제 화면으로 시연합니다.</h2><p className="c-sub">평가에서 쓴 흐름 그대로 담당자 웹과 도우미 휴대폰을 엽니다. AI 서류 읽기부터 보여 드립니다.</p></div></header>
+      <header className="c-head b-in"><div><p className="c-eye">Live Demo</p><h2 className="c-title xl">부족분 계산부터 소방 인계까지 실제 화면으로 시연합니다.</h2><p className="c-sub">평가에서 쓴 흐름 그대로 담당자 웹과 도우미 휴대폰을 엽니다. AI 서류 읽기부터 보여 드립니다.</p></div></header>
       <div className="b-demo-links b-in">
         <a href={LINKS.service} target="_blank" rel="noreferrer">담당자 웹 열기</a>
         <a href={LINKS.mobile} target="_blank" rel="noreferrer">도우미 휴대폰 열기</a>
@@ -678,9 +677,9 @@ export const Demo = () => (
 // ───── Lessons Learned ─────
 export const Lessons = () => (
   <V id="v-lessons" foot="06 Lessons Learned">
-    <Title eye="배운 점">현장 기록과 같은 사람과의 반복 확인이 문제와 화면을 바꿨습니다.</Title>
+    <Title eye="Lessons Learned">현장 기록과 같은 사람과의 반복 확인이 문제와 화면을 바꿨습니다.</Title>
     <ol className="c-lessons b-in">
-      {[['doc', '말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['helper', '부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 그날 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['search', 'AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['approve', '같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([ic, k, v], i) => (
+      {[['doc', '말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'], ['helper', '부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 실제로 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'], ['search', 'AI 판단 근거 공개', '원문 대조 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'], ['approve', '같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수와 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창이 이렇게 완성됐습니다.']].map(([ic, k, v], i) => (
         <li key={k} className="c-panel"><Ic n={ic} c="s72" /><div><em>Lesson {nn(i)}</em><b>{k}</b><p>{v}</p></div></li>
       ))}
     </ol>
@@ -693,7 +692,7 @@ export const Award = () => (
         <p className="c-eye big">2026 AI 디지털 기반 사회문제 해결 챌린지</p>
         <h2 className="c-title xl">서비스 개발 부문 특별상</h2>
         <p className="c-award-s">한국클라우드컴퓨팅연구조합 이사장상</p>
-        <dl className="c-award-d"><dt>본선 발표</dt><dd>2026. 12. 2.</dd><dt>시상</dt><dd>2026. 12. 15. 민관협력 위기대응 프로젝트 성과공유회</dd></dl>
+        <dl className="c-award-d"><dt>시상</dt><dd>민관협력 위기대응 프로젝트 성과공유회</dd></dl>
       </div>
       <div className="c-award-ph b-in">
         <div className="c-card"><img src="/v3/award/award-give.jpg" alt="시상 장면" /></div>

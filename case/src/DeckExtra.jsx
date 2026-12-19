@@ -126,7 +126,16 @@ export function useDeckNav() {
       gsap.to(window, { scrollTo: { y: l[i], autoKill: false }, duration: dur, ease: 'power2.inOut', onComplete: () => { busy.current = false; setPos([i + 1, l.length]); } });
       setTimeout(() => { busy.current = false; }, dur * 1000 + 150);
     };
-    const step = (dir) => { if (busy.current) return; const l = stops(); goTo(cur(l) + dir); };
+    // 장 안 단계: data-steps가 있는 장은 화살표를 먼저 장 안 단계에 쓰고, 끝난 뒤 다음 장으로 간다
+    const inner = (dir) => {
+      const y = window.scrollY + 8; let sec = null;
+      document.querySelectorAll('.portfolio > section[data-steps]').forEach((s) => { const t = s.getBoundingClientRect().top + window.scrollY; if (Math.abs(t - window.scrollY) < 12) sec = s; });
+      if (!sec || y < 0) return false;
+      const n = +sec.dataset.steps; const k = +(sec.dataset.step || 0); const to = k + dir;
+      if (to < 0 || to >= n) return false;
+      sec.dataset.step = String(to); sec.dispatchEvent(new CustomEvent('deckstep', { detail: to })); return true;
+    };
+    const step = (dir) => { if (busy.current) return; if (inner(dir)) return; const l = stops(); goTo(cur(l) + dir); };
     window.__deckGo = (n) => { gsap.killTweensOf(window); busy.current = false; const l = stops(); window.scrollTo(0, l[Math.max(0, Math.min(l.length - 1, n - 1))]); update(); };
     const onKey = (e) => {
       const tag = e.target?.tagName;
@@ -373,9 +382,9 @@ export function Lessons() {
       <Txt badge="06 Lessons Learned  발견점" title={['현장 기록과 같은 사람과의 반복 확인이', '문제와 화면을 바꿨습니다.']} light />
       <Table widths={['26%', '74%']} rows={[
         ['말보다 기록 먼저', '“구조를 만들어 놨다”는 답변과 옥계 산불 당시 기록이 달랐습니다. 그 차이에서 진짜 문제를 찾았습니다.'],
-        ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 그날 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'],
+        ['부족보다 약속 설계', '사람과 차는 이미 정해져 있었습니다. 실제로 올지 확인하는 약속 4가지가 서비스의 뼈대가 됐습니다.'],
         ['AI 판단 근거 공개', 'AI 결과를 원문과 대조하는 문항이 4.8점으로 가장 높았습니다. 근거 문구를 보여 줄 때 담당자가 결과를 믿고 씁니다.'],
-        ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수, 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창, 무응답 교체가 이렇게 완성됐습니다.'],
+        ['같은 사람과 다시 확인', '고친 화면을 같은 개발자와 교수와 담당자에게 다시 보였습니다. 발령 저장과 AI 정보 창, 무응답 교체가 이렇게 완성됐습니다.'],
       ]} />
     </section>
   );
