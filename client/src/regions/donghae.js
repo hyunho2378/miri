@@ -66,50 +66,69 @@ const SCENARIOS = [
   },
 ]
 
-// 시연용 대피계획서와 대피카드(가상 서식, 실제 법정동 이름). 전사문과 판독 결과(모의 AI 응답)
+// 시연용 서류 사진(가상 서식, 실제 법정동 이름, 이름과 주소는 가림). 서식마다 실제 현장 문서 모양이 다르다
+// 명부 출력물, 방문요양 급여제공 기록지, 복지관 사례관리 상담 기록. 전사문과 판독 결과(모의 AI 응답)
+// box 는 사진 안 근거 문구 위치(왼쪽, 위, 너비, 높이 %)
 function intakeDocs(at, DAY) {
   return [
     {
-      id: 'DOC-0001', kind: 'plan', name: '심곡동 대피계획서', villageCode: 'MS-02',
-      image: '/images/intake/plan-ms02.jpg', uploadedAt: at, status: 'pending',
-      transcript: '망상동 심곡동 재난취약자 대피계획서 순번 1 거동 상태 누워서만 생활함 산소발생기 사용 보호자 동행 필요 순번 2 거동 상태 휠체어 사용 혼자 이동 어려움 순번 3 거동 상태 지팡이 짚고 부축 받으면 이동 가능 순번 4 거동 상태 혼자 걸을 수 있음 청력 약함',
+      id: 'DOC-0001', kind: 'plan', name: '심곡동 재난취약자 명부 출력물', villageCode: 'MS-02',
+      image: '/images/intake/docs/doc-e.webp', uploadedAt: at, status: 'pending',
+      transcript: '재난취약자 명부 순번 성명 마을 거동 상태 보호자 순번 1 [이름 가림] 거동 상태 누워서만 생활함 산소발생기 사용 보호자 동행 필요 순번 2 [이름 가림] 거동 상태 휠체어 사용 혼자 이동 어려움 순번 3 [이름 가림] 거동 상태 지팡이 짚고 부축 받으면 이동 가능 순번 4 [이름 가림] 거동 상태 혼자 걸을 수 있음 청력 약함 1, 2번 대상자는 대피 시 반드시 보호자와 함께 이동',
       results: [
-        { personCode: 'MS-02-901', grade: 'bed', tags: ['bedridden', 'oxygen', 'guardian'], quote: '누워서만 생활함 산소발생기 사용', confidence: 'high', box: [22, 33, 40, 10] },
-        { personCode: 'MS-02-902', grade: 'wheelchair', tags: [], quote: '휠체어 사용 혼자 이동 어려움', confidence: 'high', box: [24, 49, 38, 9.5] },
-        { personCode: 'MS-02-903', grade: 'assist', tags: [], quote: '지팡이 짚고 부축 받으면 이동 가능', confidence: 'mid', box: [24, 65, 43, 9.5] },
-        { personCode: 'MS-02-904', grade: 'walk', tags: ['hearing'], quote: '혼자 걸을 수 있음 청력 약함', confidence: 'high', box: [24, 81, 40, 10] }
+        { personCode: 'MS-02-901', grade: 'bed', tags: ['bedridden', 'oxygen', 'guardian'], quote: '누워서만 생활함 산소발생기 사용', confidence: 'high', box: [40.5, 34.5, 45, 6] },
+        { personCode: 'MS-02-902', grade: 'wheelchair', tags: [], quote: '휠체어 사용 혼자 이동 어려움', confidence: 'high', box: [40.5, 42.5, 31, 6] },
+        { personCode: 'MS-02-903', grade: 'assist', tags: [], quote: '지팡이 짚고 부축 받으면 이동 가능', confidence: 'mid', box: [40.5, 49.5, 32, 6] },
+        { personCode: 'MS-02-904', grade: 'walk', tags: ['hearing'], quote: '혼자 걸을 수 있음 청력 약함', confidence: 'high', box: [40.5, 56, 28, 6.5] }
       ]
     },
     {
-      id: 'DOC-0002', kind: 'card', name: '지흥동 대피카드', villageCode: 'BS-01',
-      image: '/images/intake/card-bs01.jpg', uploadedAt: at, status: 'pending',
-      transcript: '대피카드 북삼동 지흥동 거동 상태 침대에서 거의 못 일어나심 기저귀 사용 딸 연락 필요',
+      id: 'DOC-0002', kind: 'etc', name: '지흥동 방문요양 급여제공 기록지', villageCode: 'BS-01',
+      image: '/images/intake/docs/doc-c.webp', uploadedAt: at, status: 'pending',
+      transcript: '장기요양 방문요양 급여제공 기록지 수급자 성명 [이름 가림] 신체활동지원 세면도움 식사도움 체위변경 이동도움 화장실 이동 및 배변 도움 특이사항 침대에서 거의 못 일어나심 기저귀 사용 딸 연락 필요',
       results: [
-        { personCode: 'BS-01-901', grade: 'bed', tags: ['bedridden', 'guardian'], quote: '침대에서 거의 못 일어나심', confidence: 'low', box: [9, 50, 79, 15] }
+        { personCode: 'BS-01-901', grade: 'bed', tags: ['bedridden', 'guardian'], quote: '침대에서 거의 못 일어나심', confidence: 'low', box: [7.5, 79.5, 48, 5] }
       ]
     },
     {
-      id: 'DOC-0003', kind: 'plan', name: '이로동 대피계획서', villageCode: 'SH-03',
-      image: '/images/intake/plan-sh03.jpg', uploadedAt: at - 20 * DAY, status: 'pending',
-      transcript: '삼화동 이로동 대피계획서 순번 1 거동 상태 보행기 이용 천천히 이동 순번 2 거동 상태 판독 불가',
+      id: 'DOC-0003', kind: 'etc', name: '이로동 사례관리 상담 기록', villageCode: 'SH-03',
+      image: '/images/intake/docs/doc-f.webp', uploadedAt: at - 20 * DAY, status: 'pending',
+      transcript: '사례관리 상담 기록 대상자 [이름 가림] 배우자 [이름 가림] 상담 내용 보행기 이용 천천히 이동 배우자도 보행 시 도움이 필요함(줄 그어 지움) 배우자도 거동이 불편하여 도움이 필요함(손글씨 수정)',
       results: [
-        { personCode: 'SH-03-901', grade: 'assist', tags: [], quote: '보행기 이용 천천히 이동', confidence: 'mid', box: [22, 41, 48, 7] },
-        // 근거 문구가 전사문에 없는 결과. 원문 대조에서 신뢰도 하로 떨어지는 사례
-        { personCode: 'SH-03-902', grade: 'wheelchair', tags: [], quote: '휠체어로 이동', confidence: 'high', box: [22, 50, 36, 8] }
+        { personCode: 'SH-03-901', grade: 'assist', tags: [], quote: '보행기 이용 천천히 이동', confidence: 'mid', box: [15.5, 45, 28, 4] },
+        // 근거 문구가 전사문에 없는 결과. 손글씨 수정 칸을 잘못 읽은 사례로, 원문 대조에서 신뢰도 하로 떨어진다
+        { personCode: 'SH-03-902', grade: 'wheelchair', tags: [], quote: '휠체어로 이동', confidence: 'high', box: [15, 52, 76, 8] }
       ]
     }
   ]
 }
 
-// 샘플 업로드용 서류. 판독 실행 시 이 응답을 모의 AI 결과로 사용
-const SAMPLE_UPLOAD = {
-  kind: 'card', name: '어달동 대피카드', villageCode: 'MH-02', image: '/images/intake/card-mh02.jpg',
-  transcript: '대피카드 묵호동 어달동 거동 상태 휠체어 타고 계심 계단 있음 혼자 사심 거동 상태 걸을 수 있으나 치매 증상 있음 인솔 필요',
-  results: [
-    { personCode: 'MH-02-911', grade: 'wheelchair', tags: [], quote: '휠체어 타고 계심 계단 있음', confidence: 'high', box: [10, 40, 80, 10] },
-    { personCode: 'MH-02-912', grade: 'walk', tags: ['dementia'], quote: '걸을 수 있으나 치매 증상 있음 인솔 필요', confidence: 'mid', box: [12, 55.5, 81, 16.5] }
-  ]
-}
+// 예시 서류 읽기용 서류 3종. 누를 때마다 차례로 바뀐다. 판독 실행 시 이 응답을 모의 AI 결과로 사용
+const SAMPLE_UPLOADS = [
+  {
+    kind: 'card', name: '어달동 대피 지원 카드', villageCode: 'MH-02', image: '/images/intake/docs/doc-a.webp',
+    transcript: '재난취약자 대피 지원 카드 성명 주소 거동 상태 보호자 연락 비고 [이름 가림] 거동 상태 휠체어 타고 계심 계단 있음 비고 혼자 사심 [이름 가림] 거동 상태 걸을 수 있으나 치매 증상 있음 인솔 필요',
+    results: [
+      { personCode: 'MH-02-911', grade: 'wheelchair', tags: [], quote: '휠체어 타고 계심 계단 있음', confidence: 'high', box: [36, 33.5, 17.5, 8] },
+      { personCode: 'MH-02-912', grade: 'walk', tags: ['dementia'], quote: '걸을 수 있으나 치매 증상 있음 인솔 필요', confidence: 'mid', box: [36, 42.5, 24, 9] }
+    ]
+  },
+  {
+    kind: 'etc', name: '발한동 방문 상담 일지', villageCode: 'BH-01', image: '/images/intake/docs/doc-b.webp',
+    transcript: '노인맞춤돌봄서비스 방문 상담 일지 대상자 [이름 가림] 생활지원사 [이름 가림] 방문 상담 내용 오늘 방문하여 안부 확인함 낙상 후 휠체어로 이동함 식사 잘 하심 통증은 이전보다 덜하다고 하심 집안 환경은 안전하게 정리되어 있음 다음 방문 때 확인',
+    results: [
+      { personCode: 'BH-01-911', grade: 'wheelchair', tags: [], quote: '낙상 후 휠체어로 이동함', confidence: 'high', box: [19.5, 38.5, 42, 5] }
+    ]
+  },
+  {
+    kind: 'etc', name: '묵호진동 통장 메모', villageCode: 'MH-01', image: '/images/intake/docs/doc-d.webp',
+    transcript: '3층 할머니 지팡이 엘리베이터 없음',
+    results: [
+      { personCode: 'MH-01-911', grade: 'assist', tags: [], quote: '3층 할머니 지팡이 엘리베이터 없음', confidence: 'mid', box: [58.5, 37.5, 20, 18] }
+    ]
+  }
+]
+const SAMPLE_UPLOAD = SAMPLE_UPLOADS[0]
 
 // 지난 훈련 발령 기록 8건(마을 몇 곳씩 나눠 한 훈련). 기준 시나리오(848명)와 별개의 소규모 훈련이다.
 // [월, 일, 시, 분, 걸린 분, 도우미 수, [[마을 코드, 대상자, 인계 완료, 소방 인계], ...]]
@@ -168,6 +187,7 @@ export default {
   activeScenarioId: 'S-1',
   intakeDocs,
   sampleUpload: SAMPLE_UPLOAD,
+  sampleUploads: SAMPLE_UPLOADS,
   drills: PAST_DRILLS,
   // 이상 탐지 시연에 쓰는 마을(와상 표기된 부축 등급, 같은 서류 중복)
   demo: { conflictVillage: 'BS-02', duplicateVillage: 'MH-01', dongUser: { dong: 'MS', name: '망상동 재난 담당자' } },

@@ -25,10 +25,10 @@ export const TOURS = {
     { title: '자동 진행', body: '2초마다 다음 단계로 진행, 이송 진행에서 정지, 발령 종료는 직접 선택', targets: [{ selector: '[data-tour="dispatch-auto"]' }] }
   ],
   '/console/intake': [
-    { title: '서류 올리기', body: '서류 사진 추가, AI 읽기 대상 등록', targets: [btn('서류 올리기')] },
-    { title: '확인 대기 서류', body: '서류와 AI 읽기 결과가 다른 건 우선, 선택 시 상세 표시', targets: [sec('확인 대기')] },
-    { title: '원본과 읽은 결과', body: '원본 서류, 근거 문구, 이송 등급, 특이사항 대조', targets: [{ selector: 'main section.cq' }] },
-    { title: '확인 단추', body: '제외, 수정, 확인, 확인 시 명부 반영', targets: [btn('제외', { exact: true, within: 'main section.cq' }), btn('수정', { exact: true, within: 'main section.cq' }), btn('확인', { exact: true, within: 'main section.cq' })] }
+    { title: '서류 올리기', body: '서식 구분 없는 서류 사진 등록과 예시 서류 3종 읽기', targets: [btn('서류 올리기')] },
+    { title: '확인 대기 서류', body: '원문과 다른 읽기 결과 우선 표시', targets: [sec('확인 대기')] },
+    { title: '사진과 읽은 결과', body: '사진 속 근거 문구 표시와 이송 등급 대조', targets: [{ selector: 'main section.cq' }] },
+    { title: '확인 단추', body: '확인 선택 시 명부 반영과 틀린 등급 수정', targets: [btn('제외', { exact: true, within: 'main section.cq' }), btn('수정', { exact: true, within: 'main section.cq' }), btn('확인', { exact: true, within: 'main section.cq' })] }
   ]
 }
 

@@ -16,7 +16,7 @@ import useToast from '../../hooks/useToast.js'
 import { readDocument, verifyPage, verifyResult } from '../../lib/intake.js'
 import { aiErrorMessage } from '../../lib/aiErrors.js'
 import { fmtDate } from '../../lib/time.js'
-import { SAMPLE_UPLOAD } from '../../mock/seed.js'
+import { SAMPLE_UPLOADS } from '../../mock/seed.js'
 import { REAL_READINGS, REAL_READ_SOURCE } from '../../mock/realReadings.js'
 import useAuthStore from '../../store/useAuthStore.js'
 import Checkbox from '../../components/ui/Checkbox.jsx'
@@ -123,12 +123,15 @@ export default function IntakePage() {
     toast(`${doc.name} 읽기 완료, 확인 대기 ${doc.results.length}건`, 'primary')
   }
 
+  // 예시 서류는 누를 때마다 다음 서식으로 바뀐다(이미 올린 예시 수 기준)
   const onSample = async () => {
-    const page = await progress(SAMPLE_UPLOAD.name, Promise.resolve(verifyPage({ ...SAMPLE_UPLOAD, persons: SAMPLE_UPLOAD.persons || SAMPLE_UPLOAD.results })))
-    const codes = uniqueCodes(SAMPLE_UPLOAD.villageCode, page.persons.length)
+    const sample = SAMPLE_UPLOADS[docs.filter((d) => d.source === 'example').length % SAMPLE_UPLOADS.length]
+    if (!sample) return
+    const page = await progress(sample.name, Promise.resolve(verifyPage({ ...sample, persons: sample.persons || sample.results })))
+    const codes = uniqueCodes(sample.villageCode, page.persons.length)
     finish({
-      id: nextDocId(), kind: SAMPLE_UPLOAD.kind, name: `${SAMPLE_UPLOAD.name}(예시)`, source: 'example', villageCode: SAMPLE_UPLOAD.villageCode,
-      image: SAMPLE_UPLOAD.image, uploadedAt: Date.now(), status: 'pending', transcript: page.transcript,
+      id: nextDocId(), kind: sample.kind, name: `${sample.name}(예시)`, source: 'example', villageCode: sample.villageCode,
+      image: sample.image, uploadedAt: Date.now(), status: 'pending', transcript: page.transcript,
       results: page.persons.map((r, i) => ({ ...r, personCode: codes[i] }))
     })
   }

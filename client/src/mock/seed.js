@@ -234,6 +234,8 @@ function intakeDocs() {
 
 // 샘플 업로드용 서류. 판독 실행 시 이 응답을 모의 AI 결과로 사용
 export const SAMPLE_UPLOAD = REGION.sampleUpload
+// 예시 서류 읽기 차례(서식이 다른 서류 여러 장). 지역 설정에 목록이 없으면 한 장만 쓴다
+export const SAMPLE_UPLOADS = REGION.sampleUploads || (REGION.sampleUpload ? [REGION.sampleUpload] : [])
 
 export { TODAY, MIN }
 
