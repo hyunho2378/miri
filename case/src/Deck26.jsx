@@ -120,32 +120,39 @@ export const NowSystem = () => (
       <span className="d-arrow" />
       <div className="d-card"><Ic n="tong" c="s72" /><b>1대1 대피 도우미</b><p><Lines t={['거동이 불편한 주민마다', '통반장이나 자율방재단원을 지정하고', '결과를 서류에 기록합니다.']} /></p></div>
       <span className="d-arrow" />
-      <div className="d-card miss"><Ic n="car" c="s72" /><b>이송 계산</b><p><Lines t={['차량과 도우미로 기한 안에', '모두 옮길 수 있는지', '계산하는 단계가 없습니다.']} /></p></div>
+      <div className="d-card miss"><span className="x" aria-hidden="true" /><b>이송 계산 단계 없음</b><p><Lines t={['차량과 도우미로 기한 안에', '모두 옮길 수 있는지', '계산하는 단계가 없습니다.']} /></p></div>
     </div>
     <p className="c-src b-in">출처: 행정안전부 초고속 산불 대비 주민대피 체계 개선방안</p>
   </V>
 );
 
 // ───── Discover: 사용자 조사 ─────
+const RESEARCH_PEOPLE = [
+  ['av-official', '공무원과 공공기관', ['동해시청 안전과 이주영 주무관', '망상동 행정복지센터 배종수 주무관', '한림봉사센터 박영란 담당자', '공공데이터활용지원센터 민원관리자', '가명정보 지원 플랫폼 담당자']],
+  ['av-fire', '소방', ['경기 파주소방서 박○찬 소방관', '소방안전 빅데이터 플랫폼 운영담당자']],
+  ['av-social', '돌봄과 복지 현장', ['동해시노인종합복지관 사회복지사', '동해시 유케어센터 담당자']],
+  ['av-prof', '대학 교수와 연구자', ['한림대학교 방기석 교수', '한림대학교 유재용 교수', '한림대학교 이아영 조교수', '한림대학교 김수희 부교수', '한림대학교 최정원 조교수', '강원대학교 최충익 교수', '충북대학교 이주호 교수', '창신대학교 김순희 교수', '세명대학교 나영우 교수', '호남대학교 문현철 교수']],
+  ['av-elder', '장애인과 시민단체', ['한국척수장애인협회 임형빈 담당자', '사단법인 오픈넷 윤홍기 연구원']],
+  ['doc', '언론', ['디멘시아뉴스 황교진 기자', '뉴스타파 김강민 기자']],
+  ['av-dev', '기업과 개발자', ['SafetyNevi 이상혁 개발자', '경상국립대학교 문기준 개발자', '김현규 개발자']],
+];
 export const Research = () => (
   <V id="v-research">
     <Title eye="User Research">공무원과 소방관 돌봄 종사자와 교수에게 직접 물었습니다.</Title>
-    <div className="d-research b-in">
+    <div className="d-research2 b-in">
       <div className="d-photos">
-        {[['/v3/photo-mangsang.webp', '망상동 행정복지센터'], ['/v3/photo-welfare.webp', '동해시노인종합복지관'], ['/v3/photo-yoo.webp', '유재용 교수'], ['/v3/photo-bang.webp', '방기석 교수']].map(([src, cap]) => (
+        {[['/v3/photo-mangsang.webp', '망상동 행정복지센터 배종수 주무관'], ['/v3/photo-welfare.webp', '동해시노인종합복지관 사회복지사'], ['/v3/photo-yoo.webp', '한림대학교 유재용 교수'], ['/v3/photo-bang.webp', '한림대학교 방기석 교수']].map(([src, cap]) => (
           <figure key={src}><img src={src} alt={cap} /><figcaption>{cap}</figcaption></figure>
         ))}
       </div>
-      <ul className="d-people">
-        {[
-          ['av-official', '공무원', '동해시청 안전과와 망상동 행정복지센터', '연락이 끊길 때의 대책과 1대1 지정 운영 방식'],
-          ['av-fire', '소방관', '경기 파주소방서 현직 소방관', '인계 목록에 들어갈 기준 시각과 위치'],
-          ['av-social', '돌봄 종사자', '동해시노인종합복지관 사회복지사와 유케어센터', '와상 환자 좌석 조건과 생활지원사 연락 경로'],
-          ['av-prof', '교수', '한림대학교 사회복지학부와 간호대학 교수진', '몸 상태 판정 기준과 AI 판독 검증 방법'],
-        ].map(([av, k, who, got]) => (
-          <li key={k}><Ic n={av} c="s72" /><div><em>{k}</em><b>{who}</b><p>{got}</p></div></li>
+      <div className="d-ppl">
+        {RESEARCH_PEOPLE.map(([av, g, list]) => (
+          <section key={g} className={g === '대학 교수와 연구자' ? 'wide' : ''}>
+            <h3><Ic n={av} c="s40" />{g}</h3>
+            <ul>{list.map((t) => <li key={t}>{t}</li>)}</ul>
+          </section>
         ))}
-      </ul>
+      </div>
     </div>
   </V>
 );
@@ -174,12 +181,12 @@ export const Voices = () => (
 
 // ───── 의견 반영 ─────
 const FEED = [
-  { who: '동해시청 안전과', q: <>지방정부의 <b>일방적인 지정</b>으로 실제 운용효과를 이룰 수 있을지 가능성이 높지 않다고 판단됨</>, c: '요청 차량과 확정 차량 분리 계산' },
-  { who: '동해시노인종합복지관 사회복지사', q: <>가장 먼저 필요한 기반은 <b>대상자의 몸 상태 정보</b>입니다.</>, c: '이송 등급 4단계와 수락 도우미 전용 탑승 메모' },
-  { who: '강원대학교 행정학과 최충익 교수', q: <>가장 큰 문제는 <b>재난취약자 명부의 현행화</b> (중략) 기관 간 정보 전달 지연일 것으로 판단됩니다.</>, c: '야간과 휴일 시간대별 부족 인원 계산' },
-  { who: '한림대학교 사회복지학부 이아영 교수', q: <>돌봄 인력이 쉽게 고친 정보가 <b>읍면동에 바로 공유</b>되어야 합니다.</>, c: '생활지원사 현장 소식 보내기' },
-  { who: '디멘시아뉴스 황교진 기자', q: <>누가 이를 확인했고 <b>누가 환자를 직접 찾아가</b> 대피를 도울 것인지까지 연결되는 시스템이 필요합니다.</>, c: '평소 돌봄 담당자 동행 연락 표시' },
-  { who: '디지털 인권 시민단체', q: <>어르신께는 <b>대면 설명 뒤 서면 서명</b>을 받는 방식이 적절합니다.</>, c: '3단 동의서와 대리인 칸' },
+  { who: '한림대학교 유재용 교수', q: <><b>3학년에 이 정도 수준이면 아주 훌륭한 겁니다.</b> (중략) 이거를 알려면은 정답지가 있어야 돼요.</>, c: '정답지와 판정 기준표 도입' },
+  { who: 'SafetyNevi 이상혁 개발자', q: <><b>짧은 시간에 이렇게 많이 반영하셨다니 놀랍습니다.</b> 특히 도우미 화면과 배정 문자, 미배정자를 바로 소방 지원 요청으로 넘기는 단계가 좋아 보입니다.</>, c: '미배정자 소방 지원 요청 단계' },
+  { who: '충북대학교 행정학과 이주호 교수', q: <><b>본 시스템 개발 자체는 매우 유용하다고 생각합니다.</b></>, c: '취약계층 보호 중심 첫 화면 문장' },
+  { who: '김현규 개발자', q: <><b>미리의 출처 표는 제가 본 학생 기획서 가운데 가장 꼼꼼합니다.</b></>, c: '계산 기준일과 규칙 판 표시' },
+  { who: '디멘시아뉴스 황교진 기자', q: <><b>의미 있는 시도라고 생각합니다.</b> (중략) 누가 환자를 직접 찾아가 대피를 도울 것인지까지 연결되는 시스템이 필요합니다.</>, c: '평소 돌봄 담당자 동행 연락 표시' },
+  { who: '창신대학교 간호학과 김순희 교수', q: <><b>훌륭한 시스템을 개발 중에 있네요.</b> (중략) <b>실제 개발이 잘 되면 활용도가 매우 높다고 생각합니다.</b></>, c: '도우미 이동 중단과 119 연결 화면' },
 ];
 export const VoiceToDesign = () => (
   <V id="v-voice-design">
@@ -200,17 +207,19 @@ export const VoiceToDesign = () => (
 export const SayDo = () => (
   <V id="v-saydo">
     <Title eye="Say vs Do">도와줄 사람을 지정해 두었지만 실제로 올 수 있는지는 확인하지 않았습니다.</Title>
-    <div className="d-saydo b-in">
-      <p className="h"><em>Say</em>담당자 답변</p><span /><p className="h red"><em>Do</em>실제 기록</p>
+    <div className="d-saydo2 b-in">
+      <div className="hd"><p className="say">Say <span>담당자 답변</span></p><span /><p className="do">Do <span>실제 기록</span></p></div>
       {[
-        ['지정을 해서 그분들 대피하게끔 (중략) 구조를 만들어 놨어요', '망상동 배종수 주무관', '막 발로 뛰면서 대피 먼저 시켰으니까 주민분들도 혼란이 오고 저도 어려웠어요', '옥계 산불 당시 상황'],
-        ['통반장과 자율방재단 인력의 거동불편자 1대1 매칭', '동해시청 안전과', '실제 사례는 없으나 대피지원단 인원이 실제 상황 발생 시 상이할 것으로 판단됨', '동해시청 안전과'],
-        ['명단이 바뀌면 명단을 추가로 보충을 하고 하라고 문서가 내려오니까', '망상동 배종수 주무관', '이사 간 사람과 “보행 가능”으로 남은 어르신이 그대로인 명부', '파주소방서 소방관'],
-      ].map(([a, aw, b, bw]) => [
-        <div key={a} className="d-card say"><Ic n="av-official" c="s48" /><div><p>{a}</p><cite>{aw}</cite></div></div>,
-        <span key={a + 'x'} className="vs">≠</span>,
-        <div key={b} className="d-card do"><Ic n="doc" c="s48" /><div><p>{b}</p><cite>{bw}</cite></div></div>,
-      ])}
+        ['지정을 해서 그분들 대피하게끔 (중략) 구조를 만들어 놨어요', '망상동 배종수 주무관', '지정만 있고 출동 확인 없음', '그때도 막 발로 뛰면서 대피 먼저 시켰으니까', '옥계 산불 당시 망상동 배종수 주무관'],
+        ['통반장과 자율방재단 인력의 거동불편자 1대1 매칭', '동해시청 안전과', '실제 운용 사례 없음', '실제 사례는 없으나 대피지원단 인원이 실제 상황 발생 시 상이할 것으로 판단됨', '동해시청 안전과'],
+        ['명단이 바뀌면 명단을 추가로 보충을 하고 하라고 문서가 내려오니까', '망상동 배종수 주무관', '명부 갱신 1년 1번', '이사 간 사람과 “보행 가능”으로 남은 어르신이 그대로인 명부', '파주소방서 소방관'],
+      ].map(([a, aw, gap, b, bw]) => (
+        <div key={a} className="row">
+          <div className="say"><p>“{a}”</p><cite>{aw}</cite></div>
+          <div className="gap"><b>{gap}</b></div>
+          <div className="do"><p>{b}</p><cite>{bw}</cite></div>
+        </div>
+      ))}
     </div>
   </V>
 );
@@ -297,10 +306,12 @@ const WHY5 = [
 export const Whys = () => (
   <V id="v-whys">
     <Title eye="5 Whys">어르신이 남겨지는 원인을 5번 물어 찾았습니다.</Title>
-    <ol className="d-whys b-in">
+    <ol className="d-whys2 b-in">
       {WHY5.map(([q, a], i) => (
-        <li key={q} className={`d-card${i === 4 ? ' root' : ''}`} style={{ marginLeft: i * 64 }}>
-          <em>Why {nn(i)}</em><b>{q}</b><p>{a}</p>
+        <li key={q} className={i === 4 ? 'root' : ''}>
+          <span className="n">{i + 1}</span>
+          <b>{q}</b>
+          <p>{a}</p>
         </li>
       ))}
     </ol>
@@ -309,14 +320,12 @@ export const Whys = () => (
 
 // ───── Define: 문제 재정의(장 안 4단계) ─────
 export const Real = () => (
-  <V id="v-problem" steps={4}>
-    <div className="d-real">
-      <p className="d-real-eye">Problem Reframing</p>
-      <h2 className="d-real-h">진짜 문제</h2>
-      <div className="d-real-card r1"><em>처음 생각한 문제</em><p>차와 사람이 모자라서 거동이 불편한 주민을 제때 옮기지 못한다.</p></div>
-      <div className="d-real-card r2"><em>현장에서 확인한 사실</em><p>도와줄 사람과 차는 이미 정해져 있었다.</p></div>
-      <div className="d-real-card r3"><em>진짜 문제</em><p>동 재난 담당자는 주민을 옮겨 줄 사람과 차가 <b>실제로 올지</b> 불이 난 뒤에야 알게 된다.</p></div>
-      <p className="d-real-hint" aria-hidden="true" />
+  <V id="v-problem" steps={2}>
+    <Title eye="Problem Reframing">진짜 문제</Title>
+    <div className="d-real2" data-noanim="">
+      <div className="card r1"><em>처음 생각한 문제</em><p>차와 사람이 모자라서<br />거동이 불편한 주민을<br />제때 옮기지 못한다.</p></div>
+      <div className="card r2"><em>현장에서 확인한 사실</em><p>도와줄 사람과 차는<br />이미 정해져 있었다.</p></div>
+      <div className="card r3"><em>진짜 문제</em><p>동 재난 담당자는<br />주민을 옮겨 줄 사람과 차가<br /><b>실제로 올지</b><br />불이 난 뒤에야 알게 된다.</p></div>
     </div>
   </V>
 );
@@ -328,7 +337,7 @@ export const Hmw = () => (
     <div className="d-hmw b-in">
       <div className="d-card d-pov">
         <em>POV</em>
-        <div className="row"><Ic n="av-official" c="s96" /><p><b>동 재난 담당자</b>는 불이 나기 전에 도와줄 사람과 차가 실제로 올 수 있는지 확인해야 합니다. 사람도 차도 미리 약속하지 않고 산불이 난 뒤에 부탁해 봐야 알기 때문입니다.</p></div>
+        <div className="row"><Ic n="av-official" c="s96" /><div><p className="pv"><b>동 재난 담당자</b>는<br />불이 나기 전에<br />도와줄 사람과 차가<br />실제로 올 수 있는지<br />확인해야 합니다.</p><p className="why">사람도 차도 미리 약속하지 않고<br />산불이 난 뒤에 부탁해 봐야 알기 때문입니다.</p></div></div>
       </div>
       <ol className="d-hmw-l">
         {REAL.hmw.map((h, i) => <li key={h} className="d-card"><em>HMW {nn(i)}</em><p>{h}</p></li>)}
@@ -339,31 +348,22 @@ export const Hmw = () => (
 
 // ───── Develop: 발상 과정(발산과 수렴 도식) ─────
 const METHOD = [
-  ['HMW', '질문', 3, 'd'], ['What If', '산불 장면', 8, 'd'], ['Mandal-Art', '기능 아이디어', 24, 'd'],
-  ['수렴 기준', '기준', 3, 'c'], ['통합', '사전 약속', 4, 'c', 1], ['서비스 청사진', '단계', 7, 'c'], ['공동창의', '같은 사람 재확인', 3, 'c'],
+  ['HMW', '질문 3개', 'd'], ['What If', '산불 장면 8개', 'd'], ['Mandal-Art', '기능 아이디어 24개', 'd'],
+  ['수렴 기준', '기준 3가지', 'c'], ['통합', '사전 약속 4가지', 'c', 1], ['서비스 청사진', '단계 7개', 'c'], ['공동창의', '같은 사람과 다시 확인', 'c'],
 ];
 export const Method = () => (
   <V id="v-method">
     <Title eye="Ideation Process">HMW에서 사전 약속 4가지까지의 발산과 수렴</Title>
-    <div className="d-method2 b-in">
-      <div className="ph"><b>Diverge</b><b>Converge</b></div>
-      <ol>
-        {METHOD.map(([k, u, n, ph, key], i) => (
-          <li key={k} className={`d-card ${ph}${key ? ' key' : ''}`}>
-            <em>{nn(i)}</em>
-            <b>{k}</b>
-            <div className="dots">{Array.from({ length: n }, (_, j) => <i key={j} />)}</div>
-            <p><strong>{n}</strong>{u}</p>
-          </li>
-        ))}
-      </ol>
+    <div className="d-method3 b-in" data-noanim="">
+      <div className="grp d"><p className="gh">Diverge</p><ol>{METHOD.slice(0, 3).map(([k, v], i) => <li key={k}><em>{nn(i)}</em><b>{k}</b><span>{v}</span></li>)}</ol></div>
+      <div className="grp c"><p className="gh">Converge</p><ol>{METHOD.slice(3).map(([k, v, , key], i) => <li key={k} className={key ? 'key' : ''}><em>{nn(i + 3)}</em><b>{k}</b><span>{v}</span></li>)}</ol></div>
     </div>
   </V>
 );
 
 // ───── Develop: 만다라트(장 안 3단계, 칸 호버) ─────
 const MANDA = [
-  ['이송 못 할 인원 계산', ['모자라는 인원 계산', '시간대별 다시 계산', '불이 번지는 방향 지도', '차와 도우미 추가 효과', '더 필요한 승용차 대수', '몸 상태 변화 반영', 'AI 서류 읽기', '명부 마지막 확인 날짜']],
+  ['이송하지 못하는 인원 계산', ['모자라는 인원 계산', '시간대별 다시 계산', '불이 번지는 방향 지도', '차와 도우미 추가 효과', '더 필요한 승용차 대수', '몸 상태 변화 반영', 'AI 서류 읽기', '명부 마지막 확인 날짜']],
   ['불참 도우미 대체', ['수락과 불가 응답', '10분 미응답 시 다음 도우미', '대체 도우미 추천', '개인 차량 등록', '소방 지원 요청', '동 담당자 휴대폰 현황', '보고 다시 보내기', '출발과 도착 보고']],
   ['사전 이송 약속', ['도우미 참여 동의', '본인 동의서와 대리인 칸', '승용차 사전 협약', '가명정보로 명부 계산', '휠체어 특장차 탑승 조건', '통반장 명단 확인', '생활지원사 소식 경로', '소방 사전 인계 목록']],
 ];
@@ -371,7 +371,7 @@ export const Manda = () => {
   const [hov, setHov] = useState(null);
   return (
     <V id="v-mandala" steps={3}>
-      <Title eye="Mandal-Art">HMW마다 8칸씩 기능 아이디어 24개</Title>
+      <Title eye="Mandal-Art">만다라트</Title>
       <div className="d-manda b-in">
         {MANDA.map(([c, cells], i) => {
           const g = [...cells.slice(0, 4), c, ...cells.slice(4)];
@@ -395,15 +395,18 @@ export const Manda = () => {
 export const Converge = () => (
   <V id="v-converge">
     <Title eye="Convergence" sub="바람직성과 실현 가능성과 지속 가능성 3가지 기준">기준에 맞지 않은 아이디어 4개와 대체 방법</Title>
-    <div className="d-table d-conv b-in">
-      <div className="tr th"><span>걸러진 아이디어</span><span>기준</span><span>걸러진 이유</span><span>대체 방법</span></div>
+    <div className="d-conv2 b-in">
       {[
         ['가명정보로 명부 계산', '지속 가능성', '재난 이송용 정보는 가명정보 특례 적용이 어렵다는 안내', '본인 동의서로 정보 수집'],
         ['택시와 버스를 확정 차량으로 계산', '바람직성', '교통 부서가 산불이 난 뒤에 요청하는 차라 도착 여부 불확실', '미확정 차량으로 따로 계산'],
         ['주민 개인 차량 등록', '실현 가능성', '기술고문 자문 결과 계산 대상 제외', '협약 승용차로 계산'],
         ['AI가 주민별 차량과 도우미를 직접 배정', '바람직성', '배정은 담당자가 서류 원문과 대조한 뒤 확정 필요', 'AI는 서류 판독만 담당하고 배정은 계산 규칙으로 처리'],
       ].map(([idea, c, why, to]) => (
-        <div key={idea} className="tr"><span className="k">{idea}</span><span><i className="tag">{c}</i></span><span>{why}</span><span className="m">{to}</span></div>
+        <div key={idea} className="col">
+          <div className="from"><em>{c}</em><b>{idea}</b><p>{why}</p></div>
+          <span className="ar" aria-hidden="true" />
+          <div className="to"><em>대체 방법</em><b>{to}</b></div>
+        </div>
       ))}
     </div>
   </V>
@@ -412,7 +415,7 @@ export const Converge = () => (
 // ───── Develop: 사전 약속 4가지 ─────
 export const Promise4 = () => (
   <V id="v-promise">
-    <Title eye="Solution">끊긴 연결 3곳을 잇는 사전 약속 4가지</Title>
+    <Title eye="Solution">산불 전에 맺어 두는 사전 약속 4가지</Title>
     <div className="d-promise b-in">
       {[
         ['도우미', '도우미 사전 동의와 발령 시 수락 확인', '지정된 도우미의 출동 여부를 산불 발생 뒤에 확인', 'helper'],
@@ -423,9 +426,9 @@ export const Promise4 = () => (
         <div key={k} className="d-card">
           <Ic n={ic} c="s96" />
           <div className="tx">
-            <em>약속 {nn(i)} {k}</em>
+            <em><i>{nn(i)}</i>{k}</em>
             <b>{to}</b>
-            <div className="asis"><i>As-Is</i><p>{as}</p></div>
+            <p className="asis"><i>기존</i>{as}</p>
           </div>
         </div>
       ))}
@@ -473,29 +476,48 @@ export const Different = () => (
   <V id="v-different">
     <Title eye="As-Is / To-Be">산불 발생 뒤의 확인을 평소 준비로 전환</Title>
     <div className="d-table d-cmp b-in">
-      <div className="tr th"><span>항목</span><span>As-Is</span><span>To-Be 미리</span></div>
+      <div className="tr th"><span /><span>As-Is</span><span /><span>To-Be</span></div>
       {[['이송 계산', '1대1 지정만 있고 부족 인원 파악 불가', '평소 마을별 부족 인원 계산', 'safe'], ['도우미', '산불 발생 뒤 전화로 출동 확인', '평소 동의와 발령 시 수락 확인', 'helper'], ['차량', '재난 발생 뒤 교통 부서의 요청', '택시 운송조합과 승용차 사전 협약', 'taxi'], ['몸 상태', '명부까지 닿는 경로 없음', '돌봄 인력 현장 소식과 AI 서류 판독', 'pulse'], ['소방', '발령 뒤에야 이송 못 한 주민 파악', '불이 닿기 전 위치와 함께 소방 인계', 'firetruck']].map(([k, a, b, ic]) => (
-        <div key={k} className="tr"><span className="k"><Ic n={ic} c="s48" />{k}</span><span>{a}</span><span className="m">{b}</span></div>
+        <div key={k} className="tr"><span className="k"><Ic n={ic} c="s56" />{k}</span><span className="a">{a}</span><span className="ar" aria-hidden="true" /><span className="m">{b}</span></div>
       ))}
     </div>
   </V>
 );
 
 // ───── Develop: 공동창의 ─────
+const CO_MAIN = [
+  ['av-prof', '한림대학교', '유재용 교수', '지적 14건', '“정답지가 있어야지 사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
+  ['av-dev', 'SafetyNevi', '이상혁 개발자', '지적 22건', '“발령 도중 새로고침하면 다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '“짧은 시간에 이렇게 많이 반영하셨다니 놀랍습니다.”'],
+  ['av-official', '망상동 행정복지센터', '배종수 주무관', '지적 11건', '“만약에 연락이 안되면 더 이상 할 방도가 없죠”', ['대체 도우미 없을 때 다음 할 일 선택', '명부 확인자에 통장과 반장 추가', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
+];
+const CO_MORE = [
+  ['av-prof', '한림대학교 방기석 교수', '도우미 수락 확정과 거절 불이익 없음 안내'],
+  ['av-official', '동해시청 안전과 이주영 주무관', '요청 차량과 확정 차량 분리 계산'],
+  ['av-elder', '한국척수장애인협회 임형빈 담당자', '휠체어 특장차 운전자 1명 조건'],
+  ['av-elder', '사단법인 오픈넷', '3단 동의서와 민감정보 별도 동의'],
+  ['av-dev', '경상국립대학교 문기준 개발자', '승하차 시간 3단계 비교'],
+  ['av-dev', '김현규 개발자', '계산 기준일과 규칙 판 표시'],
+  ['av-social', '동해시노인종합복지관 사회복지사', '수락 도우미 전용 탑승 메모'],
+];
 export const CoCreate = () => (
   <V id="v-cocreate">
-    <Title eye="Co-Creation">같은 담당자와 전문가에게 화면을 보이고 고친 뒤 다시 확인받았습니다.</Title>
-    <div className="d-co b-in">
-      {[
-        ['av-prof', '한림대학교 응급의학', '유재용 교수', [['질문', 'AI 판독 결과를 어디까지 믿어야 하는지 문의'], ['직접 사용', '상황판과 서류 읽기 사용 후 정답지와 반복 시험 조언'], ['반영', '판정 기준표 6차원과 5회 반복 판독과 AI 정보 창'], ['다시 확인', '고친 화면으로 사용성 평가 참여']]],
-        ['av-dev', 'SafetyNevi', '이상혁 개발자', [['질문', '위치가 모호한 재난문자를 위험구역으로 바꾸는 방법 문의'], ['직접 사용', '도우미 화면과 발령 운영 사용 후 6가지 지적'], ['반영', '발령 상태 서버 저장과 서명 링크와 소방 지원 요청'], ['다시 확인', '“짧은 시간에 이렇게 많이 반영하셨다니 놀랍습니다.”']]],
-        ['av-official', '망상동 행정복지센터', '배종수 주무관', [['질문', '“만약에 연락이 안되면 더 이상 할 방도가 없죠”'], ['직접 사용', '계산과 발령 화면을 보며 발령 판단 순서 설명'], ['반영', '미응답 시 다음 행동 선택과 10분 미응답 시 다음 도우미 연결'], ['다시 확인', '고친 화면으로 사용성 평가 과제 4개 완료']]],
-      ].map(([av, org, who, steps]) => (
-        <div key={who} className="d-co-col">
-          <div className="h"><Ic n={av} c="s72" /><div><span>{org}</span><b>{who}</b></div></div>
-          <ol>{steps.map(([d, t], i) => <li key={d} className={`d-card${i === 2 ? ' on' : ''}`}><em>{d}</em><p>{t}</p></li>)}</ol>
-        </div>
-      ))}
+    <Title eye="Co-Creation">화면을 본 10곳의 의견으로 고치고 다시 확인받았습니다.</Title>
+    <div className="d-co2 b-in" data-noanim="">
+      <div className="main">
+        {CO_MAIN.map(([av, org, who, cnt, q, fixes, re]) => (
+          <article key={who} className="d-card">
+            <header><Ic n={av} c="s64" /><div><span>{org}</span><b>{who}</b></div><em>{cnt}</em></header>
+            <p className="q">{q}</p>
+            <ul>{fixes.map((f) => <li key={f}>{f}</li>)}</ul>
+            <p className="re"><i>다시 확인</i>{re}</p>
+          </article>
+        ))}
+      </div>
+      <div className="more">
+        {CO_MORE.map(([av, who, fix]) => (
+          <div key={who} className="d-card"><Ic n={av} c="s40" /><div><span>{who}</span><b>{fix}</b></div></div>
+        ))}
+      </div>
     </div>
   </V>
 );

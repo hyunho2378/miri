@@ -111,6 +111,26 @@ function stops() {
   const ex = extra.map((y) => Math.min(max, y)).filter((y) => hs.every((t) => Math.abs(t - y) > 80));
   return [...new Set([0, ...hs, ...ex])].sort((x, y) => x - y);
 }
+// ───── 장 등장 연출: 장에 닿으면 머리말이 먼저 올라오고 본문 요소가 차례로 올라온다(power3.out) ─────
+let lastRevealed = null;
+function revealAt(y, delay = 0) {
+  let sec = null;
+  document.querySelectorAll('.portfolio > section').forEach((s) => { const t = s.getBoundingClientRect().top + window.scrollY; if (Math.abs(t - y) < 12) sec = s; });
+  if (!sec || sec === lastRevealed) return;
+  lastRevealed = sec;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const head = sec.querySelectorAll('.c-head');
+  const items = [];
+  sec.querySelectorAll('.c-canvas .b-in:not(.c-head)').forEach((b) => {
+    if (b.hasAttribute('data-noanim') || sec.hasAttribute('data-steps')) { items.push(b); return; }
+    const kids = [...b.children].filter((k) => k.tagName !== 'STYLE');
+    if (kids.length > 1 && kids.length <= 40) items.push(...kids); else items.push(b);
+  });
+  gsap.killTweensOf([...head, ...items]);
+  const tl = gsap.timeline({ delay });
+  tl.fromTo(head, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', clearProps: 'transform,opacity' });
+  tl.fromTo(items, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: Math.min(0.14, 1.4 / Math.max(1, items.length)), clearProps: 'transform,opacity' }, 0.18);
+}
 export function useDeckNav() {
   const [pos, setPos] = useState([1, 1]);
   const busy = useRef(false);
@@ -124,6 +144,7 @@ export function useDeckNav() {
       const dur = Math.min(1.2, 0.55 + d / 3000);
       gsap.killTweensOf(window);
       gsap.to(window, { scrollTo: { y: l[i], autoKill: false }, duration: dur, ease: 'power2.inOut', onComplete: () => { busy.current = false; setPos([i + 1, l.length]); } });
+      revealAt(l[i], dur * 0.5);
       setTimeout(() => { busy.current = false; }, dur * 1000 + 150);
     };
     // 장 안 단계: data-steps가 있는 장은 화살표를 먼저 장 안 단계에 쓰고, 끝난 뒤 다음 장으로 간다
@@ -136,7 +157,7 @@ export function useDeckNav() {
       sec.dataset.step = String(to); sec.dispatchEvent(new CustomEvent('deckstep', { detail: to })); return true;
     };
     const step = (dir) => { if (busy.current) return; if (inner(dir)) return; const l = stops(); goTo(cur(l) + dir); };
-    window.__deckGo = (n) => { gsap.killTweensOf(window); busy.current = false; const l = stops(); window.scrollTo(0, l[Math.max(0, Math.min(l.length - 1, n - 1))]); update(); };
+    window.__deckGo = (n) => { gsap.killTweensOf(window); busy.current = false; const l = stops(); window.scrollTo(0, l[Math.max(0, Math.min(l.length - 1, n - 1))]); update(); lastRevealed = null; revealAt(window.scrollY); };
     const onKey = (e) => {
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;

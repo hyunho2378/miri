@@ -476,18 +476,16 @@ const BA = {
 };
 export const AIBefore = () => (
   <V id="v-ai-ba" foot="03 Develop  AI 적용: 전과 후">
-    <Title eye="Before & After" sub="AI가 없으면 담당자가 848명의 서류와 소식을 1건씩 읽고 옮겨 적어야 합니다. 미리는 이 반복을 AI에 맡겨 소식이 들어올 때마다 명부를 고칩니다.">몸 상태가 바뀌어도 명부는 1년에 1번만 고쳐졌습니다.</Title>
+    <Title eye="Before & After">몸 상태가 바뀌어도 명부는 1년에 1번만 고쳐졌습니다.</Title>
     <div className="c-ba b-in">
       <div className="c-panel c-ba-col">
         <p className="c-ba-h"><Badge k="gray">Before</Badge><b>AI 없이 손으로 옮겨 적던 방식</b></p>
         <ol>{BA.before.map((t, i) => <li key={t} className="c-card"><em>{nn(i)}</em><p>{t}</p></li>)}</ol>
-        <Bubble who="망상동 재난 담당" av="av-official">“매년 뭐 그런 거 명단이 바뀌면 명단을 추가로 보충을 하고 하라고 문서가 내려오니까”</Bubble>
         <div className="c-card c-ba-r bad"><p>상태가 나빠진 분이 예전처럼 “보행 가능”으로 남아 <b>부족한 차를 미리 알 수 없었습니다.</b></p><cite>파주소방서 소방관 인터뷰</cite></div>
       </div>
       <div className="c-panel c-ba-col">
         <p className="c-ba-h"><Badge>After</Badge><b>미리: 소식이 올 때마다 AI가 읽는 방식</b></p>
         <ol>{BA.after.map((t, i) => <li key={t} className={`c-card${i === 1 ? ' on' : ''}`}><em>{nn(i)}</em><p>{t}</p></li>)}</ol>
-        <Bubble who="한림대학교 사회복지학부 이아영 교수" av="av-prof">“돌봄 인력이 쉽게 고친 정보가 읍면동에 바로 공유되어야 합니다.”</Bubble>
         <div className="c-card c-ba-r good"><p>반영을 누르면 <b>마을별 부족분을 그 자리에서 다시 계산합니다.</b></p><cite>사용한 AI: CLOVA Speech와 HyperCLOVA X</cite></div>
       </div>
     </div>
@@ -511,7 +509,7 @@ export const AIWhy = () => (
     <Title eye="AI Role" sub="부족분 계산은 명부의 이송 등급에서 시작합니다. 그 등급을 최신으로 유지하는 일만 AI(CLOVA OCR과 CLOVA Speech와 HyperCLOVA X)가 맡습니다.">AI는 서류와 소식을 읽고 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
     <div className="c-aiwhy b-in">
       <div className="c-stage">
-        <div className="c-card c-doc2"><img src="/v3/doc-card.webp" alt="AI가 읽는 대피 지원 카드" /></div>
+        <div className="c-docs3"><img className="d1" src="/v3/docs/doc-e.webp" alt="재난취약자 명부 출력물" /><img className="d2" src="/v3/docs/doc-a.webp" alt="대피 지원 카드" /><img className="d3" src="/v3/docs/doc-d.webp" alt="통장 메모" /></div>
         <div className="c-card c-float g1"><Ic n="sparkle" c="s48" /><div><small>AI 등급 초안</small><b>이송 등급과 근거 문구</b><span>원문에 표시해 함께 보여 줌</span></div></div>
         <div className="c-card c-float g2"><Ic n="approve" c="s48" /><div><small>담당자</small><b>원문 대조 후 확정</b></div></div>
       </div>
@@ -535,7 +533,7 @@ export const AI = () => {
             <span className={`c-zone z-${st.zone}`}>{zone[st.zone]}</span>
             <b>{nn(i)} {st.t}</b>
             <p>{st.v}</p>
-            {st.f ? <small>멈춤: {st.f}</small> : null}
+            {st.f ? <small><i>멈춤 조건</i>{st.f}</small> : null}
           </li>
         ))}
       </ol>
@@ -607,7 +605,6 @@ export const EvalPlan = () => (
         <li key={k} className="c-card"><Ic n={ic} c="s72" /><em>과제 {i + 1}</em><b>{k}</b><p>{v}</p><small><Badge k="gray">성공 기준</Badge>{ok}</small></li>
       ))}
     </ol>
-    <p className="c-src b-in">과제를 마친 뒤 유용성과 이해 쉬움과 현장 적용 가능성과 신뢰와 재사용 의향을 5점 척도 10문항으로 물었습니다.</p>
   </V>
 );
 const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
