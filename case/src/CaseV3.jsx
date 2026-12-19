@@ -25,6 +25,7 @@ import { FirstProblem, SayDo, FiveWhys, RealProblem, Contributors, PartnerMap, S
 import './backstage.css';
 import * as D23 from './Deck25.jsx';
 import * as D26 from './Deck26.jsx';
+import * as D27 from './Deck27.jsx';
 import { useDeckNav, useDeckMotion, DeckCounter, HeroTeam, Terms, DIAMOND_DECK, Ideate, Mandala, Converge, Different, CoCreate, EvalPlan, EvalResult, EvalAnalysis, DemoChapter, Lessons, Award, TEAM, AIUse, AIFlow, AICheck, PSlide } from './DeckExtra.jsx';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -184,7 +185,7 @@ const ICONS = { flame: Flame, landmark: Landmark, bus: Bus, car: Car, users: Use
 const LINKS_MAP = [
   { d: [[443.5, 106], [443.5, 160]], c: 'b', n: ['fire'], t: '진행 방향을 알려 줌', tx: 431, ty: 128, a: 'end' },
   { d: [[531.5, 106], [531.5, 160]], c: 'b', n: ['safe'], t: '대피 계획을 매년 내려보냄', tx: 544, ty: 128, a: 'start' },
-  { d: [[880, 106], [880, 162]], c: 'b', n: ['traf', 'taxi'], t: '필요할 때 그때 부탁', tx: 868, ty: 138, a: 'end' },
+  { d: [[880, 106], [880, 162]], c: 'b', n: ['traf', 'taxi'], t: '필요할 때만 요청', tx: 868, ty: 138, a: 'end' },
   { d: [[405.6, 210], [212, 210]], c: 'b', n: ['tong'], t: '명단 확인과 동의를 맡김', tx: 309, ty: 196, a: 'middle' },
   { d: [[212, 242], [405.6, 242]], c: 'r', n: ['tong'], t: '산불 발생 당일 올지 확인한 적 없음', tx: 309, ty: 266, a: 'middle' },
   { d: [[571.5, 226], [763, 226]], c: 'r', n: ['taxi'], t: '차가 산불 발생 당일 올지 약속 없음', tx: 667, ty: 212, a: 'middle' },
@@ -1080,24 +1081,26 @@ function CaseDeck() {
 
       <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" />
       <D23.StageCtx.Provider value="Empathize">
-        <D26.Fire />
-        <D26.NowSystem />
-        <D26.Research />
-        <D26.Voices />
-        <D26.SayDo />
+        <D27.DeskTopic />
+        <D27.WhyDonghae />
+        <D27.Fire />
+        <D27.Hypo />
+        <D27.Research />
+        <D27.Voices />
+        <D27.SayDo />
         <D26.MapV />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="define" photo="/v3/real/fire22-mukho.webp" n="02" en="Define" />
       <D23.StageCtx.Provider value="Define">
-        <D26.Whys />
-        <D26.Real />
+        <D27.Whys />
+        <D27.Real />
         <D26.Hmw />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Ideate" />
       <D23.StageCtx.Provider value="Ideate">
-        <D26.Method />
+        <D27.Method />
         <D26.Manda />
         <D26.Converge />
         <D26.Promise4 />
@@ -1111,9 +1114,9 @@ function CaseDeck() {
         <D23.AINotes />
         <D23.AIWhy />
         <D23.AI />
-        <D23.AIRule />
-        <D26.Arch />
-        <D23.AICheck />
+        <D27.AIRule />
+        <D27.Arch />
+        <D27.AICheck />
         <D23.Demo />
         {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
       </D23.StageCtx.Provider>
@@ -1122,7 +1125,7 @@ function CaseDeck() {
       <D23.StageCtx.Provider value="Evaluate">
         <D23.EvalPlan />
         <D23.EvalResult />
-        <D23.EvalAnalysis />
+        <D27.EvalAnalysis />
         <D26.CoCreate />
         <D26.VoiceToDesign />
         <D26.Impact />

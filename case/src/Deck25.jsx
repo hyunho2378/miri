@@ -207,7 +207,7 @@ export const Fire26 = () => (
 );
 export const NowSystem = () => (
   <V id="v-situation" foot="01 Discover  현행 대피 체계">
-    <Title eye="현행 대피 체계" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">동해시에는 제때 옮길 수 있는지 계산하는 단계가 없습니다.</Title>
+    <Title eye="현행 대피 체계" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">동해시에는 기한 안에 옮길 수 있는지 계산하는 단계가 없습니다.</Title>
     <div className="c-panel c-flow b-in">
       <p className="c-panel-t">지금의 대피 지원 흐름</p>
       <div className="c-flow-row">
@@ -328,7 +328,7 @@ export const Real = () => (
   <V id="v-problem" foot="02 Define  진짜 문제">
     <Title eye="문제 재정의">처음 생각한 문제는 현장에서 다른 문제로 바뀌었습니다.</Title>
     <div className="c-real b-in">
-      <div className="c-card c-real-a"><Badge k="gray">처음 생각한 문제</Badge><p>차와 사람이 모자라서 거동이 불편한 주민을 제때 옮기지 못합니다.</p></div>
+      <div className="c-card c-real-a"><Badge k="gray">처음 생각한 문제</Badge><p>차와 사람이 모자라서 거동이 불편한 주민을 대피 기한 안에 옮기지 못합니다.</p></div>
       <span className="c-arrow" />
       <div className="c-card c-real-b"><Badge k="gray">현장에서 본 사실</Badge><p>도와줄 사람과 차는 이미 정해져 있었습니다.</p></div>
       <span className="c-arrow" />
@@ -405,7 +405,7 @@ export const Promise4 = () => (
     <div className="c-panel c-promise b-in">
       {[
         ['도우미', '서류에 지정된 도우미가 그날 올 수 있는지 불이 난 뒤에야 확인됩니다.', '도우미 동의와 그날 수락', 'helper'],
-        ['차량', '택시와 버스는 재난 때 교통 부서가 그때 요청해 몇 대가 올지 알 수 없습니다.', '택시 운송조합 승용차 협약', 'taxi'],
+        ['차량', '택시와 버스는 재난 때 교통 부서가 산불이 난 뒤에 요청해 몇 대가 올지 알 수 없습니다.', '택시 운송조합 승용차 협약', 'taxi'],
         ['몸 상태', '요양보호사와 생활지원사가 아는 변화가 명부까지 닿지 않습니다.', '돌봄 인력 현장 소식과 동 담당 승인', 'pulse'],
         ['소방', '그래도 옮기지 못할 분은 발령 뒤에야 소방에 알려집니다.', '불이 닿기 전 위치와 함께 소방 인계', 'firetruck'],
       ].map(([k, v, p, ic], i) => (
@@ -442,7 +442,7 @@ export const Different = () => (
     <Title eye="기존 방식과 다른 점" sub="불이 난 뒤에 하던 확인을 평소로 옮긴 점이 미리의 새로운 관점입니다.">이송 계산부터 소방 인계까지 모두 불이 나기 전의 일이 됐습니다.</Title>
     <div className="c-table c-cmp b-in">
       <div className="c-tr c-th"><span>항목</span><span>기존 방식</span><span>미리</span></div>
-      {[['이송 계산', '1대1 지정만 있고 부족 인원은 모름', '평소에 마을별 부족분을 계산', 'safe'], ['도우미', '불이 난 뒤 전화로 확인', '평소 동의와 그날 수락, 10분 무응답 교체', 'helper'], ['차량', '재난 때 교통 부서가 그때 요청', '택시 운송조합과 승용차 사전 협약', 'taxi'], ['몸 상태', '명부까지 닿는 길이 없음', '돌봄 인력 현장 소식과 AI 서류 판독', 'pulse'], ['소방', '발령 뒤에 옮기지 못한 사람을 파악', '불이 닿기 전에 위치와 함께 인계', 'firetruck']].map(([k, a, b, ic]) => (
+      {[['이송 계산', '1대1 지정만 있고 부족 인원은 모름', '평소에 마을별 부족분을 계산', 'safe'], ['도우미', '불이 난 뒤 전화로 확인', '평소 동의와 그날 수락, 10분 무응답 교체', 'helper'], ['차량', '재난 때 교통 부서가 산불이 난 뒤에 요청', '택시 운송조합과 승용차 사전 협약', 'taxi'], ['몸 상태', '명부까지 닿는 길이 없음', '돌봄 인력 현장 소식과 AI 서류 판독', 'pulse'], ['소방', '발령 뒤에 옮기지 못한 사람을 파악', '불이 닿기 전에 위치와 함께 인계', 'firetruck']].map(([k, a, b, ic]) => (
         <div key={k} className="c-tr"><span className="k"><Ic n={ic} c="s40" />{k}</span><span className="a">{a}</span><span className="m">{b}</span></div>
       ))}
     </div>
