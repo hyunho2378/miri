@@ -8,22 +8,17 @@ import './deck26.css';
 const nn = (i) => String(i + 1).padStart(2, '0');
 const Lines = ({ t }) => t.map((l) => <span key={l} className="ln">{l}</span>);
 
-// ───── 서비스 개요 ─────
+// ───── 주제 요약: 동해시 재난취약자 사전 이송 배정 ─────
+export const Band = ({ src, pos = 'center' }) => <div className="d-band" style={{ backgroundImage: `url(${src})`, backgroundPosition: pos }} aria-hidden="true" />;
+
 export const Topic = () => (
   <V id="v-overview">
-    <Title eye="Service Overview">미리는 이송 4단계를 한 서비스에서 처리합니다.</Title>
-    <div className="d-strip b-in">
-      {[
-        ['/v3/scr-02.webp', '평소 계산', '명부와 차량으로 마을별 부족 인원 계산', 'safe'],
-        ['/v3/scr-07.webp', '훈련 발령', '확산 조건에 맞춘 차량과 도우미 배정안', 'fire'],
-        ['/v3/phone-assign.webp', '도우미 수락', '휴대폰 수락과 미응답 시 다음 도우미 연결', 'helper'],
-        ['/v3/scr-08.webp', '소방 인계', '이송이 어려운 주민의 위치를 소방에 미리 전달', 'firetruck'],
-      ].map(([img, k, v, ic], i) => (
-        <figure key={k}>
-          <div className={`d-shot${img.includes('phone') ? ' ph' : ''}`}><img src={img} alt="" /></div>
-          <figcaption><Ic n={ic} c="s48" /><div><em>Step {nn(i)}</em><b>{k}</b><span>{v}</span></div></figcaption>
-        </figure>
-      ))}
+    <div className="d-topic-ph" style={{ backgroundImage: 'url(/v3/topic-scene.webp)' }} aria-hidden="true" />
+    <Title eye="Topic" sub="산불이 마을에 닿기 전에 혼자 대피하지 못하는 주민을 옮길 사람과 차를 미리 정해 두는 동해시의 대피 정책">동해시 재난취약자 사전 이송 배정</Title>
+    <div className="d-topic2 b-in">
+      <div className="d-card"><Ic n="av-elder" c="s48" /><div><em>Who</em><b>거동이 불편해 혼자 대피하지 못하는 재난취약자</b></div></div>
+      <div className="d-card"><Ic n="tong" c="s48" /><div><em>How</em><b>통반장과 자율방재단원을 주민마다 1대1로 지정</b></div></div>
+      <div className="d-card miss"><span className="x" aria-hidden="true" /><div><em>Problem</em><b>지정한 사람과 차가 실제로 올 수 있는지 산불이 난 뒤에야 확인</b></div></div>
     </div>
   </V>
 );
@@ -58,7 +53,7 @@ export const Chapter = ({ id, n, en, photo }) => (
   <V id={id} tone="photo" bg={photo}>
     <div className="b-ch">
       <p className="b-ch-n b-in">{n}</p>
-      <p className="b-ch-word">{en}</p>
+      <p className={`b-ch-word${en.length > 10 ? ' long' : ''}`}>{en}</p>
     </div>
   </V>
 );
@@ -114,6 +109,7 @@ export const Fire26 = () => (
 // ───── Discover: 현행 체계 ─────
 export const NowSystem = () => (
   <V id="v-situation">
+    <Band src="/v3/real/gn2019.webp" />
     <Title eye="Current System" sub="행정안전부는 재난취약자를 불길이 덮치기 8시간 전에 대피시키도록 했습니다.">동해시에는 제때 옮길 수 있는지 계산하는 단계가 없습니다.</Title>
     <div className="d-flow b-in">
       <div className="d-card"><Ic n="pulse" c="s72" /><b>재난문자</b><p><Lines t={['대피 명령은 휴대폰으로 바로 전해집니다.', '하지만 혼자 못 걷는 주민은', '문자를 받아도 움직이지 못합니다.']} /></p></div>
@@ -305,6 +301,7 @@ const WHY5 = [
 ];
 export const Whys = () => (
   <V id="v-whys">
+    <Band src="/v3/real/fire22-house.webp" />
     <Title eye="5 Whys">어르신이 남겨지는 원인을 5번 물어 찾았습니다.</Title>
     <ol className="d-whys2 b-in">
       {WHY5.map(([q, a], i) => (
@@ -333,6 +330,7 @@ export const Real = () => (
 // ───── Define: POV와 HMW ─────
 export const Hmw = () => (
   <V id="v-hmw">
+    <Band src="/v3/real/mukho-port.webp" />
     <Title eye="POV & HMW">동 재난 담당자의 관점과 HMW 질문 3개</Title>
     <div className="d-hmw b-in">
       <div className="d-card d-pov">
@@ -536,7 +534,7 @@ export const Contributors = () => (
   <V id="v-partners">
     <Title eye="Contributors">자문과 검토 53곳</Title>
     <div className="d-contrib b-in">
-      {[[0, 1, 2], [3], [4, 5, 6]].map((col, ci) => (
+      {[[0, 1], [3], [4, 2], [6, 5]].map((col, ci) => (
         <div key={ci} className={`col c${ci}`}>
           {col.map((gi) => {
             const [g, av, items] = CONTRIB[gi];

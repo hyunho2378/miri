@@ -684,16 +684,18 @@ export const Lessons = () => (
 );
 export const Award = () => (
   <V id="v-award">
-    <div className="c-award">
-      <div className="b-in">
-        <p className="c-eye big">2026 AI 디지털 기반 사회문제 해결 챌린지</p>
-        <h2 className="c-title xl">서비스 개발 부문 특별상</h2>
-        <p className="c-award-s">한국클라우드컴퓨팅연구조합 이사장상</p>
-        <dl className="c-award-d"><dt>시상</dt><dd>민관협력 위기대응 프로젝트 성과공유회</dd></dl>
-      </div>
-      <div className="c-award-ph b-in">
-        <div className="c-card"><img src="/v3/award/award-give.jpg" alt="시상 장면" /></div>
-        <div className="c-card"><img src="/v3/award/award-solo.jpg" alt="성과공유회 무대" /></div>
+    <Title eye="Beyond the Class">서비스 디자인 수업에서 만든 미리를 더 발전시켜 특별상을 받았습니다.</Title>
+    <div className="d-award2 b-in">
+      <dl className="info">
+        <div><dt>Challenge</dt><dd>2026 AI 디지털 기반 사회문제 해결 챌린지</dd></div>
+        <div><dt>Theme</dt><dd>자연재난과 사회적 재난 같은 국가적 위기 상황을 민관협력과 디지털 기술로 극복</dd></div>
+        <div><dt>Scale</dt><dd>참가 629팀 중 서비스 개발 부문 본선 7팀</dd></div>
+        <div className="win"><dt>Award</dt><dd><b>서비스 개발 부문 특별상</b><span>한국클라우드컴퓨팅연구조합 이사장상</span></dd></div>
+        <div><dt>Ceremony</dt><dd>2026 민관협력 위기대응 프로젝트 성과공유회<span>서울 코엑스 컨퍼런스룸 300</span></dd></div>
+      </dl>
+      <div className="phs">
+        <div className="ph"><img src="/v3/award/hq-give2.jpg" alt="시상 장면" /></div>
+        <div className="ph"><img src="/v3/award/hq-group.jpg" alt="수상자 기념 촬영" /></div>
       </div>
     </div>
   </V>

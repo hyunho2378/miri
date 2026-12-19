@@ -914,7 +914,7 @@ function DeliverCh() {
   );
 }
 
-function Credits({ deck = false }) {
+function Credits({ deck = false, noLinks = false }) {
   return (
     <section className="plus" id="credits">
       <div className="plus-bg" style={PHOTOS.credits ? { backgroundImage: `url(${PHOTOS.credits})` } : undefined} />
@@ -927,7 +927,7 @@ function Credits({ deck = false }) {
           <div><dt>Members</dt><dd className="cr-team">{CREDITS.people.map((n) => <span key={n}>{n}</span>)}</dd></div>
           <div><dt>Course</dt><dd>{CREDITS.course}</dd></div>
         </dl>
-        <div className="cr-links">{CREDITS.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}</div>
+        {noLinks ? null : <div className="cr-links">{CREDITS.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>)}</div>}
       </div>
     </section>
   );
@@ -1073,37 +1073,38 @@ function CaseDeck() {
     <div className="portfolio">
       <DeckCounter pos={pos} />
 
-      {/* Title, 주제 소개 */}
+      {/* Title, 주제 요약 */}
       <D23.Cover />
       <D26.Topic />
       <D26.DD />
 
-      {/* 01 Discover */}
-      <D26.Chapter id="discover" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" />
+      {/* 01 Empathize */}
+      <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" />
       <D26.Fire />
       <D26.Fire26 />
       <D26.NowSystem />
       <D26.Research />
       <D26.Voices />
-      <D26.VoiceToDesign />
       <D26.SayDo />
+      <D26.MapV />
 
       {/* 02 Define */}
       <D26.Chapter id="define" photo="/v3/real/fire22-mukho.webp" n="02" en="Define" />
-      <D26.MapV />
       <D26.Whys />
       <D26.Real />
       <D26.Hmw />
 
-      {/* 03 Develop */}
-      <D26.Chapter id="develop" photo="/v3/mock-desk.webp" n="03" en="Develop" />
+      {/* 03 Ideate */}
+      <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Ideate" />
       <D26.Method />
       <D26.Manda />
       <D26.Converge />
       <D26.Promise4 />
       <D26.Blueprint />
       <D26.Different />
-      <D26.CoCreate />
+
+      {/* 04 Prototype */}
+      <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Prototype" />
       <D23.AIBefore />
       <D23.AINotes />
       <D23.AIWhy />
@@ -1111,26 +1112,25 @@ function CaseDeck() {
       <D23.AIRule />
       <D23.AIModel />
       <D23.AICheck />
+      <D23.Demo />
+      {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
 
-      {/* 04 Deliver */}
-      <D26.Chapter id="deliver" photo="/v3/mock-hand.webp" n="04" en="Deliver" />
+      {/* 05 Evaluate */}
+      <D26.Chapter id="evaluate" photo="/v3/mock-hand.webp" n="05" en="Evaluate" />
       <D23.EvalPlan />
       <D23.EvalResult />
       <D23.EvalAnalysis />
+      <D26.CoCreate />
+      <D26.VoiceToDesign />
       <D23.UsedBy />
       <D23.Redesign />
 
-      {/* 05 시연 */}
-      <D26.Chapter id="demo-ch" photo="/v3/scr-cover.webp" n="05" en="Demo" />
-      <D23.Demo />
-      {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
-      <CalcV />
-
       {/* 06 Lessons Learned */}
-      <D26.Chapter id="lessons-ch" photo="/v3/award/award-stand.jpg" n="06" en="Lessons Learned" />
+      <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="06" en="Lessons Learned" />
       <D23.Lessons />
       <D26.Contributors />
       <D23.Award />
+      <Credits deck noLinks />
     </div>
   );
 }

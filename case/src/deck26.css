@@ -593,3 +593,64 @@
 .d-whys2 p { font-size: 25px; }
 .d-whys2 { gap: 24px; }
 .d-whys2 li:not(:last-child)::before { height: 24px; }
+
+/* ── 12-19 16시: 주제 요약 사진 블렌딩, 5단계 프로세스, 수상 장 ── */
+.d-topic-ph { position: absolute; right: 0; top: 0; bottom: 0; width: 62%; background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%); }
+.d-topic { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 72px; max-width: 980px; }
+.d-topic .c-eye { font-size: 24px; }
+.d-topic-t { margin-top: 16px; font-size: 96px; font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; color: #0F1729; }
+.d-topic-t .ln { display: block; }
+.d-topic-s { margin-top: 28px; font-size: 28px; line-height: 1.55; font-weight: 600; color: #3A4352; max-width: 840px; text-wrap: balance; }
+.d-topic-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; max-width: 900px; }
+.d-topic-rows li { display: grid; grid-template-columns: 170px 1fr; align-items: baseline; padding: 22px 0; border-bottom: 2px solid #C9D6EE; }
+.d-topic-rows em { font-style: normal; font-size: 22px; font-weight: 800; color: var(--blue, #1E6EF4); }
+.d-topic-rows b { font-size: 30px; font-weight: 800; color: #0F1729; }
+.d-topic-rows li.bad em, .d-topic-rows li.bad b { color: #E5484D; }
+.d-award { flex: 1; display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; margin-top: 48px; min-height: 0; }
+.d-award .ph { border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(23, 42, 84, 0.14); min-height: 0; }
+.d-award .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.d-award .side { display: grid; grid-template-rows: auto 1fr; gap: 32px; min-height: 0; }
+.d-award .txt { display: grid; gap: 12px; padding: 8px 4px; }
+.d-award .txt b { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: #0F1729; }
+.d-award .txt span { font-size: 28px; font-weight: 700; color: var(--blue, #1E6EF4); }
+.d-band { position: absolute; right: 0; top: 0; width: 58%; height: 360px; background-size: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%), linear-gradient(180deg, #000 30%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 60%), linear-gradient(180deg, #000 30%, transparent); mask-composite: intersect; pointer-events: none; }
+.c-canvas > .c-head, .c-canvas > .b-in { position: relative; }
+.d-award2 { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 40px; }
+.d-award2 .info { margin: 0; display: flex; flex-direction: column; justify-content: center; }
+.d-award2 .info > div { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 2px solid #DCE5F4; }
+.d-award2 .info > div:last-child { border-bottom: 0; }
+.d-award2 dt { font-size: 20px; font-weight: 800; color: var(--blue, #1E6EF4); }
+.d-award2 dd { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.45; color: #0F1729; text-wrap: pretty; }
+.d-award2 dd span { display: block; margin-top: 6px; font-size: 22px; font-weight: 600; color: #3A4352; }
+.d-award2 .win b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+.d-award2 .win dd span { color: var(--blue, #1E6EF4); font-weight: 700; }
+.d-award2 .phs { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; min-height: 0; }
+.d-award2 .ph { min-height: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(23, 42, 84, 0.14); }
+.d-award2 .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.d-contrib { grid-template-columns: 1fr 1.7fr 1fr 1fr !important; gap: 20px !important; }
+.d-contrib .grp { padding: 18px 20px; }
+.d-contrib h3 { font-size: 20px; margin-bottom: 10px; }
+.d-contrib li { font-size: 16px; }
+.d-contrib ul { gap: 6px; }
+.d-research2 { grid-template-rows: minmax(0, 1fr); }
+.d-research2 { grid-template-columns: 540px 1fr !important; gap: 32px !important; }
+.d-ppl { display: block !important; columns: 3; column-gap: 18px; }
+.d-ppl section { break-inside: avoid; margin-bottom: 16px; }
+.d-ppl li { font-size: 17px; }
+html.deck .con-scr .auto-stage { max-height: calc(100vh - 360px) !important; }
+html.deck .con-scr.phone-row .auto-stage { width: min(340px, calc((100vh - 360px) * 0.47)) !important; }
+.b-ch-word.long { font-size: 196px; white-space: nowrap; }
+html.deck .con-scr.phone-row .auto-stage { width: min(320px, calc((100vh - 440px) * 0.47)) !important; }
+.d-topic-ph { width: 50% !important; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%) !important; mask-image: linear-gradient(90deg, transparent 0%, #000 55%) !important; }
+.d-topic2 { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 20px; width: 920px; }
+.d-topic2 .d-card { display: flex; align-items: center; gap: 24px; padding: 28px 32px; }
+.d-topic2 .d-card em { display: block; font-style: normal; font-size: 20px; font-weight: 800; color: var(--blue); margin-bottom: 6px; }
+.d-topic2 .d-card b { display: block; font-size: 30px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+.d-topic2 .d-card.miss { background: var(--red); box-shadow: 0 18px 40px rgba(229, 72, 77, 0.30); }
+.d-topic2 .d-card.miss em, .d-topic2 .d-card.miss b { color: #FFFFFF; }
+.d-award2 .info > div { border-bottom: 0 !important; padding: 18px 0 !important; }
+.d-award2 dt { font-size: 20px !important; }
+.d-topic2 .d-card .x { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #FFFFFF; position: relative; }
+.d-topic2 .d-card .x::before, .d-topic2 .d-card .x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 5px; border-radius: 3px; background: var(--red); transform: translate(-50%, -50%) rotate(45deg); }
+.d-topic2 .d-card .x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.d-topic-ph { width: 56% !important; background-position: 78% center !important; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%) !important; mask-image: linear-gradient(90deg, transparent 0%, #000 35%) !important; }
