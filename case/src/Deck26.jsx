@@ -550,3 +550,73 @@ export const Contributors = () => (
     </div>
   </V>
 );
+
+// ───── Prototype: 시스템 구성(쉬운 말) ─────
+export const Arch = () => (
+  <V id="v-arch">
+    <Title eye="System Architecture">화면과 서버와 AI가 모두 네이버 클라우드 국내에서 돌아갑니다.</Title>
+    <div className="d-arch b-in">
+      <div className="side">
+        <p className="cap">사용자</p>
+        {[['av-official', '시와 동 담당자', '컴퓨터 화면'], ['av-social', '현장 담당자', '휴대폰 화면'], ['helper', '대피 도우미', '문자로 받은 링크'], ['av-care', '돌봄 인력', '글과 음성 소식']].map(([ic, k, s]) => (
+          <div key={k} className="d-card"><Ic n={ic} c="s48" /><div><b>{k}</b><span>{s}</span></div></div>
+        ))}
+      </div>
+      <span className="ar" aria-hidden="true" />
+      <div className="core">
+        <p className="cap">네이버 클라우드 한국 서버</p>
+        <div className="vpc">
+          <div className="grp"><b>미리 서버</b><ul><li>부족분 계산과 배정</li><li>담당자별 권한 검사</li><li>발령 상태와 도우미 보고 저장</li></ul></div>
+          <div className="grp"><b>CLOVA AI</b><ul><li><em>CLOVA OCR</em>서류 글자 인식</li><li><em>HyperCLOVA X HCX-005</em>이송 등급 초안</li><li><em>CLOVA Speech</em>음성 받아쓰기</li></ul></div>
+          <p className="note"><Ic n="shield" c="s40" />AI에는 이름과 주소를 지운 글만 보냅니다.</p>
+        </div>
+      </div>
+      <span className="ar l" aria-hidden="true" />
+      <div className="side">
+        <p className="cap">공공 자료</p>
+        {[['doc', '공공데이터포털 9종', '산불위험예보와 기상특보와 장기요양기관'], ['firetruck', '소방 기록', '119 신고접수와 구급현황'], ['car', '카카오모빌리티 길찾기', '마을과 대피소 214쌍 경로']].map(([ic, k, s]) => (
+          <div key={k} className="d-card"><Ic n={ic} c="s48" /><div><b>{k}</b><span>{s}</span></div></div>
+        ))}
+      </div>
+    </div>
+  </V>
+);
+
+// ───── Evaluate: 임팩트 ─────
+export const Impact = () => (
+  <V id="v-impact">
+    <Title eye="Impact">모자란 차와 사람을 평소에 알아 산불 전에 채웁니다.</Title>
+    <div className="d-impact b-in">
+      <div className="steps">
+        <div className="d-card"><em>현재 차량 39대</em><b>이동 불가 291명</b></div>
+        <span className="ar" aria-hidden="true" />
+        <div className="d-card"><em>추천 배정만 적용</em><b>이동 불가 267명</b></div>
+        <span className="ar" aria-hidden="true" />
+        <div className="d-card on"><em>승용차 20대 사전 협약</em><b>이동 불가 0명</b></div>
+      </div>
+      <div className="who">
+        {[['av-official', '동해시와 소방', ['협약할 차 대수를 평소에 결정', '소방은 구조 대상을 기한 전에 위치와 함께 받음']], ['av-elder', '주민과 도우미', ['설치와 조작 없이 이동 지원을 미리 확인', '도우미는 본인 배정만 보고 불이익 없이 수락 여부 결정']], ['av-taxi', '운수회사와 돌봄 기관', ['택시와 버스 회사와 요양시설이 필요 대수를 평시에 확인', '확인한 대수로 시와 사전 협약 협의']]].map(([ic, k, v]) => (
+          <div key={k} className="d-card"><div className="hd"><Ic n={ic} c="s48" /><b>{k}</b></div><ul>{v.map((t) => <li key={t}>{t}</li>)}</ul></div>
+        ))}
+      </div>
+      <p className="c-src">계산 기준: 동해 대피 구역 12개 마을 재가 요양 주민 848명 공개 통계 추정</p>
+    </div>
+  </V>
+);
+
+// ───── Lessons Learned: 수업 방법을 현장에 써 보며 배운 점 ─────
+export const Lessons2 = () => (
+  <V id="v-lessons">
+    <Title eye="Lessons Learned">수업에서 배운 방법을 동해 현장에 적용하며 배운 4가지</Title>
+    <ol className="d-lessons b-in">
+      {[
+        ['Say vs Do', '답변과 실제 기록의 비교', '담당자는 도우미 구조를 만들어 놨다고 답했지만 옥계 산불 당시에는 발로 뛰며 대피시켰다는 말이 함께 나왔습니다. 인터뷰 답변만으로 문제를 정하지 않고 실제 기록과 나란히 볼 때 숨은 문제가 드러난다는 점을 배웠습니다.'],
+        ['5 Whys & Reframing', '원인을 끝까지 물은 뒤의 문제 재정의', '처음에는 차와 사람이 모자란 문제로 봤지만 5번 물어보니 도와줄 사람과 차는 이미 정해져 있었습니다. 문제를 다시 쓰자 해결책도 차를 늘리는 방향에서 산불 전에 맺는 약속 4가지로 바뀌었습니다.'],
+        ['Service Blueprint', '화면 뒤 사람과 기관까지 그린 설계', '명부 확인부터 소방 인계까지 7단계를 청사진으로 그리자 화면에 보이지 않는 동 담당자와 교통 부서와 소방의 일이 드러났습니다. 좋은 화면보다 그 뒤에서 누가 언제 무엇을 하는지 정하는 일이 먼저라는 점을 배웠습니다.'],
+        ['Co-Creation & Usability Test', '같은 사람에게 다시 보여 주는 반복', '화면을 본 10곳의 의견으로 고친 뒤 같은 개발자와 교수와 담당자에게 다시 확인받았습니다. 사용성 평가에서는 AI 근거를 원문과 대조하는 문항이 4.8점으로 가장 높아 판단 근거를 보여 주는 설계가 신뢰를 만든다는 점을 배웠습니다.'],
+      ].map(([eye, k, v]) => (
+        <li key={k} className="d-card"><em>{eye}</em><b>{k}</b><p>{v}</p></li>
+      ))}
+    </ol>
+  </V>
+);

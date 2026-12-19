@@ -654,3 +654,57 @@ html.deck .con-scr.phone-row .auto-stage { width: min(320px, calc((100vh - 440px
 .d-topic2 .d-card .x::before, .d-topic2 .d-card .x::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 5px; border-radius: 3px; background: var(--red); transform: translate(-50%, -50%) rotate(45deg); }
 .d-topic2 .d-card .x::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .d-topic-ph { width: 56% !important; background-position: 78% center !important; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 35%) !important; mask-image: linear-gradient(90deg, transparent 0%, #000 35%) !important; }
+
+/* ── 12-19 17시: 시스템 구성, 임팩트, 배운 점 ── */
+.d-arch { flex: 1; min-height: 0; margin-top: 40px; display: grid; grid-template-columns: 400px 56px 1fr 56px 440px; align-items: center; }
+.d-arch .cap { font-size: 20px; font-weight: 800; color: var(--blue); margin-bottom: 14px !important; }
+.d-arch .side { display: flex; flex-direction: column; gap: 14px; }
+.d-arch .side .d-card { display: flex; align-items: center; gap: 18px; padding: 18px 22px; }
+.d-arch .side b { display: block; font-size: 24px; font-weight: 800; color: var(--ink); }
+.d-arch .side span { display: block; margin-top: 4px; font-size: 19px; font-weight: 600; color: var(--sub); }
+.d-arch .ar, .d-impact .ar { justify-self: center; width: 22px; height: 22px; border-top: 5px solid var(--blue); border-right: 5px solid var(--blue); transform: rotate(45deg); }
+.d-arch .ar.l { transform: rotate(-135deg); }
+.d-arch .vpc { background: var(--blue); border-radius: 28px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; box-shadow: 0 18px 40px rgba(30, 110, 244, 0.28); }
+.d-arch .grp { background: #FFFFFF; border-radius: 20px; padding: 24px 26px; }
+.d-arch .grp > b { display: block; font-size: 26px; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+.d-arch .grp ul { display: flex; flex-direction: column; gap: 12px; }
+.d-arch .grp li { font-size: 20px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+.d-arch .grp li em { display: block; font-style: normal; font-size: 17px; font-weight: 800; color: var(--blue); }
+.d-arch .note { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 800; color: #FFFFFF; }
+.d-impact { flex: 1; min-height: 0; margin-top: 40px; display: flex; flex-direction: column; gap: 36px; }
+.d-impact .steps { display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr; align-items: center; }
+.d-impact .steps .d-card { padding: 28px 32px; }
+.d-impact .steps em { display: block; font-style: normal; font-size: 21px; font-weight: 800; color: var(--blue); }
+.d-impact .steps b { display: block; margin-top: 8px; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.d-impact .steps .on { background: var(--blue); box-shadow: 0 18px 40px rgba(30, 110, 244, 0.28); }
+.d-impact .steps .on em, .d-impact .steps .on b { color: #FFFFFF; }
+.d-impact .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.d-impact .who .d-card { padding: 28px 30px; }
+.d-impact .hd { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.d-impact .hd b { font-size: 28px; font-weight: 800; color: var(--ink); }
+.d-impact .who ul { display: flex; flex-direction: column; gap: 10px; }
+.d-impact .who li { position: relative; padding-left: 18px; font-size: 21px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.d-impact .who li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+.d-impact .c-src { margin-top: auto !important; }
+.d-lessons { flex: 1; min-height: 0; margin-top: 40px; list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; }
+.d-lessons .d-card { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; }
+.d-lessons em { font-style: normal; font-size: 20px; font-weight: 800; color: var(--blue); }
+.d-lessons b { margin-top: 10px; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.d-lessons p { margin-top: 16px !important; font-size: 22px; font-weight: 600; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+.c-model { display: block; font-style: normal; font-size: 20px; font-weight: 800; color: var(--blue); margin-top: 12px; }
+.d-impact { gap: 32px; }
+.d-impact .steps b { font-size: 52px; }
+.d-impact .steps .d-card { padding: 36px 36px; }
+.d-impact .who { flex: 1; min-height: 0; }
+.d-impact .who .d-card { padding: 36px 36px; }
+.d-impact .hd b { font-size: 32px; }
+.d-impact .who li { font-size: 24px; }
+.d-impact .who ul { gap: 16px; }
+.d-impact .c-src { margin-top: 0 !important; }
+.d-lessons { margin-top: 48px; }
+.d-lessons p { font-size: 23px; }
+.d-impact { justify-content: center; }
+.d-impact .who { flex: none !important; align-items: stretch; }
+.d-lessons { margin-top: 56px !important; }
+.d-arch .side b { font-size: 26px; } .d-arch .side span { font-size: 20px; }
+.d-arch .grp li { font-size: 22px; } .d-arch .grp > b { font-size: 28px; }

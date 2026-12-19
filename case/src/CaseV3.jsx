@@ -1110,7 +1110,7 @@ function CaseDeck() {
       <D23.AIWhy />
       <D23.AI />
       <D23.AIRule />
-      <D23.AIModel />
+      <D26.Arch />
       <D23.AICheck />
       <D23.Demo />
       {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
@@ -1123,11 +1123,11 @@ function CaseDeck() {
       <D26.CoCreate />
       <D26.VoiceToDesign />
       <D23.UsedBy />
-      <D23.Redesign />
+      <D26.Impact />
 
       {/* 06 Lessons Learned */}
       <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="06" en="Lessons Learned" />
-      <D23.Lessons />
+      <D26.Lessons2 />
       <D26.Contributors />
       <D23.Award />
       <Credits deck noLinks />

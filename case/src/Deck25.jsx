@@ -556,7 +556,7 @@ export const AIRule = () => (
       <div className="c-panel c-rules">
         <p className="c-panel-t">확인 필요 규칙</p>
         {AI2.rules.map((r) => (
-          <div key={r.k} className="c-card c-rule"><div><b>{r.k}</b><small>{r.s}</small></div><Badge k={/그대로/.test(r.g) ? 'gray' : 'blue'}>{r.g}</Badge></div>
+          <div key={r.k} className="c-card c-rule"><div><b>{r.k}</b><small>{r.s}</small></div><Badge k="blue">{r.g}</Badge></div>
         ))}
       </div>
     </div>
@@ -583,14 +583,14 @@ export const AICheck = () => {
   const t = AI2.test;
   return (
     <V id="v-ai-check" foot="03 Develop  AI 적용: 검증">
-      <Title eye="AI Validation" sub="교수 자문 라벨링 지침으로 정답지 60명을 만들고 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
+      <Title eye="AI Validation" sub="판독 모델은 HyperCLOVA X HCX-005입니다. 교수 자문 라벨링 지침으로 정답지 60명을 만들고 내용을 보지 않고 봉인한 서류로 1번 더 시험했습니다.">실제보다 가볍게 판정한 사람은 두 시험 모두 0명이었습니다.</Title>
       <div className="c-check b-in">
         <div className="c-table c-tt">
           <div className="c-tr c-th"><span>항목</span><span>시험 서류 40명</span><span>봉인 서류 24명</span></div>
           {t.rows.map((r, i) => <div key={r.k} className={`c-tr${i === 3 ? ' on' : ''}`}><span className="k">{r.k}</span><span>{r.a}</span><span>{r.b}</span></div>)}
           <div className="c-tr"><span className="k">서류 1장 처리</span><span>평균 5.4초</span><span /></div>
         </div>
-        <div className="c-card c-zero"><Ic n="shield" c="s96" /><small>가볍게 판정</small><b>0명</b><p>틀린 판정은 모두 무거운 쪽이라 차가 남는 방향입니다.</p></div>
+        <div className="c-card c-zero"><Ic n="shield" c="s96" /><em className="c-model">HyperCLOVA X HCX-005</em><small>가볍게 판정</small><b>0명</b><p>틀린 판정은 모두 무거운 쪽이라 차가 남는 방향입니다.</p></div>
       </div>
     </V>
   );
