@@ -708,3 +708,41 @@ html.deck .con-scr.phone-row .auto-stage { width: min(320px, calc((100vh - 440px
 .d-lessons { margin-top: 56px !important; }
 .d-arch .side b { font-size: 26px; } .d-arch .side span { font-size: 20px; }
 .d-arch .grp li { font-size: 22px; } .d-arch .grp > b { font-size: 28px; }
+
+/* ── 12-20: 단계 머리말, 단계 띠, 평가 통합, 파이프라인 규칙 ── */
+.c-stg { color: var(--ink); margin-right: 14px; }
+.d-mstrip { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.d-mstrip li { background: #FFFFFF; border-radius: 16px; box-shadow: var(--sh); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.d-mstrip em { font-style: normal; font-size: 15px; font-weight: 800; color: var(--blue); }
+.d-mstrip b { font-size: 20px; font-weight: 800; color: var(--ink); }
+.d-mstrip span { font-size: 16px; font-weight: 600; color: var(--sub); }
+.d-mstrip li.on { background: var(--blue); }
+.d-mstrip li.on em, .d-mstrip li.on b, .d-mstrip li.on span { color: #FFFFFF; }
+#v-mandala .d-manda { margin-top: 24px; }
+.d-evpr { flex: 1; min-height: 0; margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+.d-evpr .tasks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.d-evpr .tasks .d-card { display: flex; align-items: center; gap: 16px; padding: 18px 22px; }
+.d-evpr .tasks em { display: block; font-style: normal; font-size: 16px; font-weight: 800; color: var(--blue); }
+.d-evpr .tasks b { display: block; font-size: 24px; font-weight: 800; color: var(--ink); }
+.d-evpr .tasks span { display: block; margin-top: 2px; font-size: 17px; font-weight: 600; color: var(--sub); }
+.d-evpr .res { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px 300px 1fr; gap: 16px; }
+.d-evpr .kpi { display: flex; flex-direction: column; justify-content: center; padding: 28px; }
+.d-evpr .kpi p { font-size: 20px; font-weight: 800; color: var(--blue); }
+.d-evpr .kpi b { margin-top: 8px; font-size: 72px; font-weight: 800; letter-spacing: -0.04em; color: var(--ink); }
+.d-evpr .kpi span { margin-top: 6px; font-size: 18px; font-weight: 600; color: var(--sub); }
+.d-evpr .kpi.on { background: var(--blue); }
+.d-evpr .kpi.on p, .d-evpr .kpi.on b, .d-evpr .kpi.on span { color: #FFFFFF; }
+.d-evpr .bars { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px 28px; }
+.d-evpr .bars .r { display: grid; grid-template-columns: 330px 1fr 48px; align-items: center; gap: 16px; }
+.d-evpr .bars span { font-size: 18px; font-weight: 700; color: var(--ink); }
+.d-evpr .bars i { display: block; height: 12px; border-radius: 6px; background: #E4EBF7; }
+.d-evpr .bars i i { height: 100%; background: #9AA8BD; }
+.d-evpr .bars .hi i i { background: var(--blue); } .d-evpr .bars .hi span, .d-evpr .bars .hi b { color: var(--blue); }
+.d-evpr .bars .lo i i { background: var(--red); } .d-evpr .bars .lo span, .d-evpr .bars .lo b { color: var(--red); }
+.d-evpr .bars b { font-size: 19px; font-weight: 800; color: var(--ink); text-align: right; }
+.c-ai-rules2 { flex: none; margin-top: 20px; }
+.c-ai-rules2 .t { font-size: 20px; font-weight: 800; color: var(--blue); margin-bottom: 10px !important; }
+.c-ai-rules2 .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.c-ai-rules2 .c-card { background: #FFFFFF; box-shadow: var(--sh); border-radius: 16px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.c-ai-rules2 b { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.c-ai-rules2 span { flex: none; font-size: 16px; font-weight: 800; color: #FFFFFF; background: var(--blue); border-radius: 999px; padding: 6px 12px; }

@@ -1,7 +1,7 @@
 // 최종 발표 넘김 화면 3판. 비핸스 「AI를 활용한 B2B SaaS 서비스 디자인 시스템 구축 포트폴리오」 방식:
 // 파랑 영문 머리말, 검정 굵은 두 줄 제목, 회색 부제. 말로 설명하지 않고 화면과 말풍선, 그래프, 표, 카드로 보여 준다.
 // 밝은 회색 판(#F5F7FA) 안에 흰 카드를 놓고, 강조는 파랑 한 가지, 가장 나쁜 값과 멈춤 조건만 빨강.
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LINKS, PARTNERS, RESEARCH as VOICES, DELIVER as USED_BY } from './caseCopy3.js';
@@ -22,10 +22,12 @@ function useFit() {
   }, []);
   return f;
 }
+export const StageCtx = createContext('');
 export function V({ id, tone = 'light', bg, steps, children }) {
   const { k, w, h } = useFit();
+  const stage = useContext(StageCtx);
   return (
-    <section className={`b-sec c-sec t-${tone}`} id={id} data-steps={steps || undefined}>
+    <section className={`b-sec c-sec t-${tone}`} id={id} data-steps={steps || undefined} data-static={stage === 'Prototype' ? '' : undefined}>
       {bg ? <div className="b-bg" style={{ backgroundImage: `url(${bg})` }} aria-hidden="true" /> : null}
       <div className="b-canvas c-canvas" style={{ width: w, height: h, transform: `translate(-50%, -50%) scale(${k})` }}>
         {children}
@@ -33,16 +35,19 @@ export function V({ id, tone = 'light', bg, steps, children }) {
     </section>
   );
 }
-export const Title = ({ eye, children, sub, right }) => (
+export const Title = ({ eye, children, sub, right }) => {
+  const stage = useContext(StageCtx);
+  return (
   <header className="c-head b-in">
     <div>
-      {eye ? <p className="c-eye">{eye}</p> : null}
+      {eye ? <p className="c-eye">{stage ? <span className="c-stg">{stage}</span> : null}{eye}</p> : null}
       <h2 className="c-title">{children}</h2>
       {sub ? <p className="c-sub">{sub}</p> : null}
     </div>
     {right || null}
   </header>
-);
+  );
+};
 export const VHead = ({ eye, title, sub }) => <Title eye={eye} sub={sub}>{title}</Title>;
 const avatarOf = (who) => (/교수/.test(who) ? 'av-prof' : /사회복지|돌봄|요양/.test(who) ? 'av-social' : /소방/.test(who) ? 'av-fire' : /개발|SafetyNevi/.test(who) ? 'av-dev' : /기자|시민|협회/.test(who) ? 'av-elder' : 'av-official');
 export const Bubble = ({ who, children, av, c = '' }) => (
@@ -58,6 +63,7 @@ export function useV23Motion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const ctx = gsap.context(() => {
       gsap.utils.toArray('.b-sec').forEach((sec) => {
+        if (sec.hasAttribute('data-static')) return;
         const ins = sec.querySelectorAll('.b-in, .v-in');
         const bars = sec.querySelectorAll('.b-bar i, .c-hbar i');
         const words = sec.querySelectorAll('.b-ch-word');
@@ -541,6 +547,10 @@ export const AI = () => {
         <div className="c-card"><Badge>개인정보 전송</Badge><p>판독한 서류 26장에서 언어 모델로 넘어간 개인정보 문자열 <b className="c-hl">0건</b></p></div>
         <div className="c-card"><Badge>원문 대조</Badge><p>AI가 낸 근거 문구가 원문에 그대로 없으면 <b>등급을 비우고 담당자 확인</b>으로 넘깁니다.</p></div>
       </div>
+      <div className="c-ai-rules2 b-in">
+        <p className="t">애매하면 무거운 등급으로 계산하는 규칙</p>
+        <div className="row">{AI2.rules.map((r) => <div key={r.k} className="c-card"><b>{r.k}</b><span>{r.g}</span></div>)}</div>
+      </div>
     </V>
   );
 };
@@ -607,7 +617,7 @@ export const EvalPlan = () => (
     </ol>
   </V>
 );
-const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
+export const SCORES = [['업무에 쓸모 있음', 4.6], ['이동 불가 인원과 부족 차량 파악', 4.2], ['다음에 누를 곳 찾기', 3.6], ['글과 용어 이해', 4.6], ['현장 업무 순서와 맞음', 4.2], ['휴대폰 화면이 간단함', 4.4], ['AI 결과를 원문과 대조', 4.8], ['인원 수와 배정을 판단 자료로 씀', 4.6], ['다시 쓰고 싶음', 4.6], ['동료에게 소개할 생각', 4.6]];
 export const EvalResult = () => (
   <V id="v-eval-result" foot="04 Deliver  수행과 결과">
     <Title eye="Results" sub="한림대학교 교수와 동해시 공무원 5명이 참여했고 시간 안에 못 끝낸 과제는 없었습니다.">5명 모두 과제 4개를 <span className="c-hl">끝까지 마쳤습니다.</span></Title>

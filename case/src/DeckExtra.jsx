@@ -118,6 +118,7 @@ function revealAt(y, delay = 0) {
   document.querySelectorAll('.portfolio > section').forEach((s) => { const t = s.getBoundingClientRect().top + window.scrollY; if (Math.abs(t - y) < 12) sec = s; });
   if (!sec || sec === lastRevealed) return;
   lastRevealed = sec;
+  if (sec.hasAttribute('data-static')) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const head = sec.querySelectorAll('.c-head');
   const items = [];

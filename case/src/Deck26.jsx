@@ -1,6 +1,6 @@
 // 최종 발표 넘김 화면 4판(12. 19. 지적 반영). 머리말은 영문 UX 용어, 회색 판 없이 흰 바탕과 그림자, 반점과 날짜 없음.
 import { useState } from 'react';
-import { V, Title, Ic, Bubble } from './Deck25.jsx';
+import { V, Title, Ic, Bubble, SCORES } from './Deck25.jsx';
 import { RESEARCH as VOICES } from './caseCopy3.js';
 import { REAL } from './caseCopy4.js';
 import './deck26.css';
@@ -370,6 +370,9 @@ export const Manda = () => {
   return (
     <V id="v-mandala" steps={3}>
       <Title eye="Mandal-Art">만다라트</Title>
+      <ol className="d-mstrip b-in" data-noanim="">
+        {METHOD.map(([k, v], i) => <li key={k} className={`${i < 3 ? 'dv' : 'cv'}${i === 2 ? ' on' : ''}`}><em>{nn(i)}</em><b>{k}</b><span>{v}</span></li>)}
+      </ol>
       <div className="d-manda b-in">
         {MANDA.map(([c, cells], i) => {
           const g = [...cells.slice(0, 4), c, ...cells.slice(4)];
@@ -607,16 +610,36 @@ export const Impact = () => (
 // ───── Lessons Learned: 수업 방법을 현장에 써 보며 배운 점 ─────
 export const Lessons2 = () => (
   <V id="v-lessons">
-    <Title eye="Lessons Learned">수업에서 배운 방법을 동해 현장에 적용하며 배운 4가지</Title>
+    <Title eye="Lessons Learned">미리를 만들며 얻은 4가지</Title>
     <ol className="d-lessons b-in">
       {[
-        ['Say vs Do', '답변과 실제 기록의 비교', '담당자는 도우미 구조를 만들어 놨다고 답했지만 옥계 산불 당시에는 발로 뛰며 대피시켰다는 말이 함께 나왔습니다. 인터뷰 답변만으로 문제를 정하지 않고 실제 기록과 나란히 볼 때 숨은 문제가 드러난다는 점을 배웠습니다.'],
-        ['5 Whys & Reframing', '원인을 끝까지 물은 뒤의 문제 재정의', '처음에는 차와 사람이 모자란 문제로 봤지만 5번 물어보니 도와줄 사람과 차는 이미 정해져 있었습니다. 문제를 다시 쓰자 해결책도 차를 늘리는 방향에서 산불 전에 맺는 약속 4가지로 바뀌었습니다.'],
-        ['Service Blueprint', '화면 뒤 사람과 기관까지 그린 설계', '명부 확인부터 소방 인계까지 7단계를 청사진으로 그리자 화면에 보이지 않는 동 담당자와 교통 부서와 소방의 일이 드러났습니다. 좋은 화면보다 그 뒤에서 누가 언제 무엇을 하는지 정하는 일이 먼저라는 점을 배웠습니다.'],
-        ['Co-Creation & Usability Test', '같은 사람에게 다시 보여 주는 반복', '화면을 본 10곳의 의견으로 고친 뒤 같은 개발자와 교수와 담당자에게 다시 확인받았습니다. 사용성 평가에서는 AI 근거를 원문과 대조하는 문항이 4.8점으로 가장 높아 판단 근거를 보여 주는 설계가 신뢰를 만든다는 점을 배웠습니다.'],
+        ['Real Users', '실제 담당자가 쓰는 서비스까지 끌고 간 과제', '수업 과제로 시작했지만 자문과 검토 53곳을 거쳤고 동해시 공무원이 사용성 평가에 직접 참여했습니다. 실제로 쓸 사람의 업무 순서에 맞춰 고칠 때 화면이 달라진다는 점을 직접 겪었습니다.'],
+        ['Reframing', '기관 사이의 약속까지 설계한 서비스', '처음에는 차와 사람이 모자란 문제라고 봤지만 사람과 차는 이미 정해져 있었고 실제로 올지 확인하는 약속이 없었습니다. 그래서 화면보다 산불 전 약속 4가지를 먼저 설계했고 서비스 디자인이 관계를 설계하는 일이라는 점을 알게 됐습니다.'],
+        ['Responsible AI', 'AI가 결정하지 않게 만든 설계', 'AI는 서류와 소식을 읽고 근거 문구만 내며 계산과 확정은 규칙과 담당자가 맡도록 나눴습니다. 애매하면 무거운 등급으로 계산하게 해 실제보다 가볍게 판정한 사람이 두 시험 모두 0명이었습니다.'],
+        ['Validation', '수업 밖에서 다시 검증받은 결과', '같은 서비스로 629팀이 참가한 대회에서 서비스 개발 부문 특별상을 받았습니다. 개발자에게서 짧은 시간에 이렇게 많이 반영했다니 놀랍다는 말을 들으며 반복해서 고친 과정이 결과로 이어졌다는 점을 확인했습니다.'],
       ].map(([eye, k, v]) => (
         <li key={k} className="d-card"><em>{eye}</em><b>{k}</b><p>{v}</p></li>
       ))}
     </ol>
+  </V>
+);
+
+// ───── Evaluate: 사용성 평가 계획과 결과 ─────
+const EV_TASKS = [['doc', '서류 확인', '확정 뒤 명부에서 대상자 찾기'], ['car', '차량 배정', '훈련 발령 뒤 차량별 배정 찾기'], ['helper', '현장 보고', '탑승 또는 이송 보고 1회 이상'], ['firetruck', '소방 인계', '인수 기관과 대상자 칸 찾기']];
+export const EvalPR = () => (
+  <V id="v-eval">
+    <Title eye="Usability Test" sub="한림대학교 교수와 동해시 공무원 5명이 과제 문장만 듣고 혼자 진행했습니다. 한 과제가 4분을 넘기면 시간 초과로 기록했습니다.">처음 보는 5명이 핵심 과제 4개를 모두 끝까지 마쳤습니다.</Title>
+    <div className="d-evpr b-in">
+      <ol className="tasks">
+        {EV_TASKS.map(([ic, k, ok], i) => <li key={k} className="d-card"><Ic n={ic} c="s48" /><div><em>과제 {i + 1}</em><b>{k}</b><span>{ok}</span></div></li>)}
+      </ol>
+      <div className="res">
+        <div className="kpi d-card on"><p>과제 성공률</p><b>100%</b><span>5명 x 4과제 시간 초과 0건</span></div>
+        <div className="kpi d-card"><p>만족도 5점 만점</p><b>4.4점</b><span>10문항 평균</span></div>
+        <div className="bars d-card">
+          {SCORES.map(([k, v]) => <div key={k} className={`r${v === 4.8 ? ' hi' : v === 3.6 ? ' lo' : ''}`}><span>{k}</span><i><i style={{ width: `${(v / 5) * 100}%` }} /></i><b>{v.toFixed(1)}</b></div>)}
+        </div>
+      </div>
+    </div>
   </V>
 );

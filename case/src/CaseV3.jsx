@@ -1078,53 +1078,44 @@ function CaseDeck() {
       <D26.Topic />
       <D26.DD />
 
-      {/* 01 Empathize */}
-      <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" />
-      <D26.Fire />
-      <D26.NowSystem />
-      <D26.Research />
-      <D26.Voices />
-      <D26.SayDo />
-      <D26.MapV />
+      <D23.StageCtx.Provider value="Empathize">
+        <D26.Fire />
+        <D26.NowSystem />
+        <D26.Research />
+        <D26.SayDo />
+        <D26.MapV />
+      </D23.StageCtx.Provider>
 
-      {/* 02 Define */}
-      <D26.Chapter id="define" photo="/v3/real/fire22-mukho.webp" n="02" en="Define" />
-      <D26.Whys />
-      <D26.Real />
-      <D26.Hmw />
+      <D23.StageCtx.Provider value="Define">
+        <D26.Whys />
+        <D26.Real />
+        <D26.Hmw />
+      </D23.StageCtx.Provider>
 
-      {/* 03 Ideate */}
-      <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Ideate" />
-      <D26.Method />
-      <D26.Manda />
-      <D26.Converge />
-      <D26.Promise4 />
-      <D26.Blueprint />
-      <D26.Different />
+      <D23.StageCtx.Provider value="Ideate">
+        <D26.Manda />
+        <D26.Converge />
+        <D26.Promise4 />
+        <D26.Blueprint />
+      </D23.StageCtx.Provider>
 
-      {/* 04 Prototype */}
-      <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Prototype" />
-      <D23.AIBefore />
-      <D23.AINotes />
-      <D23.AIWhy />
-      <D23.AI />
-      <D23.AIRule />
-      <D26.Arch />
-      <D23.AICheck />
-      <D23.Demo />
-      {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
+      <D23.StageCtx.Provider value="Prototype">
+        <D23.AIBefore />
+        <D23.AIWhy />
+        <D23.AI />
+        <D26.Arch />
+        <D23.Demo />
+      </D23.StageCtx.Provider>
 
-      {/* 05 Evaluate */}
-      <D26.Chapter id="evaluate" photo="/v3/mock-hand.webp" n="05" en="Evaluate" />
-      <D23.EvalPlan />
-      <D23.EvalResult />
-      <D23.EvalAnalysis />
-      <D26.CoCreate />
-      <D26.VoiceToDesign />
-      <D26.Impact />
+      <D23.StageCtx.Provider value="Evaluate">
+        <D26.EvalPR />
+        <D23.EvalAnalysis />
+        <D23.AICheck />
+        <D26.CoCreate />
+        <D26.VoiceToDesign />
+        <D26.Impact />
+      </D23.StageCtx.Provider>
 
-      {/* 06 Lessons Learned */}
-      <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="06" en="Lessons Learned" />
       <D26.Lessons2 />
       <D26.Contributors />
       <D23.Award />
