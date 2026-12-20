@@ -238,3 +238,4 @@
 .g-conv .to { grid-row: 5; display: block; font-size: 32px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--blue); }
 .g-conv .cols { grid-template-rows: auto auto auto 180px auto; align-content: center; flex: 1; }
 .g-conv .ld { min-height: 0; margin: 36px 0; }
+.g-conv .cols { row-gap: 0; }
