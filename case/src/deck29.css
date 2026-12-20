@@ -505,3 +505,5 @@
 #v-saydo .f-saydo2 > span { grid-column: 2; }
 #v-saydo .f-saydo2 .h.do, #v-saydo .f-saydo2 .rw > :nth-child(3) { grid-column: 3; }
 #v-saydo .f-saydo2 .rw > .ln { grid-column: 2; width: auto; justify-self: stretch; margin: 0 73px 0 64px; }
+/* 12. 21. Say vs Do 선 길이는 원래 231px 그대로, Say 끝과 Do 사이 가운데(양쪽 같은 여백) */
+#v-saydo .f-saydo2 .rw > .ln { width: 231px; justify-self: start; margin: 0 0 0 calc((100% - 240px) / 2); }

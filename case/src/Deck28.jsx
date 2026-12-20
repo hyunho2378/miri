@@ -212,13 +212,13 @@ export const Voices = () => (
     <div className="f-voice b-in">
       <section className="big">
         <Ic n="av-official" c="s96" />
-        <p className="q"><K t="“만약에 [통장, 반장과] 연락이 안되면|더 이상 할 방도가 없죠.|[1대1 도우미] 구성은 되어있지만|그런 경우는 생각을 안 해봤어요”" /></p>
+        <p className="q"><K t="“만약에 통장, 반장과 연락이 안되면|더 이상 할 방도가 없죠.|1대1 도우미 구성은 되어있지만|그런 경우는 생각을 안 해봤어요”" /></p>
         <p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p>
       </section>
       <div className="side">
         <section>
           <Ic n="av-official" c="s64" />
-          <div><p className="q"><K t="“실제 사례는 없으나, 대피지원단 인원이|실제 상황 발생 시 상이할 것으로 판단됨.”" /></p><p className="who"><b>이주영</b>동해시청 안전과 주무관, 서면 답변</p></div>
+          <div><p className="q"><K t="“실제 사례는 없으나, 대피지원단 인원이|실제 상황 발생 시 상이할 것으로 판단됩니다.”" /></p><p className="who"><b>이주영</b>동해시청 안전과 주무관</p></div>
         </section>
         <section>
           <Ic n="av-official" c="s64" />
