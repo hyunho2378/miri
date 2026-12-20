@@ -495,3 +495,13 @@
 #v-cover .c-cv p.c-cv-t { grid-column: 1 / -1; margin-top: 44px !important; font-size: 42px; }
 #v-cover .c-cv-mock { padding-left: 150px; width: 92%; justify-self: end; }
 #v-cover .c-cv-mock .ph { width: 250px; bottom: -40px; }
+/* 12. 21. 9장 인용 4개 */
+#v-voices .f-voice .side { gap: 44px; justify-content: center; }
+#v-voices .f-voice .side .q { font-size: 28px; }
+/* 12. 21. Say vs Do: Do 위치(장 왼쪽에서 1156px) 고정, Say는 왼쪽 그리드 시작, 선은 Say 끝과 Do 사이 같은 여백 */
+#v-saydo .f-saydo2 { width: 1460px; max-width: 1460px; grid-template-columns: max-content minmax(0, 1fr) 400px; justify-content: start; column-gap: 0; }
+#v-saydo .f-saydo2 .rw { grid-column: 1 / -1; grid-template-columns: subgrid; }
+#v-saydo .f-saydo2 .h.say, #v-saydo .f-saydo2 .rw > :nth-child(1) { grid-column: 1; }
+#v-saydo .f-saydo2 > span { grid-column: 2; }
+#v-saydo .f-saydo2 .h.do, #v-saydo .f-saydo2 .rw > :nth-child(3) { grid-column: 3; }
+#v-saydo .f-saydo2 .rw > .ln { grid-column: 2; width: auto; justify-self: stretch; margin: 0 73px 0 64px; }
