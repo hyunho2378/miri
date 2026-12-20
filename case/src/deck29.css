@@ -591,3 +591,5 @@ img:has(+ .slv) { opacity: 0 !important; }
 .iphone .ip-scr .slv { background: #f2f2f7; }
 /* 12. 21. 39장 다시: 열 사이를 160px로 줄이고 세 열 전체를 가운데에 둠(오른쪽 끝에 붙이지 않음) */
 #v-scale .g-scale2 { grid-template-columns: 580px max-content max-content; justify-content: center; column-gap: 160px; }
+/* 12. 21. 39장: 열 간격 160px 그대로, 묶음을 왼쪽(제목 줄)에 맞춤 */
+#v-scale .g-scale2 { justify-content: start; }
