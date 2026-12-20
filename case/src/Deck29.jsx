@@ -132,11 +132,11 @@ export const AINotes = () => (
 // ───── AI 역할 ─────
 export const AIWhy = () => (
   <V id="v-ai-why">
-    <Title eye="AI Role">AI는 읽기만, 계산은 규칙이, 결정은 담당자가</Title>
+    <Title eye="AI Role">AI가 손글씨 서류와 음성 보고를 읽어 이송 등급 초안 작성</Title>
     <div className="g-why b-in">
       <figure className="shot"><img src="/v3/ai-intake2.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
       <div className="roles">
-        {[['AI', 'sparkle', '서류와 거동 변화 보고 읽기', '네이버 CLOVA로 손글씨 서류와|음성 보고를 읽고 등급 초안 작성'], ['규칙', 'shield', '부족분 계산과 배정', '몇 번을 계산해도 같은 답이 나와야 해서|AI 대신 정해 둔 계산식 사용'], ['사람', 'approve', '등급 확정과 발령', '책임이 따르는 결정이라|담당자가 직접 판단']].map(([t, ic, k, v], i) => (
+        {[['AI', 'sparkle', '서류와 거동 변화 보고 판독', '네이버 CLOVA로 손글씨 서류와 음성 보고를 읽고|이송 등급 초안과 근거 문장 제시'], ['규칙', 'shield', '부족분 계산과 배정', 'AI가 읽은 등급으로|모자란 차와 사람을 바로 다시 계산'], ['사람', 'approve', '등급 확정과 발령', 'AI가 찾은 근거 문장을|담당자가 원본과 맞춰 보고 확정']].map(([t, ic, k, v], i) => (
           <section key={t} className={i === 0 ? 'ai' : ''}>
             <Ic n={ic} c="s96" />
             <div><p className="tg">{t}</p><b>{k}</b><p><K t={v} /></p></div>

@@ -563,3 +563,6 @@
 #v-lessons .g-les2 .tg { font-size: 26px; }
 #v-lessons .g-les2 b { font-size: 46px; }
 #v-lessons .g-les2 li > .in > p.d { margin-top: 28px; font-size: 31px; line-height: 1.55; }
+/* 12. 21. 처음 가설: 선 길이 122px 고정, 관찰 글 끝과 가설 글 시작 사이 한가운데(양쪽 여백 같게). 가설 칸 위치는 그대로 */
+#v-situation .f-hypo { grid-template-columns: max-content 1fr calc(50% - 108px); column-gap: 0; }
+#v-situation .f-hypo .f-arw { justify-self: center; width: 122px !important; }
