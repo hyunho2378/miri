@@ -261,16 +261,19 @@ export const Service = () => (
 export const Different = () => (
   <V id="v-different">
     <Title eye="As-Is / To-Be">산불 발생 뒤의 확인을 평소 준비로 전환</Title>
-    <div className="f-diff b-in">
-      <section className="old">
-        <h3>기존 방식</h3>
-        {[['doc', '1대1 지정은 있지만 대피 기한 안에 옮길 수 있는지는 계산하지 않습니다.'], ['car', '발령이 난 뒤에야 차량을 찾습니다.'], ['firetruck', '옮기지 못할 주민을 발령 뒤에 알게 됩니다.']].map(([ic, t]) => <div key={t} className="r"><Ic n={ic} c="s72" /><p>{t}</p></div>)}
-      </section>
-      <Arrow len={96} />
-      <section className="new">
-        <h3>미리</h3>
-        {[['split', '평시에 모자란 차와 사람을 계산합니다.'], ['tong', '발령 때 추천 배정으로 도우미와 차를 정합니다.'], ['firetruck', '옮기지 못할 주민을 소방에 먼저 넘깁니다.']].map(([ic, t]) => <div key={t} className="r"><Ic n={ic} c="s72" /><p>{t}</p></div>)}
-      </section>
+    <div className="f-diff2 b-in">
+      <h3 className="o">기존 방식</h3><span /><h3 className="n">미리</h3>
+      {[
+        ['doc', '1대1 지정만 있고|대피 기한 안 이송 가능 여부 미계산', 'split', '평시에 모자란 차와 사람 계산'],
+        ['car', '발령 뒤에야 차량 수배', 'tong', '발령 때 추천 배정으로|도우미와 차 확정'],
+        ['firetruck', '옮기지 못할 주민을|발령 뒤에 파악', 'firetruck', '옮기지 못할 주민을|소방에 먼저 인계'],
+      ].map(([ia, ta, ib, tb]) => (
+        <div key={ta} className="rw">
+          <div className="c o"><Ic n={ia} c="s72" /><p><K t={ta} /></p></div>
+          <span className="ln" aria-hidden="true" />
+          <div className="c n"><Ic n={ib} c="s72" /><p><K t={tb} /></p></div>
+        </div>
+      ))}
     </div>
   </V>
 );

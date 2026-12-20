@@ -64,7 +64,8 @@ export const Converge = () => (
             <em className="tg">{c}</em>
             <b className="idea"><K t={idea} /></b>
             <p className="why"><K t={why} /></p>
-            <span className="ld"><i>대체</i></span>
+            <span className="ld" />
+            <p className="tl">대체 방법</p>
             <b className="to"><K t={to} /></b>
           </section>
         ))}
@@ -76,12 +77,12 @@ export const Converge = () => (
 // ───── 사전 약속 4가지 ─────
 export const Promise4 = () => (
   <V id="v-promise">
-    <Title eye="Solution">산불 전에 맺어 두는 사전 약속 4가지</Title>
+    <Title eye="Solution">산불 발생 전 맺는 사전 약속 4가지</Title>
     <div className="g-prom b-in">
       {[
         ['도우미', '도우미 사전 동의와 발령 시 수락 확인', '지정된 도우미의 출동 여부를 산불 발생 뒤에 확인했습니다.', 'helper'],
         ['차량', '택시 운송조합과 승용차 사전 협약', '교통 부서가 재난 발생 뒤에 요청해 도착 대수가 불확실했습니다.', 'taxi'],
-        ['몸 상태', '돌봄 인력 현장 소식과 동 담당자 승인', '요양보호사와 생활지원사가 아는 변화가 명부에 반영되지 않았습니다.', 'pulse'],
+        ['몸 상태', '돌봄 인력 거동 변화 보고와 동 담당자 승인', '요양보호사와 생활지원사가 아는 변화가 명부에 반영되지 않았습니다.', 'pulse'],
         ['소방', '이송이 어려운 주민 위치의 소방 사전 인계', '옮기지 못한 주민을 발령 뒤에야 소방에 전달했습니다.', 'firetruck'],
       ].map(([k, to, as, ic], i) => (
         <section key={k}>
@@ -99,33 +100,33 @@ export const Promise4 = () => (
 
 // ───── AI 전과 후 ─────
 const BA = [
-  ['요양보호사가 상태 변화를 담당자에게 전화로 알립니다.', '요양보호사와 생활지원사가 글이나 음성으로 소식을 보냅니다.'],
-  ['담당자가 서류와 통화 내용을 1건씩 읽고 명부에 옮겨 적습니다.', 'AI가 소식을 받아 적고 바뀐 이송 등급과 근거 문구를 찾습니다.'],
-  ['명단 보충은 1년에 1번 문서가 내려올 때 합니다.', '담당자는 원문과 대조한 뒤 반영 단추만 누릅니다.'],
+  ['요양보호사의 전화로 상태 변화 전달', '요양보호사와 생활지원사의 글이나 음성 보고'],
+  ['담당자가 서류와 통화 내용을 1건씩 명부에 수기 입력', 'AI가 보고를 받아 적고 바뀐 이송 등급과 근거 문구 추출'],
+  ['1년에 1번 문서가 내려올 때만 명단 보충', '담당자가 원문과 대조한 뒤 반영 단추 클릭'],
 ];
 export const AIBefore = () => (
   <V id="v-ai-ba">
     <Title eye="Before & After">몸 상태가 바뀌어도 명부는 1년에 1번만 고쳐졌습니다.</Title>
     <div className="g-ba b-in">
-      <div className="hd"><span /><p>Before<span>AI 없이 손으로 옮겨 적던 방식</span></p><span /><p className="af">After<span>소식이 올 때마다 AI가 읽는 방식</span></p></div>
+      <div className="hd"><span /><p>Before<span>AI 없이 손으로 옮겨 적던 방식</span></p><span /><p className="af">After<span>보고가 올 때마다 AI가 읽는 방식</span></p></div>
       {BA.map(([a, b], i) => (
-        <div key={a} className={`row${i === 1 ? ' ai' : ''}`}><em>{nn(i)}</em><p>{a}</p><Arrow len={64} /><p className="b">{i === 1 ? <><span className="ai-tag"><Ic n="sparkle" c="s40" />AI</span>{b}</> : b}</p></div>
+        <div key={a} className={`row${i === 1 ? ' ai' : ''}`}><em>{nn(i)}</em><p>{a}</p><Arrow len={64} /><p className="b">{b}</p></div>
       ))}
-      <div className="row res"><em>결과</em><p className="bad"><K t="상태가 나빠진 분이 “보행 가능”으로 남아|부족한 차를 미리 알 수 없었습니다." /></p><Arrow len={64} /><p className="good"><K t="반영을 누르면 마을별 부족분을|그 자리에서 다시 계산합니다." /></p></div>
+      <div className="row res"><em>결과</em><p className="bad"><K t="상태가 나빠진 분이 “보행 가능”으로 남아|부족한 차 사전 파악 불가" /></p><Arrow len={64} /><p className="good"><K t="반영 단추를 누르면|마을별 부족분 즉시 재계산" /></p></div>
     </div>
   </V>
 );
 
-// ───── AI 기능: 현장 소식 ─────
+// ───── AI 기능: 거동 변화 보고 ─────
 export const AINotes = () => (
   <V id="v-ai-notes">
-    <Title eye="AI Feature">요양보호사가 보낸 소식으로 명부의 이송 등급이 바뀝니다.</Title>
+    <Title eye="AI Feature">요양보호사가 보낸 보고로 명부의 이송 등급이 바뀝니다.</Title>
     <div className="g-notes b-in">
-      <figure className="shot"><img src="/v3/notes-ai.jpg" alt="현장 소식 화면: 소식 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>현장 소식 화면의 AI 변경 후보</figcaption></figure>
+      <figure className="shot"><img src="/v3/notes-ai.jpg" alt="거동 변화 보고 화면: 보고 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>거동 변화 보고 화면의 AI 변경 후보</figcaption></figure>
       <ol>
-        <li><p className="tg">01 받은 소식</p><p className="q"><K t="“지난주 화장실에서 넘어지신 뒤로는|혼자 서지 못하세요.|이제 휠체어를 타고 이동하시고”" /></p><cite>요양보호사</cite></li>
-        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />02 AI 변경 후보</p><p><K t="부축에서 휠체어로 등급을 올리고|근거 문구가 소식 원문에 있는지 확인합니다." /></p></li>
-        <li><p className="tg">03 담당자 반영</p><p><K t="등급을 낮추는 소식은 일치도를 1단계 내려|담당자가 반드시 직접 확인합니다." /></p></li>
+        <li><p className="tg">01 받은 보고</p><p className="q"><K t="“지난주 화장실에서 넘어지신 뒤로는|혼자 서지 못하세요.|이제 휠체어를 타고 이동하시고”" /></p><cite>요양보호사</cite></li>
+        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />02 AI 변경 후보</p><p><K t="부축에서 휠체어로 등급을 올리고|근거 문구가 보고 원문에 있는지 확인합니다." /></p></li>
+        <li><p className="tg">03 담당자 반영</p><p><K t="등급을 낮추는 보고는 일치도를 1단계 내려|담당자가 반드시 직접 확인합니다." /></p></li>
       </ol>
     </div>
   </V>
@@ -134,14 +135,14 @@ export const AINotes = () => (
 // ───── AI 역할 ─────
 export const AIWhy = () => (
   <V id="v-ai-why">
-    <Title eye="AI Role">AI는 서류와 소식을 읽고 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
+    <Title eye="AI Role">AI는 서류와 보고를 읽고 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
     <div className="g-why b-in">
       <figure className="shot"><img src="/v3/ai-intake.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
       <div className="roles">
-        {[['AI', 'sparkle', '서류와 현장 소식 읽기', 'CLOVA OCR과 CLOVA Speech와 HyperCLOVA X가 서식이 제각각인 서류와 음성 소식을 읽어 이송 등급 초안을 냅니다.'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 나와야 하므로 AI에 맡기지 않습니다.'], ['사람', 'approve', '등급 확정과 발령', '책임을 지고 결정하는 일은 담당자가 합니다.']].map(([t, ic, k, v], i) => (
+        {[['AI', 'sparkle', '서류와 거동 변화 보고 읽기', 'CLOVA OCR과 CLOVA Speech|HyperCLOVA X로 서류와 음성 보고 판독|이송 등급 초안 작성'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 필요한 일이라|AI 대신 규칙으로 계산'], ['사람', 'approve', '등급 확정과 발령', '책임지고 결정하는 일은|담당자가 직접 판단']].map(([t, ic, k, v], i) => (
           <section key={t} className={i === 0 ? 'ai' : ''}>
             <Ic n={ic} c="s96" />
-            <div><p className="tg">{t}</p><b>{k}</b><p>{v}</p></div>
+            <div><p className="tg">{t}</p><b>{k}</b><p><K t={v} /></p></div>
           </section>
         ))}
       </div>
@@ -321,7 +322,7 @@ export const Lessons2 = () => (
       {[
         ['Real Users', '실제 담당자가 쓰는 서비스까지 끌고 간 과제', '수업 과제로 시작했지만 자문과 검토 53곳을 거쳤고 동해시 공무원이 사용성 평가에 직접 참여했습니다. 실제로 쓸 사람의 업무 순서에 맞춰 고칠 때 화면이 달라진다는 점을 직접 겪었습니다.'],
         ['Reframing', '기관 사이의 약속까지 설계한 서비스', '처음에는 차와 사람이 모자란 문제라고 봤지만 사람과 차는 이미 정해져 있었고 실제로 올지 확인하는 약속이 없었습니다. 그래서 화면보다 산불 전 약속 4가지를 먼저 설계했습니다.'],
-        ['Responsible AI', 'AI가 결정하지 않게 만든 설계', 'AI는 서류와 소식을 읽고 근거 문구만 내며 계산과 확정은 규칙과 담당자가 맡도록 나눴습니다. 애매하면 무거운 등급으로 계산하게 해 실제보다 가볍게 판정한 사람이 두 시험 모두 0명이었습니다.'],
+        ['Responsible AI', 'AI가 결정하지 않게 만든 설계', 'AI는 서류와 보고를 읽고 근거 문구만 내며 계산과 확정은 규칙과 담당자가 맡도록 나눴습니다. 애매하면 무거운 등급으로 계산하게 해 실제보다 가볍게 판정한 사람이 두 시험 모두 0명이었습니다.'],
         ['Validation', '수업 밖에서 다시 검증받은 결과', '같은 서비스로 629팀이 참가한 대회에서 서비스 개발 부문 특별상을 받았습니다. 반복해서 고친 과정이 결과로 이어졌다는 점을 확인했습니다.'],
       ].map(([eye, k, v]) => (
         <li key={k}><div><p className="tg">{eye}</p><b>{k}</b></div><p>{v}</p></li>

@@ -764,3 +764,10 @@ html.deck .portfolio > section.con-scr { height: 100vh; min-height: 0; padding-t
 .d-manda.used .d-md .g span.ok { box-shadow: 0 0 0 3px var(--blue), var(--sh); color: var(--blue); }
 .d-manda.used .d-md .g span.drop { flex-direction: column; gap: 8px; color: #A0A4AB; box-shadow: var(--sh); }
 .d-manda.used .d-md .g span.drop small { display: block; font-size: 16px; font-weight: 800; color: var(--red); }
+
+/* 청사진: 제목과 간격, AI 칸 파랑 강조 */
+.d-bp { margin-top: 44px; }
+.bp-row .cell { height: 84px; }
+.bp-row .cell.ai { box-shadow: var(--sh), inset 0 0 0 3px var(--blue); }
+.bp-row .cell.ai span { color: var(--blue); font-weight: 800; }
+.bp-row .cell { height: 80px; }

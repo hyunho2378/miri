@@ -239,3 +239,26 @@
 .g-conv .cols { grid-template-rows: auto auto auto 180px auto; align-content: center; flex: 1; }
 .g-conv .ld { min-height: 0; margin: 36px 0; }
 .g-conv .cols { row-gap: 0; }
+
+/* 수렴 v3: 칩 없이 크게, 위에서 아래로 가운데 흐름 */
+.g-conv .crit { font-size: 26px; }
+.g-conv .cols { grid-template-rows: auto auto auto 170px auto auto; }
+.g-conv .tg { font-size: 24px; }
+.g-conv .idea { font-size: 38px; line-height: 1.35; }
+.g-conv .why { margin-top: 18px; font-size: 25px; }
+.g-conv .ld { margin: 32px 0 20px; }
+.g-conv .tl { grid-row: 5; margin-top: 18px; font-size: 22px; font-weight: 800; color: var(--blue); }
+.g-conv .to { grid-row: 6; margin-top: 8px; font-size: 38px; line-height: 1.35; }
+
+/* 비포 애프터: 줄 간격 고정, 가운데 모음, AI 줄은 문장 전체를 파란 테두리 상자로 */
+.g-ba { justify-content: center; gap: 0; }
+.g-ba .hd { padding-bottom: 28px; border-bottom: 2px solid #E6E8EB; }
+.g-ba .row { flex: none; min-height: 150px; border-bottom: 1px solid #E6E8EB; }
+.g-ba .row.res { border-bottom: 0; }
+.g-ba .row p { font-size: 28px; }
+.g-ba .row.ai p.b { padding: 20px 28px; border: 3px solid var(--blue); border-radius: 18px; }
+.g-conv { justify-content: center; }
+.g-conv .cols { flex: none; margin-top: 56px; grid-template-rows: auto auto auto 220px auto auto; }
+.g-conv .idea, .g-conv .to { font-size: 40px; }
+.c-title .c-hl { font-style: normal; color: var(--blue); }
+.g-why section p .kc { display: block; }

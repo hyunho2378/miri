@@ -261,7 +261,7 @@ export const Arch = () => (
         <NODE ic="av-official" k="시와 동 담당자" s="컴퓨터 화면" />
         <NODE ic="av-social" k="현장 담당자" s="휴대폰 화면" />
         <NODE ic="helper" k="대피 도우미" s="문자로 받은 서명 링크" />
-        <NODE ic="av-care" k="돌봄 인력" s="글과 음성 소식" />
+        <NODE ic="av-care" k="돌봄 인력" s="글과 음성 보고" />
       </div>
       <GA len={96} label="https" />
       <div className="vpc">

@@ -291,3 +291,22 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-arw.u i { top: 0; left: 0; }
 .f-arw.d i { bottom: 0; top: auto; left: 0; }
 .f-method .fs .f-arw { margin-top: 54px; }
+
+/* As-Is To-Be: 줄마다 원선 연결 */
+.f-diff2 { display: grid; grid-template-columns: 1fr 200px 1fr; align-content: center; row-gap: 0; }
+.f-diff2 h3 { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 36px; }
+.f-diff2 h3.o { color: var(--sub); } .f-diff2 h3.n { color: var(--blue); }
+.f-diff2 .rw { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 200px 1fr; align-items: center; min-height: 170px; border-top: 1px solid #E6E8EB; }
+.f-diff2 .c { display: flex; align-items: center; gap: 28px; }
+.f-diff2 .c p { font-size: 30px; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
+.f-diff2 .c.o p { font-weight: 500; } .f-diff2 .c.n p { font-weight: 800; }
+.f-diff2 .ln { position: relative; height: 2px; margin: 0 32px 0 24px; background: var(--blue); }
+.f-diff2 .ln::before, .f-diff2 .ln::after { content: ''; position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); transform: translateY(-50%); }
+.f-diff2 .ln::before { left: -6px; } .f-diff2 .ln::after { right: -6px; }
+
+/* 서비스 한눈에: 세 단계의 머리, 설명, 아이콘 줄 높이 통일 */
+.f-svc section { display: grid; grid-template-rows: 80px 130px auto; align-content: center; gap: 24px; }
+.f-svc .ds { align-self: start; }
+.f-svc .fs .f-arw { align-self: center; }
+.f-diff2 { flex: 1; min-height: 0; margin-top: 48px; }
+.f-diff2 .rw { min-height: 190px; }
