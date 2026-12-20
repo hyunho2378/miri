@@ -283,3 +283,13 @@
 .g-ba .row .f-arw { width: 96px !important; justify-self: center; }
 .g-conv .ld { width: 4px; border-radius: 2px; background: linear-gradient(180deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
 .g-conv .ld::after { width: 18px; height: 18px; bottom: -9px; }
+
+/* 사전 약속: 기존 줄 없이 흰 카드 2x2, 카드 안 세로 가운데 */
+.g-prom { column-gap: 40px; row-gap: 40px; align-content: center; grid-template-rows: 260px 260px; }
+.g-prom section { padding: 0 56px; border-radius: 24px; background: #fff; box-shadow: 0 8px 32px rgba(17, 18, 20, 0.10); gap: 44px; }
+.g-prom b { margin: 12px 0 0; font-size: 38px; }
+.g-prom b .kc { display: block; }
+.g-conv .cols { grid-template-rows: auto auto auto 180px auto; }
+.g-conv .to { grid-row: 5; margin-top: 28px; align-self: center; }
+.g-prom section { box-shadow: none; border: 2px solid var(--blue); }
+.g-ba .hd, .g-ba .row { border: 0; }

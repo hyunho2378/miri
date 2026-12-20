@@ -138,17 +138,17 @@ export const Voices = () => (
     <div className="f-voice b-in">
       <section className="big">
         <Ic n="av-official" c="s96" />
-        <p className="q">“만약에 연락이 안되면 더 이상 할 방도가 없죠”</p>
-        <p className="who"><b>김정훈</b>동 행정복지센터 재난 담당</p>
+        <p className="q"><K t="“근데 이제 만약에 연락이 안되면|더 이상 할 방도가 없죠”" /></p>
+        <p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p>
       </section>
       <div className="side">
         <section>
           <Ic n="av-official" c="s64" />
-          <div><p className="q"><K t="“체계는 갖춰 두었지만|지정된 사람이 오지 않는 경우는|대비하지 못했습니다.”" /></p><p className="who"><b>김정훈</b>동 행정복지센터 재난 담당</p></div>
+          <div><p className="q"><K t="“구성은 되어있지만|그런 경우는 생각을 안 해봤어요”" /></p><p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p></div>
         </section>
         <section>
           <Ic n="av-social" c="s64" />
-          <div><p className="q"><K t="“누워서 이동하는 분이 있으면|차 한 대에 한 명만 탈 수 있습니다.”" /></p><p className="who"><b>이수진</b>주간보호센터 사회복지사</p></div>
+          <div><p className="q"><K t="“그 집에 와상 환자 있다.|그럼 차량에 한 명밖에 탈 수 없어요.”" /></p><p className="who">동해시노인종합복지관 사회복지사</p></div>
         </section>
       </div>
     </div>
@@ -156,20 +156,28 @@ export const Voices = () => (
 );
 
 // ───── 말과 행동 ─────
+// 양쪽 칸 모두 같은 순서: 사실(개조식), 맥락(굵게), 원문(작게, 녹취에서 이어진 구간만), 출처
+const SAYDO = [
+  [['평소 1대1 대피 도우미 지정', '통장과 반장과 동네 활동가를|거동 불편 주민 도우미로 지정', '', '망상동 배종수 주무관'],
+   ['산불 당일 담당 공무원이 직접 대피', '연락과 지휘 담당 공무원이|집집마다 뛰어다니며 대피', '', '망상동 배종수 주무관, 2022년 옥계 산불'],],
+  [['시 차원의 1대1 매칭 계획', '통반장과 자율방재단 인력을|거동불편자와 1대1로 연결', '', '동해시청 안전과 이주영 주무관'],
+   ['1대1 매칭 실제 운용 사례 없음', '지정한 사람이 산불 당일|실제로 올지 시도 장담 불가', '', '동해시청 안전과 이주영 주무관']],
+  [['명단이 바뀌면 보충', '시 문서가 내려오면|바뀐 명단 보충', '', '망상동 배종수 주무관'],
+   ['명부 수정은 1년에 1번', '몸이 나빠진 어르신도|혼자 걷는 사람으로 기록', '', '파주소방서 소방관']],
+];
+const SDCell = ({ c, d }) => (
+  <div className={c}><em>{d[0]}</em><p className="ctx"><K t={d[1]} /></p>{d[2] ? <p className="qt">{d[2]}</p> : null}<cite>{d[3]}</cite></div>
+);
 export const SayDo = () => (
   <V id="v-saydo">
     <Title eye="Say vs Do">도와줄 사람을 지정해 두었지만 실제로 올 수 있는지는 확인하지 않았습니다.</Title>
-    <div className="f-saydo b-in">
-      <div className="hd"><p>Say<span>담당자 답변</span></p><p className="do">Do<span>실제 기록</span></p></div>
-      {[
-        ['지정을 해서 그분들 대피하게끔 (중략) 구조를 만들어 놨어요', '망상동 배종수 주무관', '산불 당일 담당 공무원이 직접 대피', '막 발로 뛰면서 대피 먼저 시켰으니까', '연락과 지휘를 맡는 동 재난 담당자가|체계 없이 집집마다 뛰어다니며 대피시킴', '망상동 배종수 주무관, 2022년 옥계 산불'],
-        ['통반장과 자율방재단 인력의 거동불편자 1대1 매칭', '동해시청 안전과', '1대1 매칭 실제 운용 사례 없음', '실제 상황 발생 시 상이할 것으로 판단됨', '지정한 사람이 산불 당일 실제로 올지|시도 장담하지 못하는 상태', '동해시청 안전과 서면 답변'],
-        ['명단이 바뀌면 (중략) 보충을 하라고 문서가 내려오니까', '망상동 배종수 주무관', '명부 수정은 1년에 1번', '이사 간 사람과 “보행 가능”으로 남은 어르신이 그대로인 명부', '그 사이 몸이 나빠진 어르신도|명부에는 혼자 걸을 수 있는 사람으로 남음', '파주소방서 소방관'],
-      ].map(([a, aw, gap, b, ctx, bw], i) => (
-        <div key={a} className="row">
-          <div className="say"><p>“{a}”</p><cite>{aw}</cite></div>
-          <Arrow len={72} />
-          <div className="do"><em>{gap}</em><p>{i < 2 ? `“${b}”` : b}</p><p className="ctx"><K t={ctx} /></p><cite>{bw}</cite></div>
+    <div className="f-saydo2 b-in">
+      <p className="h say">Say<span>담당자 답변</span></p><span /><p className="h do">Do<span>실제 기록</span></p>
+      {SAYDO.map(([a, b]) => (
+        <div key={a[0]} className="rw">
+          <SDCell c="say" d={a} />
+          <span className="ln" aria-hidden="true" />
+          <SDCell c="do" d={b} />
         </div>
       ))}
     </div>
@@ -224,10 +232,10 @@ export const Method = () => (
     <Title eye="Ideation Process">HMW에서 사전 약속 4가지까지의 발산과 수렴</Title>
     <div className="f-method b-in" data-noanim="">
       {METHOD.map(([ic, k, s], i) => (
-        <div key={k} className="fs">
-          {i ? <Arrow len={40} /> : null}
-          <section><Ic n={ic} c="s96" /><b>{k}</b><p><K t={s} /></p></section>
-        </div>
+        <section key={k}>
+          {i ? <span className="mln" aria-hidden="true" /> : null}
+          <Ic n={ic} c="s96" /><b>{k}</b><p><K t={s} /></p>
+        </section>
       ))}
     </div>
   </V>

@@ -330,3 +330,40 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-saydo .do .ctx { margin-top: 10px; font-size: 22px; font-weight: 500; line-height: 1.55; color: var(--ink); }
 .f-saydo .do .ctx .kc { display: block; }
 .f-saydo cite, .f-saydo .hd span { color: var(--ink); }
+
+/* Say vs Do: Do 칸은 맥락을 굵게, 원문은 보통 굵기로 작게 */
+.f-saydo .do .ctx { margin-top: 4px; font-size: 26px; font-weight: 700; line-height: 1.5; }
+.f-saydo .do .qt { margin-top: 10px; font-size: 20px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+
+/* 발상 과정: 7칸 같은 너비, 왼쪽 여백부터 시작, 원선은 칸 사이 아이콘 높이 가운데 */
+.f-method { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 48px; align-items: start; align-content: center; }
+.f-method section { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.f-method section p .kc { display: block; white-space: nowrap; }
+.f-method .mln { position: absolute; top: 51px; left: -40px; width: 32px; height: 18px; }
+.f-method .mln::before { content: ''; position: absolute; left: 0; right: 9px; top: 7px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
+.f-method .mln::after { content: ''; position: absolute; right: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); }
+
+/* Say vs Do v2: 양쪽 같은 구조, 줄마다 원선 */
+.f-saydo2 { flex: 1; min-height: 0; margin-top: 64px; display: grid; grid-template-columns: 1fr 160px 1fr; grid-template-rows: auto repeat(3, 1fr); column-gap: 0; }
+.f-saydo2 .h { font-size: 34px; font-weight: 800; display: flex; align-items: baseline; gap: 14px; padding-bottom: 20px; border-bottom: 2px solid #E6E8EB; }
+.f-saydo2 .h.say { color: var(--blue); grid-column: 1; } .f-saydo2 .h.do { color: var(--red); grid-column: 3; }
+.f-saydo2 > span { border-bottom: 2px solid #E6E8EB; }
+.f-saydo2 .h span { font-size: 21px; font-weight: 600; color: var(--ink); }
+.f-saydo2 .rw { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 160px 1fr; align-items: center; border-bottom: 1px solid #E6E8EB; }
+.f-saydo2 .rw:last-child { border-bottom: 0; }
+.f-saydo2 em { display: block; font-style: normal; font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+.f-saydo2 .say em { color: var(--blue); } .f-saydo2 .do em { color: var(--red); }
+.f-saydo2 .ctx { font-size: 26px; font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
+.f-saydo2 .ctx .kc { display: block; }
+.f-saydo2 .qt { margin-top: 8px; font-size: 19px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+.f-saydo2 cite { display: block; margin-top: 6px; font-style: normal; font-size: 17px; font-weight: 500; color: var(--ink); }
+.f-saydo2 .ln { position: relative; height: 4px; margin: 0 40px 0 24px; border-radius: 2px; background: linear-gradient(90deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
+.f-saydo2 .ln::after { content: ''; position: absolute; right: -9px; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); transform: translateY(-50%); }
+.f-saydo2 .ctx { font-size: 28px; } .f-saydo2 em { font-size: 22px; } .f-saydo2 cite { font-size: 18px; margin-top: 10px; }
+
+/* 인터뷰 장: 구절 단위 줄바꿈 */
+.f-voice .q .kc { display: block; }
+.f-voice .who { color: var(--ink); }
+/* 구분선 제거, 원선은 두 칸 사이 가운데 */
+.f-saydo2 .h, .f-saydo2 > span, .f-saydo2 .rw, .f-diff2 .rw { border: 0; }
+.f-saydo2 .ln { margin: 0 40px; }
