@@ -405,7 +405,7 @@ export const EvalAnalysis = () => {
           {sorted.map(([k, v]) => <div key={k} className={`li${v === 4.8 ? ' hi' : v === 3.6 ? ' lo' : ''}`}><span>{k}</span><b>{v.toFixed(1)}점</b></div>)}
         </div>
         <section className="hi">
-          <figure><img src="/v3/ai-evidence.jpg" alt="AI가 읽은 근거 문구와 서류 원문 대조 화면" /><figcaption>AI가 읽은 근거 문구와 서류 원문</figcaption></figure>
+          <figure><img src="/v3/ai-evidence2.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 결과 대조" /><figcaption>AI가 읽은 근거 문구와 서류 원문</figcaption></figure>
           <div className="tx">
             <p className="tg">가장 높은 문항 4.8점</p>
             <b>AI가 읽은 결과를 서류 원문과 맞대어 확인할 수 있었다</b>
@@ -413,7 +413,7 @@ export const EvalAnalysis = () => {
           </div>
         </section>
         <section className="lo">
-          <figure><img src="/v3/scr-07-guide.jpg" alt="발령 운영 화면의 단계 안내와 화면 안내 단추" /><figcaption>발령 운영 화면의 단계 안내</figcaption></figure>
+          <figure><img src="/v3/guide-panel.jpg" alt="화면 안내 패널: 이 화면에서 하는 일과 다음에 갈 곳" /><figcaption>화면 안내의 다음에 갈 곳</figcaption></figure>
           <div className="tx">
             <p className="tg">가장 낮은 문항 3.6점</p>
             <b>처음 보는 화면에서 다음에 누를 곳을 찾을 수 있었다</b>

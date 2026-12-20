@@ -222,7 +222,7 @@ export const DS = {
 
 export const CONSOLE = {
   badge: 'Web Console',
-  title: ['현황판 맨 위에서 지금 차로', '옮기지 못하는 291명을 먼저 봅니다.'],
+  title: ['현황판 맨 위에서 차로', '옮기지 못하는 291명을 먼저 봅니다.'],
   sub: ['시와 동 재난 담당자가 매일 여는 현황판입니다.'],
   screens: [
     { id: '01', route: '/console', name: '현황판', cap: '오늘 옮기지 못하는 사람과 처리할 일' },
@@ -453,7 +453,7 @@ const P = '[data-tour="dispatch-primary"]';
 export const SCREENS = [
   {
     id: 'dash', route: '/console', poster: '/v3/scr-01.webp', name: '현황판', en: 'Dashboard',
-    title: ['현황판 맨 위에서 지금 차로', '옮기지 못하는 291명을 먼저 봅니다.'],
+    title: ['현황판 맨 위에서 차로', '옮기지 못하는 291명을 먼저 봅니다.'],
     steps: [
       { say: '기준 배정으로 옮기지 못하는 291명이 맨 위 결론 줄에 뜹니다.', t: { text: '기한 초과 우려', find: 'span, p, div, strong' }, zoom: 1.6, do: 'point', ms: 2200 },
       { say: '대피 대상 848명이 배정과 협약을 거쳐 몇 명으로 줄어드는지 차례로 보입니다.', t: { text: '대피 대상 인원', find: 'p' }, zoom: 1.45, do: 'point', ms: 2200 },

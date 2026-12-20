@@ -117,7 +117,7 @@ export const AINotes = () => (
   <V id="v-ai-notes">
     <Title eye="AI Feature">요양보호사가 보낸 소식으로 명부의 이송 등급이 바뀝니다.</Title>
     <div className="g-notes b-in">
-      <figure className="shot"><img src="/v3/scr-notes.jpg" alt="미리 현장 소식 화면과 AI 변경 후보" /><figcaption>미리 현장 소식 화면</figcaption></figure>
+      <figure className="shot"><img src="/v3/notes-ai.jpg" alt="현장 소식 화면: 소식 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>현장 소식 화면의 AI 변경 후보</figcaption></figure>
       <ol>
         <li><p className="tg">01 받은 소식</p><p className="q"><K t="“지난주 화장실에서 넘어지신 뒤로는|혼자 서지 못하세요.|이제 휠체어를 타고 이동하시고”" /></p><cite>요양보호사</cite></li>
         <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />02 AI 변경 후보</p><p><K t="부축에서 휠체어로 등급을 올리고|근거 문구가 소식 원문에 있는지 확인합니다." /></p></li>
@@ -132,7 +132,7 @@ export const AIWhy = () => (
   <V id="v-ai-why">
     <Title eye="AI Role">AI는 서류와 소식을 읽고 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
     <div className="g-why b-in">
-      <figure className="shot"><img src="/v3/docs/doc-e.webp" alt="재난취약자 명부 출력물" /><figcaption>서식이 제각각인 명부와 서류</figcaption></figure>
+      <figure className="shot"><img src="/v3/ai-tour.jpg" alt="서류 읽기 화면의 화면 투어: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면 투어 3단계</figcaption></figure>
       <div className="roles">
         {[['AI', 'sparkle', '서류와 현장 소식 읽기', 'CLOVA OCR과 CLOVA Speech와 HyperCLOVA X가 서식이 제각각인 서류와 음성 소식을 읽어 이송 등급 초안을 냅니다.'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 나와야 하므로 AI에 맡기지 않습니다.'], ['사람', 'approve', '등급 확정과 발령', '책임을 지고 결정하는 일은 담당자가 합니다.']].map(([t, ic, k, v], i) => (
           <section key={t} className={i === 0 ? 'ai' : ''}>

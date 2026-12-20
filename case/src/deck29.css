@@ -190,3 +190,11 @@
 
 .g-pipe .facts, .g-res .facts { margin: 0; }
 .g-imp { justify-content: space-around; }
+
+.g-why { grid-template-columns: 1fr 620px; gap: 80px; }
+.g-why .shot img { object-position: left top; }
+.g-notes { grid-template-columns: 1fr 560px; }
+.g-notes .shot img { object-fit: cover; object-position: left top; }
+.f-ana .hi figure img { object-fit: cover; object-position: left top; }
+.f-ana .lo figure img { object-fit: cover; object-position: center top; }
+.f-ana .lo figure img { object-position: right top; }
