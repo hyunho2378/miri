@@ -34,8 +34,8 @@ export const Hmw = () => (
         <Ic n="av-official" c="s120" />
         <div>
           <p className="tg">POV</p>
-          <p className="pv"><K t="동 재난 담당자는 불이 나기 전에|도와줄 사람과 차가 실제로 올 수 있는지|확인해야 합니다." /></p>
-          <p className="why"><K t="사람도 차도 미리 약속하지 않고|산불이 난 뒤에 부탁해 봐야 알기 때문입니다." /></p>
+          <p className="pv"><K t="동 재난 담당자에게 필요한 일은|불이 나기 전 도와줄 사람과 차의|실제 도착 가능 여부 확인" /></p>
+          <p className="why"><K t="사람도 차도 미리 약속하지 않아|산불이 난 뒤 부탁해 봐야 아는 구조" /></p>
         </div>
       </div>
       <ol className="hm">

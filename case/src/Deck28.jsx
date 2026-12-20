@@ -81,13 +81,13 @@ const TopicCars = () => (
     <div className="fleet">{Array.from({ length: 6 }, (_, i) => <img key={i} src="/v3/ic/firetruck.png" alt="" />)}</div>
     <div className="bar">{Array.from({ length: 6 }, (_, i) => <span key={i}>520</span>)}</div>
     <div className="scale"><span>0</span><span>3,120명</span></div>
-    <p className="cap">노인장기요양 인정자 3,120명을 119 구급차 6대가 나누면 1대가 520명을 맡습니다.</p>
+    <p className="cap"><K t="노인장기요양 인정자 3,120명을|119 구급차 6대가 나누면 1대당 520명" /></p>
   </div>
 );
 
 export const DeskTopic = () => (
   <V id="v-desk">
-    <Title eye="Topic Selection">동해는 고령자가 많지만 거동이 불편한 주민을 옮길 차는 모자랍니다.</Title>
+    <Title eye="Topic Selection">고령자는 많지만 거동이 불편한 주민을 옮길 차는 부족한 동해</Title>
     <div className="f-desk2 b-in">
       <div className="cards">
         <ChartCard t="65세 이상 인구 비율" unit="%" src="행정안전부, 주민등록 인구통계(2026. 11.)"><TopicBars /></ChartCard>
@@ -96,7 +96,7 @@ export const DeskTopic = () => (
       </div>
       <div className="ins">
         <p className="en">Key Insight</p>
-        <p className="tx">재난 알림 체계는 갖춰졌지만 거동이 불편한 주민을 옮기는 이송 체계는 비어 있었습니다.</p>
+        <p className="tx">재난 알림 체계는 갖췄지만 거동이 불편한 주민의 이송 체계는 공백</p>
       </div>
     </div>
   </V>
@@ -128,7 +128,7 @@ export const WhyDonghae = () => (
 // ───── 강릉 산불 ─────
 export const Fire = () => (
   <V id="v-context">
-    <Title eye="Background">강릉 산불은 4시간 만에 동해 망상동 마을을 덮쳤습니다.</Title>
+    <Title eye="Background">4시간 만에 동해 망상동 마을까지 번진 강릉 산불</Title>
     <div className="f-fire2 b-in">
       <div className="phs">
         <figure><img src="/v3/real/nasa.webp" alt="2022년 3월 동해안 산불 연기 위성 영상" /><figcaption>2022년 3월 동해안 산불 연기(NASA 위성 영상)</figcaption></figure>
@@ -145,7 +145,7 @@ export const Fire = () => (
           <div key={t} className={`cd ${c}`}><b>{t}</b><p className="k">{k}</p><p className="e">{e}</p></div>,
         ])}
       </div>
-      <p className="ins">문자를 받고 불이 닿기까지 2시간 30분이 있었지만 혼자 걷지 못하는 주민을 누가 어떤 차로 옮길지는 정해지지 않았습니다.</p>
+      <p className="ins">문자 수신 뒤 불이 닿기까지 남은 2시간 30분 동안 혼자 걷지 못하는 주민을 옮길 사람과 차는 미정</p>
     </div>
   </V>
 );
@@ -153,7 +153,7 @@ export const Fire = () => (
 // ───── 처음 세운 가설 ─────
 export const Hypo = () => (
   <V id="v-situation">
-    <Title eye="Initial Hypothesis">처음에는 차와 사람이 모자라 옮기지 못한다고 가설을 세웠습니다.</Title>
+    <Title eye="Initial Hypothesis">차와 사람이 모자라 옮기지 못한다는 처음 가설</Title>
     <div className="f-hypo b-in">
       <div className="obs">
         <p className="lb">Observation</p>
@@ -208,7 +208,7 @@ export const Research = () => (
 // ───── 인터뷰 인사이트 ─────
 export const Voices = () => (
   <V id="v-voices">
-    <Title eye="Interview Insight">동해시의 1대1 도우미 지정 체계에는 도우미가 오지 않을 때의 대책이 없었습니다.</Title>
+    <Title eye="Interview Insight">도우미가 오지 않을 때의 대책이 없는 동해시 1대1 도우미 지정 체계</Title>
     <div className="f-voice b-in">
       <section className="big">
         <Ic n="av-official" c="s96" />
@@ -260,11 +260,11 @@ export const SayDo = () => (
 
 // ───── 5 Whys ─────
 const WHY5 = [
-  ['거동이 불편한 어르신은 왜 남겨지나', '데리러 올 사람이 오지 않거나 늦습니다.'],
-  ['도와줄 사람은 왜 오지 않나', '정해 둔 사람과 연락이 끊기거나 다른 곳에 있습니다.'],
-  ['왜 미리 알지 못했나', '지정만 하고 올 수 있는지는 확인하지 않았습니다.'],
-  ['사람은 왜 산불이 난 뒤에야 부탁하나', '시가 일방적으로 지정했고 지정된 사람은 생업 때문에 훈련에도 나오지 않습니다.'],
-  ['차는 왜 산불이 난 뒤에야 부탁하나', '택시와 버스와 맺은 약속이 없어 산불이 난 뒤 교통 부서가 요청합니다.'],
+  ['거동이 불편한 어르신은 왜 남겨지나', '데리러 올 사람의 불참이나 지연'],
+  ['도와줄 사람은 왜 오지 않나', '정해 둔 사람과의 연락 두절이나 다른 장소 체류'],
+  ['왜 미리 알지 못했나', '지정만 하고 도착 가능 여부 미확인'],
+  ['사람은 왜 산불이 난 뒤에야 부탁하나', '시의 일방적 지정과 생업 때문에 훈련에도 나오지 않는 지정 인력'],
+  ['차는 왜 산불이 난 뒤에야 부탁하나', '택시와 버스와 맺은 약속 없이 산불 뒤에야 교통 부서가 요청'],
 ];
 export const Whys = () => (
   <V id="v-whys">
@@ -274,7 +274,7 @@ export const Whys = () => (
       {WHY5.map(([q, a], i) => (
         <div key={q} className="row"><span className="n">Why {i + 1}</span><b>{q}</b><p>{a}</p></div>
       ))}
-      <p className="end">사람과 차 모두 산불이 나기 전에 올 수 있는지 확인하는 절차가 없었습니다.</p>
+      <p className="end">사람과 차 모두 산불 전 도착 가능 여부를 확인하는 절차 부재</p>
     </div>
   </V>
 );
@@ -284,11 +284,11 @@ export const Real = () => (
   <V id="v-problem" steps={3}>
     <Title eye="Problem Definition">진짜 문제 정의</Title>
     <div className="f-real" data-noanim="">
-      <section className="s1"><p className="lb">처음 생각한 문제</p><div><p className="t"><K t="차와 사람이 모자라서|거동이 불편한 주민을|대피 기한 안에 옮기지 못합니다." /></p>
+      <section className="s1"><p className="lb">처음 생각한 문제</p><div><p className="t"><K t="차와 사람 부족으로|거동이 불편한 주민을|대피 기한 안에 옮기지 못함" /></p>
         <ul className="dt"><li>울진 삼척 산불 때 요양시설 이송 차량과 담당자 부족</li><li>필요한 차와 담당자를 미리 계산하는 도구 부재로 판단</li></ul></div></section>
-      <section className="s2"><p className="lb">현장에서 확인한 사실</p><div><p className="t">주민마다 도와줄 사람과 차를 정해 두는 체계가 이미 있었습니다.</p>
+      <section className="s2"><p className="lb">현장에서 확인한 사실</p><div><p className="t">주민마다 도와줄 사람과 차를 정해 두는 체계는 이미 존재</p>
         <ul className="dt"><li><b>동</b>통장과 반장과 동네 활동가를 거동 불편 주민 도우미로 1대1 지정</li><li><b>시</b>통반장과 자율방재단 인력을 거동불편자와 1대1로 연결하는 계획</li><li><b>차</b>시 교통과를 거쳐 택시와 운송조합에 필요할 때 요청</li><li><b>명단</b>시 문서가 내려오면 바뀐 명단 보충</li></ul></div></section>
-      <section className="s3"><p className="lb">진짜 문제</p><p className="t"><K t="동 재난 담당자는 주민을 옮겨 줄 사람과 차가|실제로 올지 불이 난 뒤에야 알게 됩니다." /></p></section>
+      <section className="s3"><p className="lb">진짜 문제</p><p className="t"><K t="동 재난 담당자는 주민을 옮겨 줄 사람과 차의|실제 도착 여부를 불이 난 뒤에야 파악" /></p></section>
     </div>
   </V>
 );
