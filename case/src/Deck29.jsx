@@ -13,8 +13,8 @@ export const Topic = () => (
     <Title eye="Topic">동해시 재난취약자 사전 이송 배정</Title>
     <div className="g-topic b-in">
       <div className="tx">
-        <p className="lead"><K t="산불이 마을에 닿기 전에|혼자 대피하지 못하는 주민을 옮길|사람과 차를 미리 정해 두는|동해시의 대피 정책입니다." /></p>
         <dl>
+          <div><dt>Policy</dt><dd><K t="혼자 대피하지 못하는 주민을 옮길 사람과 차를|산불 전에 미리 정해 두는 동해시 대피 정책" /></dd></div>
           <div><dt>Who</dt><dd>거동이 불편해 혼자 대피하지 못하는 재난취약자</dd></div>
           <div><dt>How</dt><dd>통반장과 자율방재단원을 주민마다 1대1로 지정</dd></div>
           <div><dt>Service</dt><dd className="sv"><K t="지정한 도우미와 차량이 실제로 올 수 있는지|산불 전에 확인하는 서비스 미리" /></dd></div>
@@ -152,7 +152,7 @@ export const AI = () => {
   const zone = { img: '서류 이미지', srv: '서버 규칙', llm: '언어 모델', hum: '담당자' };
   return (
     <V id="v-ai">
-      <Title eye="AI Pipeline">서류 사진은 글자 인식에만, 언어 모델에는 이름과 주소를 지운 글만 전송</Title>
+      <Title eye="AI Pipeline">이름과 주소를 지운 글만 언어 모델로 보내는 서류 판독 순서</Title>
       <div className="g-pipe b-in">
         <ol>
           {AI2.steps.map((st, i) => (

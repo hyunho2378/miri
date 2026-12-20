@@ -450,3 +450,19 @@
 #v-ai-notes .shot img, #v-ai-why .shot img { width: auto; height: auto; max-width: 100%; max-height: calc(100% - 44px); min-height: 0; object-fit: contain; border: 2px solid var(--blue); border-radius: 20px; }
 #v-ai-notes .shot figcaption, #v-ai-why .shot figcaption { position: static !important; inset: auto !important; transform: none !important; margin: 0; padding: 0 !important; background: none !important; color: var(--ink) !important; font-size: 18px; font-weight: 600; border-radius: 0; }
 #v-ai .g-pipe li .cd, #v-ai .g-pipe li .stop { justify-self: stretch; width: 100%; box-sizing: border-box; }
+#v-ai .g-pipe li .cd { justify-content: center; padding: 24px 12px; }
+/* 12. 20. 표지: 컴퓨터 화면과 휴대폰 목업 함께 */
+#v-cover .c-cv { grid-template-columns: 640px 1fr; }
+#v-cover .c-cv-mock { position: relative; align-self: center; padding: 0 0 40px 150px; }
+#v-cover .c-cv-mock .dk { border: 2px solid var(--blue); border-radius: 16px; overflow: hidden; background: #fff; }
+#v-cover .c-cv-mock .dk img { display: block; width: 100%; }
+#v-cover .c-cv-mock .ph { position: absolute; left: 0; bottom: 0; width: 250px; }
+#v-cover .c-cv-mock .ph .ip-scr > img { padding-top: 0; height: 100%; min-height: 0; object-fit: cover; object-position: top; background: #f2f2f7; }
+#v-cover .c-cv-mock .ph .ip-bz { filter: none; }
+/* 12. 20. 주제 장: Policy, Who, How 같은 단계, Service만 강조, 절 단위 줄바꿈 */
+#v-overview .g-topic .tx { justify-content: center; }
+#v-overview .g-topic dl { gap: 44px; }
+#v-overview .g-topic dd { font-size: 30px; line-height: 1.5; }
+#v-overview .g-topic dd .kc { display: block; }
+#v-overview .g-topic dd.sv { font-size: 36px; }
+#v-overview .g-topic dl > div:last-child { padding-top: 36px; border-top: 2px solid var(--blue); }

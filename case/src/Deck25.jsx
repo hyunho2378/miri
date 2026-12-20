@@ -111,7 +111,10 @@ export const Cover = () => (
         </div>
         <p className="c-cv-team b-in">Team {TEAM23.no} {TEAM23.name}<span>{TEAM23.people.join(' ')}</span></p>
       </div>
-      <div className="c-cv-shot b-in"><img src="/v3/scr-cover.webp" alt="미리 담당자 현황판" /></div>
+      <div className="c-cv-mock b-in">
+        <div className="dk"><img src="/v3/live/d1.jpg" alt="시 담당자 컴퓨터 현황판" /></div>
+        <div className="iphone ph"><div className="ip-scr"><img src="/v3/phone-home2.jpg" alt="동 담당자 휴대폰 오늘 할 일" /></div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div>
+      </div>
     </div>
   </V>
 );
