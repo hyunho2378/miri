@@ -449,3 +449,4 @@
 #v-ai-notes .shot, #v-ai-why .shot { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; aspect-ratio: auto; overflow: visible; border: 0 !important; border-radius: 0; box-shadow: none !important; background: none; min-height: 0; }
 #v-ai-notes .shot img, #v-ai-why .shot img { width: auto; height: auto; max-width: 100%; max-height: calc(100% - 44px); min-height: 0; object-fit: contain; border: 2px solid var(--blue); border-radius: 20px; }
 #v-ai-notes .shot figcaption, #v-ai-why .shot figcaption { position: static !important; inset: auto !important; transform: none !important; margin: 0; padding: 0 !important; background: none !important; color: var(--ink) !important; font-size: 18px; font-weight: 600; border-radius: 0; }
+#v-ai .g-pipe li .cd, #v-ai .g-pipe li .stop { justify-self: stretch; width: 100%; box-sizing: border-box; }
