@@ -507,3 +507,7 @@
 #v-saydo .f-saydo2 .rw > .ln { grid-column: 2; width: auto; justify-self: stretch; margin: 0 73px 0 64px; }
 /* 12. 21. Say vs Do 선 길이는 원래 231px 그대로, Say 끝과 Do 사이 가운데(양쪽 같은 여백) */
 #v-saydo .f-saydo2 .rw > .ln { width: 231px; justify-self: start; margin: 0 0 0 calc((100% - 240px) / 2); }
+/* 12. 21. 서비스 흐름: 선을 늘리지 않고 12칸 그리드 1칸(122px) 길이로 고정, 선 양쪽 여백 64px 같게, 왼쪽 그리드 시작부터 배치 */
+#v-service .f-svc { grid-template-columns: max-content auto max-content auto max-content; justify-content: start; column-gap: 0; }
+#v-service .f-svc .ga { padding: 0 64px; justify-content: flex-start; }
+#v-service .f-svc .ga .f-arw { width: 122px !important; }
