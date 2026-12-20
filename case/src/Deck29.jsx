@@ -132,7 +132,7 @@ export const AIWhy = () => (
   <V id="v-ai-why">
     <Title eye="AI Role">AI는 서류와 소식을 읽고 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
     <div className="g-why b-in">
-      <figure className="shot"><img src="/v3/ai-tour.jpg" alt="서류 읽기 화면의 화면 투어: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면 투어 3단계</figcaption></figure>
+      <figure className="shot"><img src="/v3/ai-intake.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
       <div className="roles">
         {[['AI', 'sparkle', '서류와 현장 소식 읽기', 'CLOVA OCR과 CLOVA Speech와 HyperCLOVA X가 서식이 제각각인 서류와 음성 소식을 읽어 이송 등급 초안을 냅니다.'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 나와야 하므로 AI에 맡기지 않습니다.'], ['사람', 'approve', '등급 확정과 발령', '책임을 지고 결정하는 일은 담당자가 합니다.']].map(([t, ic, k, v], i) => (
           <section key={t} className={i === 0 ? 'ai' : ''}>
