@@ -771,3 +771,8 @@ html.deck .portfolio > section.con-scr { height: 100vh; min-height: 0; padding-t
 .bp-row .cell.ai { box-shadow: var(--sh), inset 0 0 0 3px var(--blue); }
 .bp-row .cell.ai span { color: var(--blue); font-weight: 800; }
 .bp-row .cell { height: 80px; }
+.d-award2 .info > div { padding: 26px 0 !important; }
+.d-award2 dd { line-height: 1.6; word-break: keep-all; }
+.d-award2 dd span { margin-top: 10px; }
+.d-award2 .win b { font-size: 34px; line-height: 1.4; }
+.d-award2 .ph { box-shadow: none; border: 2px solid var(--blue, #1E6EF4); }

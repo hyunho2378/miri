@@ -706,7 +706,7 @@ export const Award = () => (
         <div><dt>Theme</dt><dd>국가적 위기 상황의 민관협력과 디지털 기술 극복</dd></div>
         <div><dt>Scale</dt><dd>참가 629팀 중 서비스 개발 부문 본선 7팀</dd></div>
         <div className="win"><dt>Award</dt><dd><b>서비스 개발 부문 특별상</b><span>한국클라우드컴퓨팅연구조합 이사장상</span></dd></div>
-        <div className="win"><dt>Next</dt><dd><b>과기정통부, NIA와 후속 추진</b><span>동해시 현장 적용을 위한 지역혁신 과제로 확장</span></dd></div>
+        <div className="win"><dt>Next</dt><dd><b>과학기술정보통신부,<br />한국지능정보사회진흥원과 후속 추진</b><span>동해시 현장 적용을 위한 지역혁신 과제로 확장</span></dd></div>
       </dl>
       <div className="phs">
         <div className="ph"><img src="/v3/award/hq-give2.jpg" alt="시상 장면" /></div>

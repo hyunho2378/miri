@@ -1130,7 +1130,6 @@ function CaseDeck() {
 
       <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="05" en="Lessons Learned" />
       <D29.Lessons2 />
-      <D29.Contributors />
       <D23.Award />
       <Credits deck noLinks />
     </div>
