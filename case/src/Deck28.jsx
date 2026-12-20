@@ -213,17 +213,17 @@ export const Voices = () => (
     <div className="f-voice b-in">
       <section className="big">
         <Ic n="av-official" c="s96" />
-        <p className="q"><K t="“각 마을마다 방송 시스템이 다 돼 있어요.|근데 이제 만약에 [통장, 반장과]|연락이 안되면 더 이상 할 방도가 없죠”" /></p>
+        <p className="q"><K t="“각 마을마다 방송 시스템이 다 돼 있어요.|근데 이제 만약에|연락이 안되면 더 이상 할 방도가 없죠”" /></p>
         <p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p>
       </section>
       <div className="side">
         <section>
           <Ic n="av-official" c="s64" />
-          <div><p className="q"><K t="“[1대1 도우미 지정] 구성은 되어있지만|[도우미와 연락이 안 되는] 그런 경우는|생각을 안 해봤어요”" /></p><p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p></div>
+          <div><p className="q"><K t="“구성은 되어있지만|그런 경우는 생각을 안 해봤어요”" /></p><p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p></div>
         </section>
         <section>
           <Ic n="av-social" c="s64" />
-          <div><p className="q"><K t="“그 집에 [누워 지내는] 와상 환자 있다.|그럼 [대피] 차량에 한 명밖에|탈 수 없어요.”" /></p><p className="who">동해시노인종합복지관 사회복지사</p></div>
+          <div><p className="q"><K t="“그 집에 와상 환자 있다.|그럼 차량에 한 명밖에|탈 수 없어요.”" /></p><p className="who">동해시노인종합복지관 사회복지사</p></div>
         </section>
       </div>
     </div>
@@ -269,7 +269,7 @@ const WHY5 = [
 ];
 export const Whys = () => (
   <V id="v-whys">
-    <Title eye="5 Whys">어르신이 남겨지는 원인을 5번 물어 찾았습니다.</Title>
+    <Title eye="5 Whys">5 Whys로 찾은 어르신이 남겨지는 원인</Title>
     <div className="f-whys b-in">
       <div className="hd"><span>Why</span><span>질문</span><span>현장에서 들은 답</span></div>
       {WHY5.map(([q, a], i) => (
@@ -285,11 +285,11 @@ export const Real = () => (
   <V id="v-problem" steps={3}>
     <Title eye="Problem Definition">진짜 문제 정의</Title>
     <div className="f-real" data-noanim="">
-      <section className="s1"><p className="lb">처음 생각한 문제</p><div><p className="t"><K t="차와 사람이 모자라서|거동이 불편한 주민을|대피 기한 안에 옮기지 못한다." /></p>
+      <section className="s1"><p className="lb">처음 생각한 문제</p><div><p className="t"><K t="차와 사람이 모자라서|거동이 불편한 주민을|대피 기한 안에 옮기지 못합니다." /></p>
         <ul className="dt"><li>울진 삼척 산불 때 요양시설 이송 차량과 담당자 부족</li><li>필요한 차와 담당자를 미리 계산하는 도구 부재로 판단</li></ul></div></section>
-      <section className="s2"><p className="lb">현장에서 확인한 사실</p><div><p className="t">주민마다 도와줄 사람과 차를 정해 두는 체계가 이미 있었다.</p>
+      <section className="s2"><p className="lb">현장에서 확인한 사실</p><div><p className="t">주민마다 도와줄 사람과 차를 정해 두는 체계가 이미 있었습니다.</p>
         <ul className="dt"><li><b>동</b>통장과 반장과 동네 활동가를 거동 불편 주민 도우미로 1대1 지정</li><li><b>시</b>통반장과 자율방재단 인력을 거동불편자와 1대1로 연결하는 계획</li><li><b>차</b>시 교통과를 거쳐 택시와 운송조합에 필요할 때 요청</li><li><b>명단</b>시 문서가 내려오면 바뀐 명단 보충</li></ul></div></section>
-      <section className="s3"><p className="lb">진짜 문제</p><p className="t"><K t="동 재난 담당자는 주민을 옮겨 줄 사람과 차가|실제로 올지 불이 난 뒤에야 알게 된다." /></p></section>
+      <section className="s3"><p className="lb">진짜 문제</p><p className="t"><K t="동 재난 담당자는 주민을 옮겨 줄 사람과 차가|실제로 올지 불이 난 뒤에야 알게 됩니다." /></p></section>
     </div>
   </V>
 );
@@ -449,7 +449,7 @@ const DATA2 = [
 ];
 export const Data = () => (
   <V id="v-data">
-    <Title eye="Data Integration">공공데이터 9종과 소방 자료를 화면마다 판단 근거로 씁니다.</Title>
+    <Title eye="Data Integration">공공데이터 9종 및 소방 데이터 플랫폼 API 활용</Title>
     <div className="f-data2 b-in">
       <div className="pn">
         <div><b>공공데이터 9종</b><p>공공데이터포털과 기관 공개 API</p></div>

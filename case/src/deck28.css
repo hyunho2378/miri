@@ -452,3 +452,20 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-fire2 .ins { margin: 0; padding: 22px 40px; border-radius: 18px; background: var(--blue); color: #fff; font-size: 24px; font-weight: 800; text-align: center; letter-spacing: -0.02em; word-break: keep-all; }
 .f-fire2 .src { margin: 0; font-size: 17px; color: var(--ink); }
 .portfolio .f-fire2 figure figcaption { position: static; inset: auto; background: none; padding: 0; border-radius: 0; color: var(--ink); font-size: 18px; font-weight: 500; }
+
+/* 12. 20. 원선 간격 통일: 양쪽 글 끝과 선 사이 거리 같게, 선 길이 넉넉하게 */
+.f-saydo2, .f-saydo2 .rw { grid-template-columns: max-content 1fr max-content; }
+.f-saydo2 > span { min-width: 0; }
+.f-saydo2 .ln, .f-diff2 .ln { justify-self: center; width: min(320px, calc(100% - 120px)); margin: 0; }
+.f-diff2, .f-diff2 .rw { grid-template-columns: max-content 1fr max-content; }
+.f-svc { grid-template-columns: auto 1fr auto 1fr auto; }
+.f-svc .ga .f-arw { width: min(280px, calc(100% - 96px)) !important; }
+.f-method .mln { left: calc(-50% + 28px); width: calc(100% - 104px); }
+.f-voice .side .q .kc { display: block; }
+/* 진짜 문제: 왼쪽 이름표를 오른쪽 제목 줄 가운데에 맞춤 */
+.f-real section { align-items: start; }
+.f-real .lb { line-height: 58px; }
+.f-real .s3 { align-items: center; }
+.f-real .s3 .lb { line-height: 1.4; }
+.f-saydo2 .ln, .f-diff2 .ln { width: min(560px, calc(100% - 160px)); }
+.f-saydo2 .rw, .f-diff2 .rw { grid-template-columns: subgrid; }
