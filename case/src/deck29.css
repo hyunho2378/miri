@@ -585,3 +585,7 @@
 /* 12. 21. 21장 다시: 선 양쪽 간격을 96px로 고정하고 세 묶음 전체를 가운데에 둠(오른쪽 끝에 붙이지 않음) */
 #v-service .f-svc { grid-template-columns: repeat(5, max-content); justify-content: center; }
 #v-service .f-svc .ga { padding: 0 96px; justify-content: center; }
+/* 12. 21. 사진은 보이지 않게(자리 크기만 잡음). 화면 자리 바탕은 흰색 */
+img:has(+ .slv) { opacity: 0 !important; }
+.slv { background: #fff; }
+.iphone .ip-scr .slv { background: #f2f2f7; }

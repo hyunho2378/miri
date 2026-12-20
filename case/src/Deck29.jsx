@@ -394,7 +394,7 @@ export const Contributors = () => (
 
 // ───── 실제 화면(피그마 담당자 화면 장 형식) ─────
 const SCRS = [
-  ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일', 0, ['/console', 'dash']], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1, ['/m/f', 'dong']]]],
+  ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 그래프, 처리할 일', 0, ['/console', 'dash']], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '담당 동 대상자와 오늘 할 일', 1, ['/m/f', 'dong']]]],
   ['scr-intake', 'AI Reading', 'AI가 읽은 이송 등급을 담당자가 원본과 맞춰 보고 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', 'AI가 찾은 근거 문장을 서류 원본과 비교', 0, ['/console/intake', 'intake']], ['/v3/live/i2-ai.jpg', 'AI 판독 결과', '읽지 못한 글씨는 휠체어로 계산하고 담당자가 확인', 2, ['/console/intake', 'intake-ai', { x: 942, y: 212, w: 436 }]]]],
   ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 배정표 발송과 차를 구하지 못한 주민 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인', 0, ['/console/dispatch', 'dispatch']], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1, ['/m/h/demo', 'assign']]]],
   ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1, ['/m/h/demo', 'consent']], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1, ['/m/h/demo', 'assign']], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1, ['/m/h/demo', 'report']]]],
