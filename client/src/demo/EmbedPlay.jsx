@@ -46,6 +46,10 @@ export default function EmbedPlay() {
           if (j?.dispatchId) await fetch(`/api/dispatch?dispatchId=${encodeURIComponent(j.dispatchId)}`, { method: 'DELETE', credentials: 'same-origin' })
         } catch { /* 서버 없음 */ }
       }
+      // 본문이 그려질 때까지 기다린 뒤 바깥 덱에 알린다(그 전까지 덱은 사진을 보인다)
+      for (let n = 0; n < 100 && !dead; n += 1) { const m = document.querySelector('main'); if (m && m.innerText.trim().length > 30) break; await sleep(100) }
+      await sleep(400)
+      try { window.parent.postMessage({ miriPlay: 'ready' }, '*') } catch { /* 바깥 없음 */ }
       await sleep(sc.settle ?? 1500)
       for (const st of sc.steps) {
         if (dead) return
@@ -68,6 +72,8 @@ export default function EmbedPlay() {
       await sleep(sc.hold ?? 2500)
       setCur((p) => ({ ...p, show: false }))
       await sleep(400)
+      try { window.parent.postMessage({ miriPlay: 'reload' }, '*') } catch { /* 바깥 없음 */ }
+      await sleep(350)
       if (!dead) window.location.replace(START)
     })()
     return () => { dead = true }
