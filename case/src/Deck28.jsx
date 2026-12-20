@@ -81,7 +81,7 @@ const TopicCars = () => (
     <div className="fleet">{Array.from({ length: 6 }, (_, i) => <img key={i} src="/v3/ic/firetruck.png" alt="" />)}</div>
     <div className="bar">{Array.from({ length: 6 }, (_, i) => <span key={i}>520</span>)}</div>
     <div className="scale"><span>0</span><span>3,120명</span></div>
-    <p className="cap"><K t="노인장기요양 인정자 3,120명을|119 구급차 6대가 나누면 1대당 520명" /></p>
+    <p className="cap"><K t="돌봄이 필요한 장기요양 노인 3,120명에|동해 119 구급차는 6대뿐" /></p>
   </div>
 );
 
@@ -96,7 +96,7 @@ export const DeskTopic = () => (
       </div>
       <div className="ins">
         <p className="en">Key Insight</p>
-        <p className="tx">재난 알림 체계는 갖췄지만 거동이 불편한 주민의 이송 체계는 공백</p>
+        <p className="tx">동해시는 재난 알림 체계는 갖췄지만 거동이 불편한 주민의 이송 체계는 공백</p>
       </div>
     </div>
   </V>
@@ -164,7 +164,7 @@ export const Hypo = () => (
       <div className="hy">
         <p className="lb">Hypothesis</p>
         <b>차와 사람 부족</b>
-        <p><K t="차와 담당자가 모자라|대피 기한 안에 옮기지 못한다고 판단" /></p>
+        <p><K t="차와 담당자가 모자라 거동이 불편한 주민을|대피 기한 안에 옮기지 못한다고 판단" /></p>
       </div>
     </div>
   </V>
@@ -239,7 +239,7 @@ const SAYDO = [
   [['평소 1대1 대피 도우미 지정', '통장과 반장과 동네 활동가를|거동 불편 주민 도우미로 지정', '', '망상동 배종수 주무관'],
    ['산불 당일 담당 공무원이 직접 대피', '연락과 지휘 담당 공무원이|집집마다 뛰어다니며 대피', '', '망상동 배종수 주무관, 2022년 옥계 산불'],],
   [['시 차원의 1대1 매칭 계획', '통반장과 자율방재단 인력을|거동불편자와 1대1로 연결', '', '동해시청 안전과 이주영 주무관'],
-   ['1대1 매칭 실제 운용 사례 없음', '지정한 사람이 산불 당일|실제로 올지 시도 장담 불가', '', '동해시청 안전과 이주영 주무관']],
+   ['1대1 매칭 실제 운용 사례 없음', '지정한 사람이 산불 당일|실제로 올지 시청도 장담 불가', '', '동해시청 안전과 이주영 주무관']],
   [['명단이 바뀌면 보충', '시 문서가 내려오면|바뀐 명단 보충', '', '망상동 배종수 주무관'],
    ['명부 수정은 1년에 1번', '몸이 나빠진 어르신도|혼자 걷는 사람으로 기록', '', '파주소방서 소방관']],
 ];
@@ -248,7 +248,7 @@ const SDCell = ({ c, d }) => (
 );
 export const SayDo = () => (
   <V id="v-saydo">
-    <Title eye="Say vs Do">도우미 지정 뒤 실제 도착 가능 여부 미확인</Title>
+    <Title eye="Say vs Do">도우미를 정해 두고도 산불 당일 올 수 있는지는 미확인</Title>
     <div className="f-saydo2 b-in">
       <p className="h say">Say<span>담당자 답변</span></p><span /><p className="h do">Do<span>실제 기록</span></p>
       {SAYDO.map(([a, b]) => (
@@ -266,13 +266,13 @@ export const SayDo = () => (
 const WHY5 = [
   ['거동이 불편한 어르신은 왜 남겨지나', '데리러 올 사람의 불참이나 지연'],
   ['도와줄 사람은 왜 오지 않나', '정해 둔 사람과의 연락 두절이나 다른 장소 체류'],
-  ['왜 미리 알지 못했나', '지정만 하고 도착 가능 여부 미확인'],
-  ['사람은 왜 산불이 난 뒤에야 부탁하나', '시의 일방적 지정과 생업 때문에 훈련에도 나오지 않는 지정 인력'],
+  ['왜 미리 알지 못했나', '정해만 두고 올 수 있는지는 확인 안 함'],
+  ['사람은 왜 산불이 난 뒤에야 부탁하나', '본인 동의 없는 시의 지정과 생업 때문에 훈련에도 안 나오는 도우미'],
   ['차는 왜 산불이 난 뒤에야 부탁하나', '택시와 버스와 맺은 약속 없이 산불 뒤에야 교통 부서가 요청'],
 ];
 export const Whys = () => (
   <V id="v-whys">
-    <Title eye="5 Whys">5 Whys로 찾은 어르신이 남겨지는 원인</Title>
+    <Title eye="5 Whys">5 Whys로 찾은 산불 때 어르신이 대피하지 못하고 집에 남겨지는 원인</Title>
     <div className="f-whys b-in">
       <div className="hd"><span>Why</span><span>질문</span><span>현장에서 들은 답</span></div>
       {WHY5.map(([q, a], i) => (
@@ -350,7 +350,7 @@ export const Different = () => (
     <div className="f-diff2 b-in">
       <h3 className="o">기존 방식</h3><span /><h3 className="n">미리</h3>
       {[
-        ['doc', '대피 기한 안|이송 가능 여부 미계산', 'split', '평시에 모자란 차와 사람 계산'],
+        ['doc', '대피 기한 안에|몇 명을 옮길 수 있는지 미계산', 'split', '평시에 모자란 차와 사람 계산'],
         ['car', '협약 없이|발령 뒤에야 차량 수배', 'tong', '발령 때 추천 배정으로|도우미와 차 확정'],
         ['firetruck', '옮기지 못할 주민을|발령 뒤에 파악', 'firetruck', '옮기지 못할 주민을|소방에 먼저 인계'],
       ].map(([ia, ta, ib, tb]) => (
@@ -418,7 +418,7 @@ export const Arch = () => (
           <p className="t"><svg className="nv" viewBox="0 0 40 40" aria-label="NAVER"><rect width="40" height="40" rx="9" fill="#FFFFFF" /><path d="M23.3 20.7 16.3 10.5H10.5v19h6.2V19.3l7 10.2h5.8v-19h-6.2z" fill="#1E6EF4" /></svg>네이버 클라우드 서버</p>
           <div className="in"><div><Ic n="doc" c="s56" /><b>화면 배포</b></div><div><Ic n="split" c="s56" /><b>서버 함수</b></div></div>
         </div>
-        <Box ic="safe" k="서버 저장소" s="Redis 발령 상태와 보고" x={566} y={552} w={314} h={120} />
+        <Box ic="safe" k="서버 저장소" s="발령 상태와 보고 저장" x={566} y={552} w={314} h={120} />
         <div className="ncp" style={{ left: 1150, top: 0, width: 578, height: 470 }}>
           <p className="t">네이버 클라우드 AI</p>
           {AIROW.map(([ic, k, s]) => <div key={k} className="row"><Ic n={ic} c="s48" /><b>{k}</b><span>{s}</span></div>)}
