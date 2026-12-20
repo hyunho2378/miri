@@ -315,3 +315,4 @@
 #v-award * { --sub: #111214; }
 .portfolio .auto-notes li p { color: #111214 !important; }
 .portfolio .live-box { background: #FFFFFF; }
+#v-blueprint .bp-line::after { border-top: 1.5px solid var(--blue); }
