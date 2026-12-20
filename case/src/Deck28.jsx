@@ -278,7 +278,7 @@ export const Whys = () => (
       {WHY5.map(([q, a], i) => (
         <div key={q} className="row"><span className="n">Why {i + 1}</span><b>{q}</b><p>{a}</p></div>
       ))}
-      <p className="end">사람과 차 모두 산불 전 도착 가능 여부를 확인하는 절차 부재</p>
+      <p className="end">산불 전에 사람과 차를 약속받고 모자란 수를 파악하는 절차 부재</p>
     </div>
   </V>
 );
