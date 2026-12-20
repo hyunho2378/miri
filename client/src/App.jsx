@@ -9,6 +9,7 @@ import ErrorBoundary from './components/layout/ErrorBoundary.jsx'
 import Toast from './components/ui/Toast.jsx'
 import GlobalTooltip from './components/ui/GlobalTooltip.jsx'
 import { LangProvider } from './i18n/LangContext.jsx'
+import AutoDemo, { DemoStart } from './demo/AutoDemo.jsx'
 
 const loaders = {
   Overview: () => import('./pages/console/OverviewPage.jsx'),
@@ -103,6 +104,7 @@ export default function App() {
         <ScrollToTop />
         <Toast />
         <GlobalTooltip />
+        <AutoDemo />
         <ErrorBoundary>
         <Suspense fallback={<div className="min-h-screen bg-canvas" aria-busy="true" />}>
           <Routes>
@@ -111,6 +113,7 @@ export default function App() {
               <Route path="open" element={<OpenApiPage />} />
               <Route path="privacy" element={<PrivacyPage />} />
             </Route>
+            <Route path="/demo" element={<DemoStart />} />
             <Route path="/console/login" element={<LoginPage />} />
             <Route path="/console" element={<RequireAuth />}>
               <Route element={<AdminLayout />}>
