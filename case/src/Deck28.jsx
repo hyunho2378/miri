@@ -128,22 +128,26 @@ export const WhyDonghae = () => (
 // ───── 강릉 산불 ─────
 export const Fire = () => (
   <V id="v-context">
-    <Title eye="Background" sub="강릉 옥계에서 난 불이 동해 망상동 마을까지 번져 주민 228명이 대피했습니다.">강릉 산불은 4시간 만에 동해 망상동 마을을 덮쳤습니다.</Title>
-    <div className="f-fire b-in">
-      <div className="tl">
-        <div className="hd"><span>시각</span><span>일어난 일</span><span>불이 난 뒤</span></div>
-        {[
-          ['01:08', '강릉 옥계면 남양리에서 불이 났습니다.', '발화'],
-          ['02:40', '망상동 만우마을에 대피 문자가 갔습니다.', '1시간 32분'],
-          ['05:10', '불이 망상동 마을까지 번졌습니다.', '4시간 2분'],
-        ].map(([t, k, e]) => (
-          <div key={t} className="row"><b>{t}</b><p>{k}</p><span>{e}</span></div>
-        ))}
-        <p className="end">문자를 받고 불이 닿기까지 2시간 30분이 있었지만 혼자 걷지 못하는 주민을 누가 어떤 차로 옮길지는 정해지지 않았습니다.</p>
+    <Title eye="Background">강릉 산불은 4시간 만에 동해 망상동 마을을 덮쳤습니다.</Title>
+    <div className="f-fire2 b-in">
+      <div className="phs">
+        <figure><img src="/v3/real/nasa.webp" alt="2022년 3월 동해안 산불 연기 위성 영상" /><figcaption>2022년 3월 동해안 산불 연기(NASA 위성 영상)</figcaption></figure>
+        <figure><img src="/v3/real/fire22-house.webp" alt="불이 옮겨붙은 동해 망상동 주택" /><figcaption>불이 옮겨붙은 동해 망상동 주택(연합뉴스)</figcaption></figure>
       </div>
-      <figure className="ph"><img src="/v3/real/fire22-house.webp" alt="불이 옮겨붙은 동해 망상동 주택" /><figcaption>불이 옮겨붙은 동해 망상동 주택</figcaption></figure>
+      <div className="tl">
+        {[
+          ['01:08', '강릉 옥계면 남양리 발화', '발화', ''],
+          ['02:40', '망상동 만우마을 대피 문자', '발화 1시간 32분 뒤', ''],
+          ['05:10', '망상동 마을까지 번짐', '발화 4시간 2분 뒤', 'hot'],
+          ['당일', '주민 228명 대피', '망상동 일대', ''],
+        ].map(([t, k, e, c], i) => [
+          i ? <Arrow key={t + 'a'} len={40} /> : null,
+          <div key={t} className={`cd ${c}`}><b>{t}</b><p className="k">{k}</p><p className="e">{e}</p></div>,
+        ])}
+      </div>
+      <p className="ins">문자를 받고 불이 닿기까지 2시간 30분이 있었지만 혼자 걷지 못하는 주민을 누가 어떤 차로 옮길지는 정해지지 않았습니다.</p>
+      <p className="src">출처: 연합뉴스와 뉴스핌(2022. 3. 5.)</p>
     </div>
-    <p className="c-src b-in">출처: 연합뉴스와 뉴스핌</p>
   </V>
 );
 
@@ -434,14 +438,30 @@ const DATA = [
   ['firetruck', '소방 구급 자료 3종', '소방 인계 화면에 읍면동별 소방 도착 시간을 띄웁니다.'],
   ['car', '카카오모빌리티 길찾기', '도우미 화면에서 대피 경로가 산불 영향 범위를 지나는지 봅니다.'],
 ];
+const DATA2 = [
+  ['fire', '산불위험예보와 기상특보와 단기예보', '산불 여건과 확산 방향', '현황판과 상황판'],
+  ['pulse', '응급실 가용병상', '병원 빈 병상', '현황판과 소방 인계 화면'],
+  ['resi', '장애인편의시설과 산불통계', '현황판 카드', '오늘 여건 확인'],
+  ['welf', '장기요양기관', '요양시설과 주야간보호기관', '상황판 지도'],
+  ['safe', '민방위대피시설과 응급환자이송업', '대피시설과 이송 자원', '서버 조회 목록'],
+  ['firetruck', '소방 구급 자료 3종', '평시 구급 수요와 소방 도착 시간', '소방 인계 화면'],
+  ['car', '카카오모빌리티 길찾기', '대피 경로 확인', '산불 범위 통과 여부'],
+];
 export const Data = () => (
   <V id="v-data">
     <Title eye="Data Integration">공공데이터 9종과 소방 자료를 화면마다 판단 근거로 씁니다.</Title>
-    <div className="f-data b-in">
-      <div className="hd"><span>연결한 자료</span><span /><span>쓰이는 화면</span></div>
-      {DATA.map(([ic, k, s]) => (
-        <div key={k} className="row"><div className="a"><Ic n={ic} c="s56" /><b>{k}</b></div><Arrow len={56} /><p>{s}</p></div>
-      ))}
+    <div className="f-data2 b-in">
+      <div className="pn">
+        <div><b>공공데이터 9종</b><p>공공데이터포털과 기관 공개 API</p></div>
+        <div><b>소방 구급 자료 3종</b><p>소방청 구급통계<br />소방안전 빅데이터 플랫폼</p></div>
+        <div><b>서버에서 실시간 조회</b><p>네이버 클라우드 서버<br />조회 결과를 화면마다 전달</p></div>
+      </div>
+      <div className="gd">
+        {DATA2.map(([ic, src, k, use]) => (
+          <div key={k} className="cd"><Ic n={ic} c="s56" /><div><p className="sr">{src}</p><b>{k}</b><p className="us">{use}</p></div></div>
+        ))}
+        <p className="cs">출처: 공공데이터포털, 소방청<br />소방안전 빅데이터 플랫폼, 카카오모빌리티</p>
+      </div>
     </div>
   </V>
 );
