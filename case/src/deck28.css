@@ -480,3 +480,5 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-saydo2 .rw > :nth-child(1), .f-diff2 .rw > :nth-child(1) { grid-column: 1 / 5; }
 .f-saydo2 .rw > .ln, .f-diff2 .rw > .ln { grid-column: 5 / 7; width: calc(100% - 9px); justify-self: start; margin: 0; }
 .f-saydo2 .rw > :nth-child(3), .f-diff2 .rw > :nth-child(3) { grid-column: 7 / 13; }
+.f-hypo .o p .kc, .f-hypo .hy p .kc, .f-check .end .kc { display: block; }
+.f-check .end { text-align: center; }

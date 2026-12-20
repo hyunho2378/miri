@@ -157,14 +157,14 @@ export const Hypo = () => (
     <div className="f-hypo b-in">
       <div className="obs">
         <p className="lb">Observation</p>
-        <div className="o"><Ic n="pulse" c="s72" /><div><b>재난문자</b><p>대피 명령은 휴대폰으로 바로 전해지지만 혼자 걷지 못하는 주민은 문자를 받아도 움직이지 못합니다.</p></div></div>
-        <div className="o"><Ic n="car" c="s72" /><div><b>이송 자원 부족</b><p>울진 삼척 산불 때 요양시설 이송 차량과 담당자가 모자랐습니다.</p></div></div>
+        <div className="o"><Ic n="pulse" c="s72" /><div><b>재난문자</b><p><K t="휴대폰으로 바로 오는 대피 명령|혼자 걷지 못하는 주민은 이동 불가" /></p></div></div>
+        <div className="o"><Ic n="car" c="s72" /><div><b>이송 자원 부족</b><p><K t="울진 삼척 산불 때|요양시설 이송 차량과 담당자 부족" /></p></div></div>
       </div>
       <Arrow len={96} />
       <div className="hy">
         <p className="lb">Hypothesis</p>
         <b>계산 도구 부재</b>
-        <p>재난 때 필요한 차와 담당자를 미리 계산해 주는 서비스가 없다고 봤습니다.</p>
+        <p><K t="재난 때 필요한 차와 담당자를|미리 계산하는 서비스 부재로 판단" /></p>
       </div>
     </div>
   </V>
@@ -346,7 +346,7 @@ export const Different = () => (
     <div className="f-diff2 b-in">
       <h3 className="o">기존 방식</h3><span /><h3 className="n">미리</h3>
       {[
-        ['doc', '1대1 지정만 있고|대피 기한 안 이송 가능 여부 미계산', 'split', '평시에 모자란 차와 사람 계산'],
+        ['doc', '대피 기한 안|이송 가능 여부 미계산', 'split', '평시에 모자란 차와 사람 계산'],
         ['car', '발령 뒤에야 차량 수배', 'tong', '발령 때 추천 배정으로|도우미와 차 확정'],
         ['firetruck', '옮기지 못할 주민을|발령 뒤에 파악', 'firetruck', '옮기지 못할 주민을|소방에 먼저 인계'],
       ].map(([ia, ta, ib, tb]) => (
@@ -488,7 +488,7 @@ export const AICheck = () => (
       <div className="tb">
         <div className="hd"><span>조건</span><span>찾은 사람</span><span>등급 일치</span><span>실제보다 가볍게</span><span>5번 모두 같은 등급</span></div>
         {T17.map((r) => <div key={r[0]} className="row">{r.map((c, j) => (j ? <p key={j}>{c}명</p> : <b key={j}>{c}</b>))}</div>)}
-        <p className="end">시험 서류 40명과 평가 서류 24명 기준입니다. 개인정보 문자열이 남은 경우는 0건이고 서류 1장을 평균 5.4초에 읽습니다.</p>
+        <p className="end"><K t="시험 서류 40명과 평가 서류 24명 기준|남은 개인정보 문자열 0건, 서류 1장 평균 5.4초" /></p>
       </div>
     </div>
   </V>

@@ -266,17 +266,25 @@ export const VoiceToDesign = () => (
 
 // ───── 실현 가능성 ─────
 const FEAS = [
-  ['av-dev', 'SafetyNevi 이상혁 개발자', '짧은 시간에 이렇게 많이 반영하셨다니 놀랍습니다.'],
-  ['av-prof', '충북대학교 행정학과 이주호 교수', '본 시스템 개발 자체는 매우 유용하다고 생각합니다.'],
-  ['av-dev', '김현규 개발자', '미리의 출처 표는 제가 본 학생 기획서 가운데 가장 꼼꼼합니다.'],
-  ['av-prof', '창신대학교 간호학과 김순희 교수', '실제 개발이 잘 되면 활용도가 매우 높다고 생각합니다.'],
+  ['av-prof', '한림대학교 데이터사이언스학부 유재용 교수', '3학년에 이 정도 수준이면|아주 훌륭함'],
+  ['av-prof', '한림대학교 이재화 교수', '짧은 시간에 많은 내용을|연구해 담은 기획'],
+  ['av-prof', '한림대학교 최정원 교수', '현장 작동에 필요한 정보를|고민한 점이 인상적'],
+  ['av-prof', '강원대학교 행정학과 최충익 교수', '사전 수요 예측과|이송 자원 배분 관점이 흥미로움'],
+  ['av-prof', '충북대학교 행정학과 이주호 교수', '시스템 개발 자체는|매우 유용'],
+  ['av-prof', '창신대학교 간호학과 김순희 교수', '실제 개발이 잘 되면|활용도가 매우 높음'],
+  ['av-prof', '세명대학교 나영우 교수', '시나리오 장면 6개가|모두 타당'],
+  ['av-prof', '호남대학교 문현철 교수', '재난 취약자 이송을 다룬|의미 깊은 연구'],
+  ['av-dev', 'SafetyNevi 이상혁 개발자', '짧은 시간에|많이 반영해 놀람'],
+  ['av-dev', '김현규 개발자', '출처 표는 본 학생 기획서 가운데|가장 꼼꼼'],
+  ['av-dev', '경상국립대학교 문기준 개발자', '서비스 디자인이 뛰어나|유용성을 충분히 달성'],
+  ['doc', '디멘시아뉴스 황교진 기자', '재난문자 이후 실제 대피까지|이어 주는 의미 있는 시도'],
 ];
 export const Feasibility = () => (
   <V id="v-feas">
-    <Title eye="Feasibility">전문가 평가로 본 미리의 실현 가능성</Title>
-    <div className="g-feas b-in">
+    <Title eye="Feasibility">자문 전문가 평가로 본 미리의 실현 가능성</Title>
+    <div className="g-feas2 b-in">
       {FEAS.map(([av, who, q]) => (
-        <section key={who}><Ic n={av} c="s64" /><p>“{q}”</p><cite>{who}</cite></section>
+        <section key={who}><Ic n={av} c="s48" /><p><K t={q} /></p><cite>{who}</cite></section>
       ))}
     </div>
   </V>
@@ -305,27 +313,25 @@ export const Impact = () => (
 );
 
 // ───── 확산 계획과 다음 확장 ─────
+const SPREAD = [['동해시 탁상 훈련에서|훈련 발령 시범 운영', ''], ['공공기관용 클라우드 이전과|차량 사전 협약 체결', '보안인증 CSAP'], ['강원 동해안 산불|위험 시군으로 확대', '2027 한림 G-Lab@동해 연구과제와 연계'], ['강원 18개 시군에|같은 방식 적용', '']];
+const EXT = [['doc', '명부 연계', '개인정보 영향 검토 뒤|읍면동 명부 연계', '동해시'], ['car', '차량 협약', '공용차량과 기관 차량의|약속 여부와 협약 규모', '동해시 교통 담당'], ['shield', '정원 설정값', '소방과 요양시설 협의로|정원과 탑승 시간 갱신', '동해소방서와 요양시설'], ['sparkle', 'AI 판독', '전문가 라벨 정답 확대와|판정 기준표 고도화', '개발팀과 자문 전문가']];
+const GAIN = [['av-official', '동해시', '협약할 차 대수를|산불 전에 확정'], ['av-fire', '소방', '옮기지 못할 주민을|기한 전에 위치와 함께 인수'], ['av-elder', '주민과 도우미', '설치 없이 이동 지원 사전 확인|도우미는 불이익 없이 수락 결정'], ['av-taxi', '운수회사와 돌봄 기관', '필요 대수 평시 확인과|시와 사전 협약 협의']];
 export const Scale = () => (
   <V id="v-scale">
-    <Title eye="Next Steps">동해시 훈련에서 시작해 강원 18개 시군으로 넓힙니다.</Title>
-    <div className="g-scale b-in">
-      <div className="road">
+    <Title eye="Next Steps">동해시 훈련에서 시작해 강원 18개 시군으로 확산</Title>
+    <div className="g-scale2 b-in">
+      <section>
         <p className="cap">확산 계획</p>
-        <ol>
-          {[['동해시 탁상 훈련에서|훈련 발령 시범 운영', ''], ['공공기관용 클라우드로 옮기고|차량 사전 협약 체결', '보안인증 CSAP'], ['강원 동해안|산불 위험 시군으로 확대', '2027 한림 G-Lab@동해 연구과제와 연계'], ['강원 18개 시군에|같은 방식 적용', '']].flatMap(([k, v], i) => [
-            ...(i ? [<Arrow key={`a${i}`} len={48} />] : []),
-            <li key={k}><em>{String(i + 1).padStart(2, '0')}</em><b><K t={k} /></b>{v ? <span>{v}</span> : null}</li>,
-          ])}
-        </ol>
-      </div>
-      <div className="next">
-        <p className="cap">다음 확장</p>
-        <div className="cols">
-          {[['doc', '명부 연계', '개인정보 영향 검토 뒤|읍면동 명부 연계', '동해시'], ['car', '차량 협약', '공용차량과 기관 차량과|교통 부서 요청 차량의|약속 여부와 협약 규모', '동해시 교통 담당'], ['shield', '정원 설정값', '소방과 요양시설 협의로|정원과 탑승 시간 갱신', '동해소방서와 요양시설'], ['sparkle', 'AI 판독', '전문가 라벨을 더한 정답 확대와|판정 기준표 고도화', '개발팀과 자문 전문가']].map(([ic, k, v, who]) => (
-            <section key={k}><Ic n={ic} c="s72" /><b>{k}</b><p><K t={v} /></p><em><span>협의할 곳</span>{who}</em></section>
-          ))}
-        </div>
-      </div>
+        <ol>{SPREAD.map(([k, v], i) => <li key={k}><em>{String(i + 1).padStart(2, '0')}</em><div><b><K t={k} /></b>{v ? <span>{v}</span> : null}</div></li>)}</ol>
+      </section>
+      <section>
+        <p className="cap">확장</p>
+        <ol>{EXT.map(([ic, k, v, who]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p><span>협의할 곳 {who}</span></div></li>)}</ol>
+      </section>
+      <section>
+        <p className="cap">이해관계자별 기대 효과</p>
+        <ol>{GAIN.map(([ic, k, v]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p></div></li>)}</ol>
+      </section>
     </div>
   </V>
 );
