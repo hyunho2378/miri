@@ -559,3 +559,7 @@
 #v-lessons .g-les2 li > .in > p.d .kc { display: block; }
 #v-lessons .g-les2 li { grid-template-rows: 1fr; gap: 0; }
 #v-lessons .g-les2 li, #v-lessons .g-les2 li:nth-child(n+4) { grid-column: span 3; }
+/* 12. 21. 배운 점 2x2: 카드 크기에 맞춰 글 단계 올림 */
+#v-lessons .g-les2 .tg { font-size: 26px; }
+#v-lessons .g-les2 b { font-size: 46px; }
+#v-lessons .g-les2 li > .in > p.d { margin-top: 28px; font-size: 31px; line-height: 1.55; }
