@@ -162,14 +162,14 @@ export const SayDo = () => (
     <div className="f-saydo b-in">
       <div className="hd"><p>Say<span>담당자 답변</span></p><p className="do">Do<span>실제 기록</span></p></div>
       {[
-        ['지정을 해서 그분들 대피하게끔 (중략) 구조를 만들어 놨어요', '망상동 배종수 주무관', '지정만 하고 출동할 수 있는지는 확인하지 않았습니다.', '막 발로 뛰면서 대피 먼저 시켰으니까', '옥계 산불 당시 망상동 배종수 주무관'],
-        ['통반장과 자율방재단 인력의 거동불편자 1대1 매칭', '동해시청 안전과', '1대1 매칭을 실제로 운용한 사례가 없습니다.', '실제 사례는 없으나 대피지원단 인원이 실제 상황 발생 시 상이할 것으로 판단됨', '동해시청 안전과'],
-        ['명단이 바뀌면 명단을 추가로 보충을 하고 하라고 문서가 내려오니까', '망상동 배종수 주무관', '명부는 1년에 1번만 고칩니다.', '이사 간 사람과 “보행 가능”으로 남은 어르신이 그대로인 명부', '파주소방서 소방관'],
-      ].map(([a, aw, gap, b, bw]) => (
+        ['지정을 해서 그분들 대피하게끔 (중략) 구조를 만들어 놨어요', '망상동 배종수 주무관', '산불 당일 담당 공무원이 직접 대피', '막 발로 뛰면서 대피 먼저 시켰으니까', '연락과 지휘를 맡는 동 재난 담당자가|체계 없이 집집마다 뛰어다니며 대피시킴', '망상동 배종수 주무관, 2022년 옥계 산불'],
+        ['통반장과 자율방재단 인력의 거동불편자 1대1 매칭', '동해시청 안전과', '1대1 매칭 실제 운용 사례 없음', '실제 상황 발생 시 상이할 것으로 판단됨', '지정한 사람이 산불 당일 실제로 올지|시도 장담하지 못하는 상태', '동해시청 안전과 서면 답변'],
+        ['명단이 바뀌면 (중략) 보충을 하라고 문서가 내려오니까', '망상동 배종수 주무관', '명부 수정은 1년에 1번', '이사 간 사람과 “보행 가능”으로 남은 어르신이 그대로인 명부', '그 사이 몸이 나빠진 어르신도|명부에는 혼자 걸을 수 있는 사람으로 남음', '파주소방서 소방관'],
+      ].map(([a, aw, gap, b, ctx, bw], i) => (
         <div key={a} className="row">
           <div className="say"><p>“{a}”</p><cite>{aw}</cite></div>
           <Arrow len={72} />
-          <div className="do"><em>{gap}</em><p>{b}</p><cite>{bw}</cite></div>
+          <div className="do"><em>{gap}</em><p>{i < 2 ? `“${b}”` : b}</p><p className="ctx"><K t={ctx} /></p><cite>{bw}</cite></div>
         </div>
       ))}
     </div>
@@ -200,7 +200,7 @@ export const Whys = () => (
 // ───── 진짜 문제(화살표 3번) ─────
 export const Real = () => (
   <V id="v-problem" steps={3}>
-    <Title eye="Problem Reframing">진짜 문제</Title>
+    <Title eye="Problem Definition">진짜 문제 정의</Title>
     <div className="f-real" data-noanim="">
       <section className="s1"><p className="lb">처음 생각한 문제</p><p className="t"><K t="차와 사람이 모자라서|거동이 불편한 주민을|대피 기한 안에 옮기지 못한다." /></p></section>
       <section className="s2"><p className="lb">현장에서 확인한 사실</p><p className="t">도와줄 사람과 차는 이미 정해져 있었다.</p></section>

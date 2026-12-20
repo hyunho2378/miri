@@ -325,3 +325,8 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-diff2 .ln { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
 .f-diff2 .ln::before { display: none; }
 .f-diff2 .ln::after { width: 18px; height: 18px; right: -9px; }
+
+/* Say vs Do: 맥락 줄 추가, 회색 글자 없음 */
+.f-saydo .do .ctx { margin-top: 10px; font-size: 22px; font-weight: 500; line-height: 1.55; color: var(--ink); }
+.f-saydo .do .ctx .kc { display: block; }
+.f-saydo cite, .f-saydo .hd span { color: var(--ink); }
