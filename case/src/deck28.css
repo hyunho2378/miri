@@ -256,3 +256,38 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-ana .tx b { display: block; margin: 6px 0 8px; font-size: 26px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em; color: var(--ink); }
 .f-ana .tx p:last-child { font-size: 21px; font-weight: 500; line-height: 1.6; color: var(--ink); }
 .f-ana .hi .tg { color: var(--blue); } .f-ana .lo .tg { color: var(--red); }
+
+/* 화살표: 이해관계자 지도와 같은 굵은 그라데이션 화살표 */
+.f-arw.r { height: 52px; }
+.f-arw.u, .f-arw.d { width: 52px; }
+.f-arw.r::before { left: 0; right: 34px; top: 16px; height: 20px; background: linear-gradient(90deg, rgba(141, 182, 255, 0) 0%, #8DB6FF 45%, #1E6EF4 100%); }
+.f-arw.u::before { top: 34px; bottom: 0; left: 16px; width: 20px; background: linear-gradient(0deg, rgba(141, 182, 255, 0) 0%, #8DB6FF 45%, #1E6EF4 100%); }
+.f-arw.d::before { top: 0; bottom: 34px; left: 16px; width: 20px; background: linear-gradient(180deg, rgba(141, 182, 255, 0) 0%, #8DB6FF 45%, #1E6EF4 100%); }
+.f-arw.r i { right: 0; top: 0; border-top: 26px solid transparent; border-bottom: 26px solid transparent; border-left: 36px solid #1E6EF4; }
+.f-arw.u i { top: 0; left: 0; border-left: 26px solid transparent; border-right: 26px solid transparent; border-bottom: 36px solid #1E6EF4; border-top: 0; }
+.f-arw.d i { bottom: 0; left: 0; border-left: 26px solid transparent; border-right: 26px solid transparent; border-top: 36px solid #1E6EF4; border-bottom: 0; }
+
+/* Say vs Do: 화살표가 두 글 사이를 채우고 양쪽 간격을 같게 */
+.f-saydo { grid-template-columns: auto minmax(160px, 1fr) auto; column-gap: 48px; }
+.f-saydo .row .f-arw { width: 100% !important; justify-self: stretch; }
+
+/* 사용자 조사: 사진 칸과 아래 묶음 칸을 같은 격자로, 인원 수는 제목 바로 옆 */
+.f-res .photos { grid-template-columns: 1.25fr repeat(3, 1fr); column-gap: 48px; }
+.f-res h3 span { margin-left: 0; }
+
+/* 발상 과정: 아이콘과 제목 줄을 위로 맞춤, 화살표는 아이콘 높이 가운데 */
+.f-method .fs { align-items: flex-start; }
+.f-method section { justify-content: flex-start; }
+.f-method .fs .f-arw { margin-top: 34px; }
+
+/* 연결 표시: 화살표 대신 원선(가는 선과 끝 점) */
+.f-arw.r { height: 12px; }
+.f-arw.u, .f-arw.d { width: 12px; }
+.f-arw.r::before { left: 0; right: 6px; top: 5px; height: 2px; background: var(--blue); }
+.f-arw.u::before { top: 6px; bottom: 0; left: 5px; width: 2px; background: var(--blue); }
+.f-arw.d::before { top: 0; bottom: 6px; left: 5px; width: 2px; background: var(--blue); }
+.f-arw i, .f-arw.r i, .f-arw.u i, .f-arw.d i { border: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+.f-arw.r i { right: 0; top: 0; left: auto; }
+.f-arw.u i { top: 0; left: 0; }
+.f-arw.d i { bottom: 0; top: auto; left: 0; }
+.f-method .fs .f-arw { margin-top: 54px; }

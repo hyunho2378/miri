@@ -1,5 +1,5 @@
 // 최종 발표 넘김 화면 4판(12. 19. 지적 반영). 머리말은 영문 UX 용어, 회색 판 없이 흰 바탕과 그림자, 반점과 날짜 없음.
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { V, Title, Ic, Bubble, SCORES } from './Deck25.jsx';
 import { RESEARCH as VOICES } from './caseCopy3.js';
 import { REAL } from './caseCopy4.js';
@@ -270,8 +270,9 @@ export function Map3D() {
       {Object.entries(MN).map(([id, [x, y, name, w = TW]]) => (
         <g key={id} className="tile">
           <rect x={x} y={y} width={w} height={TH} rx="22" fill="url(#tile-g)" filter="url(#tile-sh)" />
-          <image href={`/v3/ic/${id}.png`} x={x + 22} y={y + 20} width="64" height="64" />
-          <text className="nm" x={x + 100} y={y + 62}>{name}</text>
+          <foreignObject x={x} y={y} width={w} height={TH}>
+            <div className="tile-in"><img src={`/v3/ic/${id}.png`} alt="" /><span>{name}</span></div>
+          </foreignObject>
         </g>
       ))}
       <g className="hub">
@@ -364,11 +365,19 @@ const MANDA = [
   ['불참 도우미 대체', ['수락과 불가 응답', '10분 미응답 시 다음 도우미', '대체 도우미 추천', '개인 차량 등록', '소방 지원 요청', '동 담당자 휴대폰 현황', '보고 다시 보내기', '출발과 도착 보고']],
   ['사전 이송 약속', ['도우미 참여 동의', '본인 동의서와 대리인 칸', '승용차 사전 협약', '가명정보로 명부 계산', '휠체어 특장차 탑승 조건', '통반장 명단 확인', '생활지원사 소식 경로', '소방 사전 인계 목록']],
 ];
+// 서비스에 쓰지 않은 아이디어(수렴 장에서 기준에 맞지 않아 대체 방법으로 바꿈). 나머지는 미리 화면에 들어감
+const MANDA_DROP = ['개인 차량 등록', '가명정보로 명부 계산'];
 export const Manda = () => {
+  const [st, setSt] = useState(0);
+  useEffect(() => {
+    const el = document.getElementById('v-mandala'); if (!el) return undefined;
+    const on = (e) => setSt(e.detail); el.addEventListener('deckstep', on);
+    return () => el.removeEventListener('deckstep', on);
+  }, []);
   return (
-    <V id="v-mandala">
-      <Title eye="Mandal-Art">만다라트</Title>
-      <div className="d-manda b-in">
+    <V id="v-mandala" steps={2}>
+      <Title eye="Mandal-Art">{st ? '만다라트 아이디어 24개 중 22개를 미리에 반영' : '만다라트'}</Title>
+      <div className={`d-manda b-in${st ? ' used' : ''}`}>
         {MANDA.map(([c, cells], i) => {
           const g = [...cells.slice(0, 4), c, ...cells.slice(4)];
           return (
@@ -376,7 +385,7 @@ export const Manda = () => {
               <em>HMW {nn(i)}</em>
               <div className="g">
                 {g.map((t, j) => (
-                  <span key={t} className={j === 4 ? 'c' : ''}>{t}</span>
+                  <span key={t} className={j === 4 ? 'c' : MANDA_DROP.includes(t) ? 'drop' : 'ok'}>{t}{j !== 4 && MANDA_DROP.includes(t) ? <small>제외</small> : null}</span>
                 ))}
               </div>
             </div>

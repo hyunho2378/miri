@@ -28,7 +28,7 @@ export const Topic = () => (
 // ───── POV와 HMW ─────
 export const Hmw = () => (
   <V id="v-hmw">
-    <Title eye="POV & HMW">동 재난 담당자의 관점과 HMW 질문 3개</Title>
+    <Title eye="POV & HMW">동 재난 담당자의 관점과 HMW</Title>
     <div className="g-hmw b-in">
       <div className="pov">
         <Ic n="av-official" c="s120" />
@@ -39,29 +39,33 @@ export const Hmw = () => (
         </div>
       </div>
       <ol className="hm">
-        {REAL.hmw.map((h, i) => <li key={h}><p className="tg">HMW {nn(i)}</p><p className="q">{h}</p></li>)}
+        {['불이 나기 전에 옮기지 못할|사람이 몇 명인지 알 수 있을까?', '안 오는 사람이 있어도|다음 사람을 바로 찾을 수 있을까?', '사람과 기관이|미리 약속을 맺을 수 있을까?'].map((h, i) => (
+          <li key={h}><p className="tg">HMW {nn(i)}</p><p className="lead">어떻게 하면</p><p className="q"><K t={h} /></p></li>
+        ))}
       </ol>
     </div>
   </V>
 );
 
-// ───── 수렴 ─────
+// ───── 수렴: 열마다 가운데 정렬, 위 아이디어와 아래 대체 방법을 원선으로 잇고 모든 열의 줄 높이를 맞춘다 ─────
 export const Converge = () => (
   <V id="v-converge">
     <Title eye="Convergence">기준에 맞지 않은 아이디어 4개와 대체 방법</Title>
     <div className="g-conv b-in">
-      <p className="crit">바람직성과 실현 가능성과 지속 가능성 3가지 기준으로 걸렀습니다.</p>
+      <p className="crit">바람직성과 실현 가능성과 지속 가능성 3가지 기준</p>
       <div className="cols">
         {[
-          ['가명정보로 명부 계산', '지속 가능성', '재난 이송용 정보는 가명정보 특례 적용이 어렵다는 안내를 받았습니다.', '본인 동의서로 정보 수집'],
-          ['택시와 버스를 확정 차량으로 계산', '바람직성', '교통 부서가 산불이 난 뒤에 요청하는 차라 도착 여부가 불확실합니다.', '미확정 차량으로 따로 계산'],
-          ['주민 개인 차량 등록', '실현 가능성', '기술고문 자문 결과 계산 대상에서 뺐습니다.', '협약 승용차로 계산'],
-          ['AI가 주민별 차량과 도우미를 직접 배정', '바람직성', '배정은 담당자가 서류 원문과 대조한 뒤 확정해야 합니다.', 'AI는 서류 판독만 맡고 배정은 계산 규칙으로 처리'],
+          ['가명정보로|명부 계산', '지속 가능성', '가명정보 특례|적용이 어렵다는 안내', '본인 동의서로|정보 수집'],
+          ['택시와 버스를|확정 차량으로 계산', '바람직성', '산불 뒤 요청하는 차라|도착 여부 불확실', '미확정 차량으로|따로 계산'],
+          ['주민 개인|차량 등록', '실현 가능성', '기술고문 자문으로|계산 대상 제외', '협약 승용차로|계산'],
+          ['AI가 차량과|도우미 직접 배정', '바람직성', '담당자가 원문 대조 뒤|확정 필요', 'AI는 판독만|배정은 계산 규칙'],
         ].map(([idea, c, why, to]) => (
           <section key={idea}>
-            <div className="from"><em>{c}</em><b>{idea}</b><p>{why}</p></div>
-            <Arrow d="d" len={64} />
-            <div className="to"><em>대체 방법</em><b>{to}</b></div>
+            <em className="tg">{c}</em>
+            <b className="idea"><K t={idea} /></b>
+            <p className="why"><K t={why} /></p>
+            <span className="ld"><i>대체</i></span>
+            <b className="to"><K t={to} /></b>
           </section>
         ))}
       </div>

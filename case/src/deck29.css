@@ -216,3 +216,25 @@
 .g-scale .cols p { margin-top: 10px; font-size: 22px; font-weight: 500; line-height: 1.6; color: var(--ink); }
 .g-scale .cols em { display: block; margin-top: 16px; font-style: normal; font-size: 20px; font-weight: 700; color: var(--blue); }
 .g-scale .cols em span { color: var(--sub); margin-right: 10px; }
+
+/* HMW: 흰 카드 3장, 내용 세로 가운데, 줄 길이 맞춤 */
+.g-hmw .hm { gap: 48px; }
+.g-hmw .hm li { min-height: 260px; padding: 40px 44px; border-radius: 24px; background: #fff; box-shadow: 0 8px 32px rgba(17, 18, 20, 0.10); display: flex; flex-direction: column; justify-content: center; }
+.g-hmw .hm .lead { margin-top: 16px; font-size: 22px; font-weight: 700; color: var(--sub); }
+.g-hmw .hm .q { margin-top: 6px; font-size: 28px; line-height: 1.5; }
+.g-hmw .hm .q .kc { display: block; }
+
+/* 수렴: 원선 연결, 가운데 정렬, 모든 열 같은 줄 높이 */
+.g-conv .crit { font-size: 24px; font-weight: 700; color: var(--sub); }
+.g-conv .cols { margin-top: 24px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: 48px; align-content: center; }
+.g-conv section { display: contents; }
+.g-conv section > * { justify-self: center; text-align: center; }
+.g-conv .tg { grid-row: 1; margin: 0 0 14px; font-style: normal; font-size: 21px; font-weight: 800; color: var(--red); }
+.g-conv .idea { grid-row: 2; display: block; font-size: 30px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); }
+.g-conv .why { grid-row: 3; margin-top: 14px; font-size: 21px; font-weight: 500; line-height: 1.6; color: var(--sub); }
+.g-conv .ld { grid-row: 4; position: relative; width: 2px; min-height: 150px; margin: 28px 0; background: var(--blue); }
+.g-conv .ld::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); transform: translateX(-50%); }
+.g-conv .ld i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 18px; border-radius: 12px; background: var(--blue); color: #fff; font-style: normal; font-size: 20px; font-weight: 800; white-space: nowrap; }
+.g-conv .to { grid-row: 5; display: block; font-size: 32px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--blue); }
+.g-conv .cols { grid-template-rows: auto auto auto 180px auto; align-content: center; flex: 1; }
+.g-conv .ld { min-height: 0; margin: 36px 0; }

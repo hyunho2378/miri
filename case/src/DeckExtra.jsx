@@ -118,6 +118,8 @@ function revealAt(y, delay = 0) {
   document.querySelectorAll('.portfolio > section').forEach((s) => { const t = s.getBoundingClientRect().top + window.scrollY; if (Math.abs(t - y) < 12) sec = s; });
   if (!sec || sec === lastRevealed) return;
   lastRevealed = sec;
+  // 장 안 요소 등장 효과도 끈다
+  if (sec) return;
   if (sec.hasAttribute('data-static')) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const head = sec.querySelectorAll('.c-head');
@@ -164,12 +166,9 @@ export function useDeckNav() {
     const update = () => { const l = stops(); setPos([cur(l) + 1, l.length]); };
     const goTo = (k) => {
       const l = stops(); const i = Math.max(0, Math.min(l.length - 1, k)); const d = Math.abs(l[i] - window.scrollY);
-      busy.current = true;
-      const dur = Math.min(1.2, 0.55 + d / 3000);
-      gsap.killTweensOf(window);
-      gsap.to(window, { scrollTo: { y: l[i], autoKill: false }, duration: dur, ease: 'power2.inOut', onComplete: () => { busy.current = false; setPos([i + 1, l.length]); } });
-      revealAt(l[i], dur * 0.5);
-      setTimeout(() => { busy.current = false; }, dur * 1000 + 150);
+      // 장 넘김 효과 없이 바로 바꾼다(발표 속도 우선)
+      void d; gsap.killTweensOf(window); busy.current = false;
+      window.scrollTo(0, l[i]); setPos([i + 1, l.length]);
     };
     // 장 안 단계: data-steps가 있는 장은 화살표를 먼저 장 안 단계에 쓰고, 끝난 뒤 다음 장으로 간다
     const inner = (dir) => {
@@ -198,7 +197,7 @@ export function useDeckNav() {
       }
     };
     let lock = 0;
-    const onWheel = (e) => { if (e.target.closest?.('.layer-scroll')) return; e.preventDefault(); const now = Date.now(); if (now - lock < 650 || Math.abs(e.deltaY) < 12) return; lock = now; step(e.deltaY > 0 ? 1 : -1); };
+    const onWheel = (e) => { if (e.target.closest?.('.layer-scroll')) return; e.preventDefault(); const now = Date.now(); if (now - lock < 250 || Math.abs(e.deltaY) < 12) return; lock = now; step(e.deltaY > 0 ? 1 : -1); };
     let ty = null;
     const onTs = (e) => { ty = e.touches[0].clientY; };
     const onTe = (e) => { if (ty == null) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) step(d > 0 ? 1 : -1); ty = null; };
