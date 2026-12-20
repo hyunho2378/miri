@@ -320,16 +320,16 @@ export const Scale = () => (
     <Title eye="Next Steps">동해시 훈련에서 시작해 강원 18개 시군으로 확산</Title>
     <div className="g-scale2 b-in">
       <section>
+        <p className="cap">이해관계자별 기대 효과</p>
+        <ol className="cards">{GAIN.map(([ic, k, v]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p></div></li>)}</ol>
+      </section>
+      <section>
         <p className="cap">확산 계획</p>
         <ol>{SPREAD.map(([k, v], i) => <li key={k}><em>{String(i + 1).padStart(2, '0')}</em><div><b><K t={k} /></b>{v ? <span>{v}</span> : null}</div></li>)}</ol>
       </section>
       <section>
         <p className="cap">확장</p>
         <ol>{EXT.map(([ic, k, v, who]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p><span>협의할 곳 {who}</span></div></li>)}</ol>
-      </section>
-      <section>
-        <p className="cap">이해관계자별 기대 효과</p>
-        <ol>{GAIN.map(([ic, k, v]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p></div></li>)}</ol>
       </section>
     </div>
   </V>

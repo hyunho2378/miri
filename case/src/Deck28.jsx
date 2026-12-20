@@ -453,7 +453,7 @@ export const Data = () => (
       <div className="pn">
         <div><b>공공데이터 9종</b><p>공공데이터포털과 기관 공개 API</p></div>
         <div><b>소방 구급 자료 3종</b><p>소방청 구급통계<br />소방안전 빅데이터 플랫폼</p></div>
-        <div><b>서버에서 실시간 조회</b><p>네이버 클라우드 서버<br />조회 결과를 화면마다 전달</p></div>
+        <div><b>서버 실시간 조회</b><p>네이버 클라우드 서버<br />조회 결과를 화면마다 전달</p></div>
       </div>
       <div className="gd">
         {DATA2.map(([ic, src, k, use]) => (

@@ -483,3 +483,5 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-hypo .o p .kc, .f-hypo .hy p .kc, .f-check .end .kc { display: block; }
 .f-check .end { text-align: center; }
 .d-bp.b-in { margin-top: 48px; }
+/* 원선: 5~6칸 안에서 양쪽 40px 띄움 */
+.f-saydo2 .rw > .ln, .f-diff2 .rw > .ln { width: auto; justify-self: stretch; margin: 0 49px 0 40px; }

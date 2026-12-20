@@ -391,3 +391,6 @@
 .g-scale2 li span { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--blue); }
 .g-feas2 section { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; }
 .g-feas2 .c-ic { display: none; }
+.g-scale2 .cap { border-bottom: 0; padding-bottom: 8px; }
+.g-scale2 ol.cards { row-gap: 14px; }
+.g-scale2 ol.cards li { border: 2px solid var(--blue); border-radius: 16px; padding: 0 20px; }
