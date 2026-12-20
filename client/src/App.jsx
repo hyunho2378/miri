@@ -10,6 +10,7 @@ import Toast from './components/ui/Toast.jsx'
 import GlobalTooltip from './components/ui/GlobalTooltip.jsx'
 import { LangProvider } from './i18n/LangContext.jsx'
 import AutoDemo, { DemoStart } from './demo/AutoDemo.jsx'
+import EmbedPlay from './demo/EmbedPlay.jsx'
 
 const loaders = {
   Overview: () => import('./pages/console/OverviewPage.jsx'),
@@ -105,6 +106,7 @@ export default function App() {
         <Toast />
         <GlobalTooltip />
         <AutoDemo />
+          <EmbedPlay />
         <ErrorBoundary>
         <Suspense fallback={<div className="min-h-screen bg-canvas" aria-busy="true" />}>
           <Routes>
