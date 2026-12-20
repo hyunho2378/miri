@@ -76,10 +76,10 @@ function intakeDocs(at, DAY) {
       image: '/images/intake/docs/doc-e.webp', uploadedAt: at, status: 'pending',
       transcript: '재난취약자 명부 순번 성명 마을 거동 상태 보호자 순번 1 [이름 가림] 거동 상태 누워서만 생활함 산소발생기 사용 보호자 동행 필요 순번 2 [이름 가림] 거동 상태 휠체어 사용 혼자 이동 어려움 순번 3 [이름 가림] 거동 상태 지팡이 짚고 부축 받으면 이동 가능 순번 4 [이름 가림] 거동 상태 혼자 걸을 수 있음 청력 약함 1, 2번 대상자는 대피 시 반드시 보호자와 함께 이동',
       results: [
-        { personCode: 'MS-02-901', grade: 'bed', tags: ['bedridden', 'oxygen', 'guardian'], quote: '누워서만 생활함 산소발생기 사용', confidence: 'high', box: [40.5, 34.5, 45, 6] },
-        { personCode: 'MS-02-902', grade: 'wheelchair', tags: [], quote: '휠체어 사용 혼자 이동 어려움', confidence: 'high', box: [40.5, 42.5, 31, 6] },
-        { personCode: 'MS-02-903', grade: 'assist', tags: [], quote: '지팡이 짚고 부축 받으면 이동 가능', confidence: 'mid', box: [40.5, 49.5, 32, 6] },
-        { personCode: 'MS-02-904', grade: 'walk', tags: ['hearing'], quote: '혼자 걸을 수 있음 청력 약함', confidence: 'high', box: [40.5, 56, 28, 6.5] }
+        { personCode: 'MS-02-901', grade: 'bed', tags: ['bedridden', 'oxygen', 'guardian'], quote: '누워서만 생활함 산소발생기 사용', confidence: 'high', box: [41, 35.5, 44, 5] },
+        { personCode: 'MS-02-902', grade: 'wheelchair', tags: [], quote: '휠체어 사용 혼자 이동 어려움', confidence: 'high', box: [41, 42.5, 30, 5] },
+        { personCode: 'MS-02-903', grade: 'assist', tags: [], quote: '지팡이 짚고 부축 받으면 이동 가능', confidence: 'mid', box: [41, 49.5, 32, 5.5] },
+        { personCode: 'MS-02-904', grade: 'walk', tags: ['hearing'], quote: '혼자 걸을 수 있음 청력 약함', confidence: 'high', box: [41, 56, 27, 5.5] }
       ]
     },
     {
@@ -87,7 +87,7 @@ function intakeDocs(at, DAY) {
       image: '/images/intake/docs/doc-c.webp', uploadedAt: at, status: 'pending',
       transcript: '장기요양 방문요양 급여제공 기록지 수급자 성명 [이름 가림] 신체활동지원 세면도움 식사도움 체위변경 이동도움 화장실 이동 및 배변 도움 특이사항 침대에서 거의 못 일어나심 기저귀 사용 딸 연락 필요',
       results: [
-        { personCode: 'BS-01-901', grade: 'bed', tags: ['bedridden', 'guardian'], quote: '침대에서 거의 못 일어나심', confidence: 'low', box: [7.5, 79.5, 48, 5] }
+        { personCode: 'BS-01-901', grade: 'bed', tags: ['bedridden', 'guardian'], quote: '침대에서 거의 못 일어나심', confidence: 'low', box: [8.5, 79.6, 46.5, 4.2] }
       ]
     },
     {
@@ -95,9 +95,37 @@ function intakeDocs(at, DAY) {
       image: '/images/intake/docs/doc-f.webp', uploadedAt: at - 20 * DAY, status: 'pending',
       transcript: '사례관리 상담 기록 대상자 [이름 가림] 배우자 [이름 가림] 상담 내용 보행기 이용 천천히 이동 배우자도 보행 시 도움이 필요함(줄 그어 지움) 배우자도 거동이 불편하여 도움이 필요함(손글씨 수정)',
       results: [
-        { personCode: 'SH-03-901', grade: 'assist', tags: [], quote: '보행기 이용 천천히 이동', confidence: 'mid', box: [15.5, 45, 28, 4] },
+        { personCode: 'SH-03-901', grade: 'assist', tags: [], quote: '보행기 이용 천천히 이동', confidence: 'mid', box: [15, 45.3, 28, 3.4] },
         // 근거 문구가 전사문에 없는 결과. 손글씨 수정 칸을 잘못 읽은 사례로, 원문 대조에서 신뢰도 하로 떨어진다
-        { personCode: 'SH-03-902', grade: 'wheelchair', tags: [], quote: '휠체어로 이동', confidence: 'high', box: [15, 52, 76, 8] }
+        { personCode: 'SH-03-902', grade: 'wheelchair', tags: [], quote: '휠체어로 이동', confidence: 'high', box: [15, 52, 76, 7.5] }
+      ]
+    },
+    // 물에 젖어 거동 칸이 번진 카드. 번진 칸은 판독 불가로 두고 배정 계산은 휠체어로 잡는다
+    {
+      id: 'DOC-0004', kind: 'card', name: '부곡동 대피 지원 카드', villageCode: 'BG-01',
+      image: '/images/intake/docs/doc-a-wet.webp', uploadedAt: at, status: 'pending',
+      transcript: '재난취약자 대피 지원 카드 성명 주소 거동 상태 보호자 연락 비고 [이름 가림] 거동 상태 (물 얼룩으로 번져 읽을 수 없음) 비고 혼자 사심 [이름 가림] 거동 상태 걸을 수 있으나 치매 증상 있음 인솔 필요',
+      results: [
+        { personCode: 'BG-01-905', grade: 'unknown', tags: [], quote: '물 얼룩으로 번진 칸 판독 불가', confidence: 'low', box: [35.5, 31.5, 17, 11] },
+        { personCode: 'BG-01-906', grade: 'walk', tags: ['dementia'], quote: '걸을 수 있으나 치매 증상 있음 인솔 필요', confidence: 'mid', box: [36, 42.5, 24, 9] }
+      ]
+    },
+    // 흔들리고 어둡게 찍힌 사진. 글자 전체를 읽지 못해 다시 찍기를 요청한다
+    {
+      id: 'DOC-0005', kind: 'etc', name: '평릉동 방문 상담 일지', villageCode: 'CG-02',
+      image: '/images/intake/docs/doc-b-blur.webp', uploadedAt: at, status: 'pending',
+      transcript: '노인맞춤돌봄서비스 방문 상담 일지 (사진이 흔들리고 어두워 글자 판독 불가)',
+      results: [
+        { personCode: 'CG-02-905', grade: 'unknown', tags: [], quote: '사진 흔들림으로 글자 판독 불가', confidence: 'low', box: [20, 38, 50, 30] }
+      ]
+    },
+    // 쪽지 손글씨를 덧써서 알아보기 어려운 신청서. AI가 쪽지에 없는 문장을 근거로 내 원문 대조에서 걸린다
+    {
+      id: 'DOC-0006', kind: 'etc', name: '송정동 이웃 돌봄 신청서와 쪽지', villageCode: 'SJ-01',
+      image: '/images/intake/docs/doc-d-scrawl.webp', uploadedAt: at, status: 'pending',
+      transcript: '이웃 돌봄 지원 신청서 신청인 [이름 가림] 대상자 [이름 가림] 신청 사유 3층에 거주하시는 어르신이 최근에 거동이 불편해지셔서 일상생활에 도움이 필요해 보여 신청합니다 요청 내용 안부 확인 외출 및 이동 지원 쪽지 3층 할머니 (덧쓴 글씨) 엘리베이터 없음',
+      results: [
+        { personCode: 'SJ-01-905', grade: 'assist', tags: [], quote: '지팡이 짚고 이동', confidence: 'mid', box: [58.5, 43.5, 17, 6] }
       ]
     }
   ]
@@ -109,15 +137,15 @@ const SAMPLE_UPLOADS = [
     kind: 'card', name: '어달동 대피 지원 카드', villageCode: 'MH-02', image: '/images/intake/docs/doc-a.webp',
     transcript: '재난취약자 대피 지원 카드 성명 주소 거동 상태 보호자 연락 비고 [이름 가림] 거동 상태 휠체어 타고 계심 계단 있음 비고 혼자 사심 [이름 가림] 거동 상태 걸을 수 있으나 치매 증상 있음 인솔 필요',
     results: [
-      { personCode: 'MH-02-911', grade: 'wheelchair', tags: [], quote: '휠체어 타고 계심 계단 있음', confidence: 'high', box: [36, 33.5, 17.5, 8] },
-      { personCode: 'MH-02-912', grade: 'walk', tags: ['dementia'], quote: '걸을 수 있으나 치매 증상 있음 인솔 필요', confidence: 'mid', box: [36, 42.5, 24, 9] }
+      { personCode: 'MH-02-911', grade: 'wheelchair', tags: [], quote: '휠체어 타고 계심 계단 있음', confidence: 'high', box: [36.5, 33.5, 16.5, 7.5] },
+      { personCode: 'MH-02-912', grade: 'walk', tags: ['dementia'], quote: '걸을 수 있으나 치매 증상 있음 인솔 필요', confidence: 'mid', box: [36.5, 42.5, 23.5, 8.5] }
     ]
   },
   {
     kind: 'etc', name: '발한동 방문 상담 일지', villageCode: 'BH-01', image: '/images/intake/docs/doc-b.webp',
     transcript: '노인맞춤돌봄서비스 방문 상담 일지 대상자 [이름 가림] 생활지원사 [이름 가림] 방문 상담 내용 오늘 방문하여 안부 확인함 낙상 후 휠체어로 이동함 식사 잘 하심 통증은 이전보다 덜하다고 하심 집안 환경은 안전하게 정리되어 있음 다음 방문 때 확인',
     results: [
-      { personCode: 'BH-01-911', grade: 'wheelchair', tags: [], quote: '낙상 후 휠체어로 이동함', confidence: 'high', box: [19.5, 38.5, 42, 5] }
+      { personCode: 'BH-01-911', grade: 'wheelchair', tags: [], quote: '낙상 후 휠체어로 이동함', confidence: 'high', box: [19.5, 39.6, 41.5, 4.4] }
     ]
   },
   {

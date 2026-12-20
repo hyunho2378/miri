@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { docCare, reviewReasons } from '../../lib/aiCard.js'
 import { prefersReducedMotion } from '../motion/useReducedMotion.js'
 import { DIMENSIONS } from '../../lib/rubric.js'
+import { docMasks } from '../../lib/docMasks.js'
 import { GRADES } from '../../lib/shortage.js'
 import { TAGS } from '../../lib/intake.js'
 import Button from '../ui/Button.jsx'
@@ -19,6 +20,14 @@ export function DocImage({ src, alt, box }) {
   return (
     <div className="relative w-full overflow-hidden rounded-md bg-mute">
       <img src={src} alt={alt} className="block w-full h-auto" />
+      {docMasks(src).map(([x, y, w, h, r, label], i) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className="absolute flex items-center justify-center overflow-hidden whitespace-nowrap rounded-[4px] bg-text-pri text-[10px] font-bold leading-none text-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+          style={{ left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%`, transform: r ? `rotate(${r}deg)` : undefined }}
+        >{label}</span>
+      ))}
       {box && (
         <span
           aria-hidden="true"
@@ -46,12 +55,12 @@ export default function ReviewRow({ doc, result, villageLabel, kindLabel, canEdi
   const care = docCare(result)
   return (
     <div className="flex min-h-0 flex-1 flex-col" aria-label={`서류 ${doc.name}, 대상자 ${result.personCode}`}>
-      <div className="flex shrink-0 flex-wrap items-baseline gap-x-3 gap-y-1 pb-3">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 pb-3">
         <p className="type-title text-text-pri tabular-nums">{result.personCode}</p>
-        <span className="type-body-sm text-text-sec">{villageLabel}, {kindLabel}</span>
+        <span className="type-body-sm leading-none text-text-sec">{doc.name}</span>
         <span className="inline-flex items-center gap-2">
-          <AiCardButton />
-          <span className="type-body-sm text-text-sec">읽은 등급</span>
+          <AiCardButton className="-ml-1" />
+          <span className="type-body-sm text-text-sec">AI 초안</span>
           <GradeChip grade={result.grade} />
         </span>
         {canEdit && (
@@ -66,18 +75,18 @@ export default function ReviewRow({ doc, result, villageLabel, kindLabel, canEdi
         <div className="order-2 min-w-0 cq-sm:order-1 cq-sm:sticky cq-sm:top-0">
           <p className="mb-2 type-caption text-text-sec">원본 서류</p>
           <div ref={imageRef} tabIndex={-1} className="rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"><DocImage src={doc.image} alt={`${doc.name} 읽기 영역`} box={result.box} /></div>
-          <p className="mt-2 type-meta text-text-meta tabular-nums">{doc.name}, {doc.id}</p>
+          <p className="mt-2 flex gap-3 type-meta text-text-meta tabular-nums"><span>{doc.id}</span>{docMasks(doc.image).length > 0 && <span>개인정보 {docMasks(doc.image).length}곳 가림</span>}</p>
         </div>
         <div className="order-1 min-w-0 space-y-3 cq-sm:order-2">
           {reasons.length > 0 && (
             <div role="alert" className="rounded-md bg-warning-soft px-3 py-2 type-body-sm text-warning-text">
-              <p className="type-strong">확인 필요{result.gradeUncertain ? ', 확인 전까지 휠체어로 계산' : ''}</p>
+              <p className="type-strong">{result.gradeUncertain ? '확인 전까지 휠체어로 계산' : '확인 필요'}</p>
               <ul className="mt-1 space-y-1">{reasons.map((r) => (
                 <li key={r.key}>
                   <p>{r.label}</p>
                   {r.where && (
                     <button type="button" onClick={() => goWhere(r.target)} className="min-h-11 max-w-full rounded-md text-left type-meta text-warning-text underline underline-offset-2 md:min-h-0">
-                      확인할 곳: {r.where}
+                      확인할 곳 {r.where}
                     </button>
                   )}
                 </li>

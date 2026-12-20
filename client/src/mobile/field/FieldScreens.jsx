@@ -699,7 +699,7 @@ export function FieldIntakePage() {
           <>
             <List label="올리기 전 확인">
               <VillagePicker villages={data.villages.filter((v) => scope.inScope(v.code))} value={villageCode} onChange={setVillageCode} />
-              <ListRow title="개인정보 없는 서류만 올림" subtitle="실제 주민 서류 제외" trailing={<Toggle checked={agree} onChange={setAgree} label="개인정보 없는 서류만 올림" />} />
+              <ListRow title="개인정보 가림 후 AI 읽기 동의" subtitle="이름과 주소, 연락처는 가린 뒤 전송" trailing={<Toggle checked={agree} onChange={setAgree} label="개인정보 가림 후 AI 읽기 동의" />} />
               <InfoSheet title="읽는 방법" summary="국내 서버, 이름과 연락처 가림" sheetTitle="읽는 방법">
                 <List label="읽는 방법">
                   <ListRow title="글자 읽기" subtitle="국내 서버에서 사진의 글자를 읽음" />

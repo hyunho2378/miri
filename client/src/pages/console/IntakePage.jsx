@@ -120,7 +120,7 @@ export default function IntakePage() {
     setReading(null)
     setShowUpload(false)
     setIdx(0)
-    toast(`${doc.name} 읽기 완료, 확인 대기 ${doc.results.length}건`, 'primary')
+    toast(`${doc.name} 읽기 완료. 확인 대기 ${doc.results.length}건`, 'primary')
   }
 
   // 예시 서류는 누를 때마다 다음 서식으로 바뀐다(이미 올린 예시 수 기준)
@@ -152,7 +152,7 @@ export default function IntakePage() {
       const page = await progress(file.name, readDocument(file))
       if (!page.persons?.length) {
         setReading(null)
-        setError({ title: '읽기 결과 없음', desc: '문서에서 대상자 표기를 찾지 못함. 다시 촬영해 업로드' })
+        setError({ title: '읽기 결과 없음', desc: '문서에서 대상자 표기를 찾지 못함. 다시 찍어 올리기' })
         return
       }
       const codes = uniqueCodes(villageCode, page.persons.length)
@@ -241,7 +241,7 @@ export default function IntakePage() {
             {doneDocs.map((d) => (
               <li key={d.id}>
                 <p className="type-strong text-text-pri">{d.name}</p>
-                <p className="mt-1 type-meta text-text-meta tabular-nums">{d.id}, {KIND_LABEL[d.kind]}, {fmtDate(d.uploadedAt)}</p>
+                <p className="mt-1 flex gap-3 type-meta text-text-meta tabular-nums"><span>{d.id}</span><span>{KIND_LABEL[d.kind]}</span><span>{fmtDate(d.uploadedAt)}</span></p>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {d.results.map((r) => (
                     <li key={r.personCode}>
@@ -279,7 +279,7 @@ export default function IntakePage() {
                       className={clsx('flex min-h-[56px] w-full items-center gap-3 rounded-xl px-3 py-1.5 text-left transition-colors duration-fast', i === pos ? 'bg-mute' : 'hover:bg-subtle')}>
                       <span className="min-w-0 flex-1">
                         <span className={clsx('block truncate type-body text-text-pri', i === pos && 'font-bold')}><span className="tabular-nums">{q.result.personCode}</span></span>
-                        <span className="block truncate type-body-sm text-text-sec">{vlabel(q.doc.villageCode)}, {KIND_LABEL[q.doc.kind]}, 읽은 등급 {g?.label || '읽기 불가'}</span>
+                        <span className="flex min-w-0 gap-2 type-body-sm text-text-sec"><span className="truncate">{q.doc.name}</span><span className="shrink-0 text-text-pri">{g?.label || '읽기 불가'}</span></span>
                       </span>
                       <span className={clsx('shrink-0 type-body-sm font-bold', c.tone)}>{c.label}</span>
                     </button>

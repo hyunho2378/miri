@@ -18,22 +18,22 @@ export const REVIEW_REASON = {
   conflict: '등급과 특이사항이 서로 맞지 않음',
   assistCue: '도보 판정이지만 보조 단서 있음',
   weak: '근거가 약한 도보나 부축 판정',
-  ambiguous: 'AI가 두 등급 사이에서 애매하다고 봄, 높은 쪽 선택',
+  ambiguous: 'AI가 두 등급 사이에서 애매하다고 봐 높은 쪽을 고름',
   noEvidence: '이동에 관한 근거 문구 없음',
   dimConflict: '판정 기준 항목끼리 가리키는 등급이 엇갈림',
   dimMismatch: '원문에 없는 항목 근거는 점수를 비움'
 }
 // 확인할 곳(25회차, 플랫폼 셀 74): 사유마다 원본 서류의 어디를 보면 되는지 한 줄. target 이 quote 면 근거 문구 원문 위치로, image 면 원본 서류 판독 영역으로 이동
 export const REVIEW_WHERE = {
-  unread: { text: '원본 서류의 표시된 읽기 영역에서 흐리거나 가려진 글자', target: 'image' },
-  noField: { text: '원본 서류의 거동, 이동 관련 칸이 비었는지', target: 'image' },
+  unread: { text: '원본 서류 파란 상자 안의 흐리거나 번진 글자', target: 'image' },
+  noField: { text: '원본 서류의 거동 칸과 이동 칸이 비었는지', target: 'image' },
   modelSkip: { text: '원본 서류에서 이 순번 대상자의 줄', target: 'image' },
-  noQuote: { text: '원본 서류에서 걷기, 이동, 보조기구를 말한 문장', target: 'image' },
+  noQuote: { text: '원본 서류에서 걷기와 이동과 보조기구를 말한 문장', target: 'image' },
   quoteMismatch: { text: '원본 서류에서 근거 문구와 같은 뜻의 문장', target: 'image' },
-  conflict: { text: '근거 문구와 특이사항(보조기구, 산소 등) 표시', target: 'quote' },
+  conflict: { text: '근거 문구와 특이사항(보조기구와 산소) 표시', target: 'quote' },
   assistCue: { text: '근거 문구 안의 보조기구나 부축 표현', target: 'quote' },
   weak: { text: '근거 문구가 실제 이동 방법을 말하는지', target: 'quote' },
-  ambiguous: { text: '근거 문구에서 두 등급을 가르는 표현(누워서, 휠체어, 부축)', target: 'quote' },
+  ambiguous: { text: '근거 문구에서 두 등급을 가르는 표현(누워서와 휠체어와 부축)', target: 'quote' },
   noEvidence: { text: '원본 서류 전체에서 이동에 관한 문장', target: 'image' },
   dimConflict: { text: '아래 판정 기준 항목별 점수의 근거 문구', target: 'quote' },
   dimMismatch: { text: '점수가 비워진 항목의 근거 문구가 원본에 있는지', target: 'image' }

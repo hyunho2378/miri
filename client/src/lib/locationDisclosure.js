@@ -9,6 +9,7 @@
 // 원칙: 평시, 수락 전, 불가 뒤에는 보내지 않는다. 훈련 발령은 급박성이 없으므로 별도 동의한 대상자만.
 // 공개하는 항목은 찾아가는 데 필요한 네 가지뿐이다. 이름, 건강 정보, 등급 사유 원문은 계속 보내지 않는다.
 import { elevatorOf } from './handoverRows.js'
+import { addressText } from './addressText.js'
 
 export const LOCATION_FIELDS = ['address', 'unit', 'floor', 'elevator', 'guardianPhone']
 
@@ -44,7 +45,7 @@ export function locationOf(person, info) {
   if (!person) return null
   const unit = String(info?.unit || '').replace(/^가상 /, '')
   return {
-    address: info?.address || '',
+    address: addressText(info?.address) || '',
     unit: unit === '단독주택' ? '' : unit,
     floor: person.access?.floor || '',
     elevator: elevatorOf(person.access),

@@ -50,7 +50,6 @@ export default function MapSidePanel({ switcher, total, rows, onPick, stats, veh
         ))}
         {rows.length === 0 && <li className="px-3 py-3 type-body text-text-sec">해당 마을 없음</li>}
       </ul>
-      <p className="mt-3 type-meta text-text-sec">대상자와 차량은 가상 자료</p>
     </div>
   )
 }

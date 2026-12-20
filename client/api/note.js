@@ -109,7 +109,7 @@ export default async function handler(req, res) {
     const masked = maskLines(raw.split(/\n+/))
     // 가린 뒤에도 개인정보로 보이는 글자가 남으면 언어 모델에 보내지 않는다
     const left = residualPII(masked)
-    if (left.length) return fail(res, 422, 'PII_REMAINS', `개인정보로 보이는 글자(${left.join(', ')})가 남아 AI 판독을 멈췄습니다. ${VIRTUAL_ONLY_MSG}`)
+    if (left.length) return fail(res, 422, 'PII_REMAINS', `개인정보로 보이는 글자(${left.join(', ')})가 남아 AI 판독을 멈췄습니다. 담당자가 서류를 직접 확인해 주십시오`)
     const transcript = one(masked.join(' '))
     const cur = current ? `현재 명부 값: 등급 ${current.grade}, 특이사항 ${current.tags.join(', ') || '없음'}\n` : ''
     const p = await hcxJson(SYSTEM, `${cur}현장 소식 글:\n${transcript}`, 800)

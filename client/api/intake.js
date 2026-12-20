@@ -180,7 +180,7 @@ export default async function handler(req, res) {
     const masked = maskLines(lines.map((l) => l.text))
     // 가린 뒤에도 개인정보로 보이는 글자가 남으면 언어 모델에 보내지 않고 멈춘다
     const left = residualPII(masked)
-    if (left.length) return fail(res, 422, 'PII_REMAINS', `개인정보로 보이는 글자(${left.join(', ')})가 남아 AI 판독을 멈췄습니다. ${VIRTUAL_ONLY_MSG}`)
+    if (left.length) return fail(res, 422, 'PII_REMAINS', `개인정보로 보이는 글자(${left.join(', ')})가 남아 AI 판독을 멈췄습니다. 담당자가 서류를 직접 확인해 주십시오`)
     const transcript = one(masked.join(' '))
     // 글자를 하나도 못 읽었으면 언어 모델을 부르지 않고 확인 요청으로 돌려준다
     if (!transcript) return fail(res, 422, 'EMPTY_RESULT', '읽은 내용 없음. 담당자가 서류를 직접 확인해 주십시오')

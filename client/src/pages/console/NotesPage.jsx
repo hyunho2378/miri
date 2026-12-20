@@ -191,7 +191,7 @@ export default function NotesPage() {
                 <Button variant="secondary" onClick={onSample} disabled={!!reading && !reading.failed}>예시 읽기</Button>
               </div>
               <div className="flex flex-col items-end gap-2">
-                <Checkbox checked={virtualOk} onChange={setVirtualOk} label="개인정보 없는 소식임을 확인" />
+                <Checkbox checked={virtualOk} onChange={setVirtualOk} label="개인정보 가림 후 AI 읽기에 동의" />
                 <Button variant="primary" size="lg" onClick={onRead} disabled={(!!reading && !reading.failed) || !virtualOk} leftIcon={<Send size={16} aria-hidden="true" />}>AI가 읽기</Button>
               </div>
             </div>

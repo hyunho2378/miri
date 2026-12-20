@@ -46,9 +46,9 @@ export default function IntakeUploader({ villages, onFile, onSample, onReal, rea
         <Select label="문서 종류" value={kind} onChange={setKind} options={[{ value: 'plan', label: '대피계획서' }, { value: 'card', label: '대피카드' }, { value: 'etc', label: '기타' }]} />
       </div>
       <div role="note" className="rounded-md bg-danger-soft p-4 text-danger-text">
-        <p className="type-strong">개인정보 없는 자료만 업로드</p>
-        <p className="mt-1 type-meta">실제 주민의 이름, 연락처, 주소, 주민번호가 담긴 서류는 올리지 마십시오. 개인정보로 보이는 글자가 남으면 읽기를 멈춥니다.</p>
-        <Checkbox className="mt-2" checked={virtualOk} onChange={setVirtualOk} label="개인정보 없는 자료임을 확인" />
+        <p className="type-strong">개인정보 자동 가림</p>
+        <p className="mt-1 type-meta">올린 서류의 이름과 주소, 연락처, 주민번호는 AI에 보내기 전에 가립니다. 가린 뒤에도 개인정보로 보이는 글자가 남으면 읽기를 멈춥니다.</p>
+        <Checkbox className="mt-2" checked={virtualOk} onChange={setVirtualOk} label="개인정보 가림 후 AI 읽기에 동의" />
       </div>
       <div
         onDragOver={(e) => { e.preventDefault(); setDrag(true) }}

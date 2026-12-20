@@ -48,15 +48,15 @@ export default function EvidencePanel({ quote, matched, confidence, conflict, tr
       {docName && <p className="mt-2 type-meta text-text-meta">{docName}</p>}
       <p className="mt-3 type-caption text-text-sec">근거 문구</p>
       {canFindQuote ? (
-        <button type="button" onClick={showInOriginal} className="mt-1 min-h-11 max-w-full rounded-md py-1 text-left type-body-sm text-text-pri hover:text-primary-text md:min-h-0" aria-label={`${quote}, ${subject} 원문에서 보기`}>
+        <button type="button" onClick={showInOriginal} className="mt-1 block min-h-11 max-w-full rounded-md py-1 text-left type-body-sm text-text-pri hover:text-primary-text md:min-h-0" aria-label={`${quote}, ${subject} 원문에서 보기`}>
           &ldquo;{quote}&rdquo;
         </button>
       ) : (
         <p className="mt-1 type-body-sm text-text-pri">{quote ? `"${quote}"` : '근거 문구 없음'}</p>
       )}
-      <p className={clsx('mt-2 inline-flex items-center gap-1 type-caption', matched ? 'text-text-sec' : 'text-danger-text')}>
+      <p className={clsx('mt-1 flex items-center gap-1.5 type-caption', matched ? 'text-text-sec' : 'text-danger-text')}>
         {matched ? <CircleCheck size={16} aria-hidden="true" /> : <CircleAlert size={16} aria-hidden="true" />}
-        {matched ? `${subject} 원문 일치` : `${subject} 글씨 판독 불가, 담당자 직접 확인`}
+        {matched ? `${subject} 원문 일치` : `${subject} 글씨를 읽지 못해 담당자가 직접 확인`}
       </p>
       {conflict && (
         <p className="mt-2 flex items-start gap-1 type-caption text-danger-text">

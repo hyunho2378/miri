@@ -286,4 +286,4 @@ export function readJsonBody(req) {
   return body && typeof body === 'object' && !Array.isArray(body) ? body : null
 }
 // 실제 개인정보 서류 업로드 금지 확인. 화면에서 '가상 자료만 올립니다'를 고른 요청만 받는다
-export const VIRTUAL_ONLY_MSG = '시안에서는 가상 자료만 처리합니다. 실제 개인정보가 담긴 서류나 소식은 올리지 마십시오'
+export const VIRTUAL_ONLY_MSG = '개인정보 가림 후 AI 읽기에 동의해 주십시오'
