@@ -60,9 +60,7 @@ export const DEMO_SCENES = [
   {
     name: '문서 센터', link: '문서 센터', go: '/console/workspace', settle: 2000,
     steps: [
-      { t: { text: '협조 요청 공문', in: 'main button' }, do: 'click', ms: 3000 },
-      { t: { text: '한글 미리보기', in: 'button' }, do: 'click', ms: 7000 },
-      { t: { text: '한글로 저장', in: 'button' }, do: 'click', ms: 3000 }
+      { t: { text: '협조 요청 공문', in: 'main button' }, do: 'click', ms: 5000 }
     ]
   },
   {
