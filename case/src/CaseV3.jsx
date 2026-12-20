@@ -1099,7 +1099,7 @@ function CaseDeck() {
         <D29.Hmw />
       </D23.StageCtx.Provider>
 
-      <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Develop" />
+      <D26.Chapter id="ideate" photo="/v3/scr-cover.webp" n="03" en="Develop" />
       <D23.StageCtx.Provider value="Ideate">
         <D27.Method />
         <D26.Manda />
@@ -1110,7 +1110,7 @@ function CaseDeck() {
         <D27.Different />
       </D23.StageCtx.Provider>
 
-      <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Deliver" />
+      <D26.Chapter id="prototype" photo="/v3/mock-desk.webp" n="04" en="Deliver" />
       <D23.StageCtx.Provider value="Prototype">
         <D29.AIBefore />
         <D29.AINotes />
