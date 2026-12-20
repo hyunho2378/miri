@@ -39,8 +39,8 @@ export const Hmw = () => (
         </div>
       </div>
       <ol className="hm">
-        {['불이 나기 전에 옮기지 못할|사람이 몇 명인지 알 수 있을까?', '안 오는 사람이 있어도|다음 사람을 바로 찾을 수 있을까?', '사람과 기관이|미리 약속을 맺을 수 있을까?'].map((h, i) => (
-          <li key={h}><p className="tg">HMW {nn(i)}</p><p className="lead">어떻게 하면</p><p className="q"><K t={h} /></p></li>
+        {['어떻게 하면 옮기지 못할 사람이|몇 명인지 미리 알 수 있을까?', '어떻게 하면 안 오는 사람이 있어도|다음 사람을 바로 찾을 수 있을까?', '어떻게 하면 사람과 기관이|미리 약속을 맺을 수 있을까?'].map((h, i) => (
+          <li key={h}><p className="tg">HMW {nn(i)}</p><p className="q"><K t={h} /></p></li>
         ))}
       </ol>
     </div>

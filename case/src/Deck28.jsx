@@ -78,13 +78,10 @@ const TopicDonut = () => {
 
 const TopicCars = () => (
   <div className="cc-cars">
-    <p className="lb">구급차 1대가 맡는 장기요양 인정자</p>
-    <p className="big">520<small>명</small></p>
-    <div className="eq">
-      <div><b>3,120명</b><span>노인장기요양 인정자</span></div>
-      <i>÷</i>
-      <div><b>6대</b><span>119 구급차</span></div>
-    </div>
+    <div className="fleet">{Array.from({ length: 6 }, (_, i) => <img key={i} src="/v3/ic/firetruck.png" alt="" />)}</div>
+    <div className="bar">{Array.from({ length: 6 }, (_, i) => <span key={i}>520</span>)}</div>
+    <div className="scale"><span>0</span><span>3,120명</span></div>
+    <p className="cap">노인장기요양 인정자 3,120명을 119 구급차 6대가 나누면 1대가 520명을 맡습니다.</p>
   </div>
 );
 
@@ -212,17 +209,17 @@ export const Voices = () => (
     <div className="f-voice b-in">
       <section className="big">
         <Ic n="av-official" c="s96" />
-        <p className="q"><K t="“근데 이제 만약에 연락이 안되면|더 이상 할 방도가 없죠”" /></p>
+        <p className="q"><K t="“각 마을마다 방송 시스템이 다 돼 있어요.|근데 이제 만약에 [통장, 반장과]|연락이 안되면 더 이상 할 방도가 없죠”" /></p>
         <p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p>
       </section>
       <div className="side">
         <section>
           <Ic n="av-official" c="s64" />
-          <div><p className="q"><K t="“구성은 되어있지만|그런 경우는 생각을 안 해봤어요”" /></p><p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p></div>
+          <div><p className="q"><K t="“[1대1 도우미 지정] 구성은 되어있지만|[도우미와 연락이 안 되는] 그런 경우는|생각을 안 해봤어요”" /></p><p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p></div>
         </section>
         <section>
           <Ic n="av-social" c="s64" />
-          <div><p className="q"><K t="“그 집에 와상 환자 있다.|그럼 차량에 한 명밖에 탈 수 없어요.”" /></p><p className="who">동해시노인종합복지관 사회복지사</p></div>
+          <div><p className="q"><K t="“그 집에 [누워 지내는] 와상 환자 있다.|그럼 [대피] 차량에 한 명밖에|탈 수 없어요.”" /></p><p className="who">동해시노인종합복지관 사회복지사</p></div>
         </section>
       </div>
     </div>
@@ -284,8 +281,10 @@ export const Real = () => (
   <V id="v-problem" steps={3}>
     <Title eye="Problem Definition">진짜 문제 정의</Title>
     <div className="f-real" data-noanim="">
-      <section className="s1"><p className="lb">처음 생각한 문제</p><p className="t"><K t="차와 사람이 모자라서|거동이 불편한 주민을|대피 기한 안에 옮기지 못한다." /></p></section>
-      <section className="s2"><p className="lb">현장에서 확인한 사실</p><p className="t">도와줄 사람과 차는 이미 정해져 있었다.</p></section>
+      <section className="s1"><p className="lb">처음 생각한 문제</p><div><p className="t"><K t="차와 사람이 모자라서|거동이 불편한 주민을|대피 기한 안에 옮기지 못한다." /></p>
+        <ul className="dt"><li>울진 삼척 산불 때 요양시설 이송 차량과 담당자 부족</li><li>필요한 차와 담당자를 미리 계산하는 도구 부재로 판단</li></ul></div></section>
+      <section className="s2"><p className="lb">현장에서 확인한 사실</p><div><p className="t">주민마다 도와줄 사람과 차를 정해 두는 체계가 이미 있었다.</p>
+        <ul className="dt"><li><b>동</b>통장과 반장과 동네 활동가를 거동 불편 주민 도우미로 1대1 지정</li><li><b>시</b>통반장과 자율방재단 인력을 거동불편자와 1대1로 연결하는 계획</li><li><b>차</b>시 교통과를 거쳐 택시와 운송조합에 필요할 때 요청</li><li><b>명단</b>시 문서가 내려오면 바뀐 명단 보충</li></ul></div></section>
       <section className="s3"><p className="lb">진짜 문제</p><p className="t"><K t="동 재난 담당자는 주민을 옮겨 줄 사람과 차가|실제로 올지 불이 난 뒤에야 알게 된다." /></p></section>
     </div>
   </V>
@@ -325,16 +324,14 @@ export const Service = () => (
   <V id="v-service">
     <Title eye="Service Overview">평시에 계산하고 발령 때 배정한 뒤 옮기지 못한 주민을 소방에 넘깁니다.</Title>
     <div className="f-svc b-in">
-      {PHASE.map(([ph, who, av, items, desc], i) => (
-        <div key={ph} className={`fs n${items.length}`}>
-          {i ? <Arrow len={64} /> : null}
-          <section>
-            <div className="hd"><b>{ph}</b><span><Ic n={av} c="s48" />{who}</span></div>
-            <p className="ds"><K t={desc} /></p>
-            <div className="it">{items.map(([ic, k]) => <div key={k}><Ic n={ic} c="s96" /><p>{k}</p></div>)}</div>
-          </section>
-        </div>
-      ))}
+      {PHASE.flatMap(([ph, who, av, items, desc], i) => [
+        i ? <div key={ph + '-a'} className="ga"><Arrow len={64} /></div> : null,
+        <section key={ph}>
+          <div className="hd"><b>{ph}</b><span><Ic n={av} c="s48" />{who}</span></div>
+          <p className="ds"><K t={desc} /></p>
+          <div className="it">{items.map(([ic, k]) => <div key={k}><Ic n={ic} c="s96" /><p>{k}</p></div>)}</div>
+        </section>,
+      ])}
     </div>
   </V>
 );
