@@ -582,3 +582,6 @@
 .iphone .ip-scr .slv { z-index: 1; }
 /* 12. 21. 39장: 기대 효과 카드 폭 고정, 확산 계획과 확장을 남은 폭에 고르게(열 사이 간격 같게) */
 #v-scale .g-scale2 { grid-template-columns: 580px max-content max-content; justify-content: space-between; column-gap: 0; }
+/* 12. 21. 21장 다시: 선 양쪽 간격을 96px로 고정하고 세 묶음 전체를 가운데에 둠(오른쪽 끝에 붙이지 않음) */
+#v-service .f-svc { grid-template-columns: repeat(5, max-content); justify-content: center; }
+#v-service .f-svc .ga { padding: 0 96px; justify-content: center; }
