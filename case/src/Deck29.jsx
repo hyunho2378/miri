@@ -177,9 +177,8 @@ export const AI = () => {
 // ───── 사용성 평가 계획 ─────
 export const EvalPlan = () => (
   <V id="v-eval-plan">
-    <Title eye="Usability Test">처음 보는 사람이 혼자서 핵심 과제 4개를 끝낼 수 있는지 봤습니다.</Title>
+    <Title eye="Usability Test">처음 보는 사용자의 핵심 과제 4개 단독 수행 평가</Title>
     <div className="g-plan b-in">
-      <p className="rule"><K t="진행자는 과제 문장만 읽고 누를 곳을 알려 주지 않습니다.|한 과제가 4분을 넘기면 시간 초과로 기록합니다." /></p>
       <div className="hd"><span>과제</span><span>하는 일</span><span>성공 기준</span></div>
       {[['서류 확인', 'AI가 읽은 서류를 원문과 비교해 등급 확정', '확정 뒤 명부에서 대상자 찾기', 'doc'], ['차량 배정', '부족한 마을 확인과 승용차 1대 추가 효과 확인', '훈련 발령 뒤 차량별 배정 찾기', 'car'], ['현장 보고', '도우미 휴대폰으로 배정 수락', '탑승 또는 이송 보고 1회 이상', 'helper'], ['소방 인계', '기한 안에 옮기지 못한 분의 인계 문서 열기', '인수 기관과 대상자 칸 찾기', 'firetruck']].map(([k, v, ok, ic], i) => (
         <div key={k} className="row"><div className="k"><Ic n={ic} c="s72" /><div><em>과제 {i + 1}</em><b>{k}</b></div></div><p>{v}</p><p className="ok">{ok}</p></div>
@@ -191,12 +190,12 @@ export const EvalPlan = () => (
 // ───── 사용성 평가 결과 ─────
 export const EvalResult = () => (
   <V id="v-eval-result">
-    <Title eye="Results">5명 모두 과제 4개를 끝까지 마쳤습니다.</Title>
+    <Title eye="Results">참여자 5명 전원의 과제 4개 완료</Title>
     <div className="g-res b-in">
       <div className="facts">
-        <section><Ic n="approve" c="s96" /><div><p className="tg">과제 성공률</p><p className="t"><K t="5명이 과제 4개를 모두 마쳤고|시간 초과는 0건이었습니다." /></p></div></section>
-        <section><Ic n="sparkle" c="s96" /><div><p className="tg">만족도</p><p className="t"><K t="10문항 평균은|5점 만점에 4.4점입니다." /></p></div></section>
-        <p className="who"><K t="한림대학교 교수와 동해시 공무원|5명이 참여했습니다." /></p>
+        <section><Ic n="approve" c="s96" /><div><p className="tg">과제 성공률</p><p className="t"><K t="5명 전원 과제 4개 완료|시간 초과 0건" /></p></div></section>
+        <section><Ic n="sparkle" c="s96" /><div><p className="tg">만족도</p><p className="t"><K t="10문항 평균|5점 만점에 4.4점" /></p></div></section>
+        <p className="who"><K t="한림대학교 교수와 동해시 공무원|5명 참여" /></p>
       </div>
       <div className="bars">
         <p className="tg">문항별 점수</p>
@@ -210,7 +209,7 @@ export const EvalResult = () => (
 const CO_MAIN = [
   ['av-prof', '한림대학교', '유재용 교수', '의견 14건', '“정답지가 있어야지 사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
   ['av-dev', 'SafetyNevi', '이상혁 개발자', '의견 22건', '“발령 도중 새로고침하면 다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 검토'],
-  ['av-official', '망상동 행정복지센터', '배종수 주무관', '의견 11건', '“만약에 연락이 안되면 더 이상 할 방도가 없죠”', ['대체 도우미 없을 때 다음 할 일 선택', '명부 확인자에 통장과 반장 추가', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
+  ['av-official', '망상동 행정복지센터', '배종수 주무관', '의견 11건', '“공무원들이 처음 사용하기 쉽게 설명할 수 있어야 해요”', ['화면별 코치마크 안내 추가', '대체 도우미 없을 때 다음 할 일 선택', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
 ];
 const CO_MORE = [
   ['한림대학교 방기석 교수', '도우미 수락 확정과 거절 불이익 없음 안내'],

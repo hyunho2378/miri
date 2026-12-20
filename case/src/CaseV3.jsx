@@ -1107,6 +1107,7 @@ function CaseDeck() {
         <D27.Service />
         <D26.Blueprint />
         <D27.Different />
+        <D29.Screens />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="prototype" photo="/v3/mock-desk.webp" n="04" en="Deliver" />
@@ -1117,7 +1118,6 @@ function CaseDeck() {
         <D29.AI />
         <D27.Arch />
         <D27.Data />
-        <D29.Screens />
       </D23.StageCtx.Provider>
       <D23.StageCtx.Provider value="Evaluate">
         <D29.EvalPlan />
