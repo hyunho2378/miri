@@ -1,5 +1,6 @@
 // 예전 장(Deck25와 Deck26)을 Deck28과 같은 디자인 규칙으로 다시 그린 장.
 // 회색 면과 글 카드 반복을 쓰지 않고 여백과 글자 위계와 열 맞춤으로 나눈다. 그림자는 사진과 화면 캡처에만 쓴다.
+import { SiteLive } from './SiteLive.jsx';
 import { V, Title, Ic, SCORES } from './Deck25.jsx';
 import { REAL, AI2 } from './caseCopy4.js';
 import { Arrow, K } from './Deck28.jsx';
@@ -119,7 +120,7 @@ export const AINotes = () => (
   <V id="v-ai-notes">
     <Title eye="AI Feature">요양보호사의 음성 보고로 바뀐 몸 상태를 명부에 바로 반영</Title>
     <div className="g-notes b-in">
-      <figure className="shot"><img src="/v3/notes-ai2.jpg" alt="현장 소식 화면: 보고에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>현장 소식 화면: AI가 제안한 등급 변경</figcaption></figure>
+      <figure className="shot"><img src="/v3/notes-ai2.jpg" alt="현장 소식 화면: 보고에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><SiteLive path="/console/notes" play="notes" crop={{ x: 668, y: 174, w: 712 }} title="현장 소식 화면" /><figcaption>현장 소식 화면: AI가 제안한 등급 변경</figcaption></figure>
       <ol>
         <li><p className="tg">음성 보고</p><p><K t="요양보호사가 현장에서 말로 보고|CLOVA Speech가 바로 받아 적음" /></p></li>
         <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />AI 판단</p><p><K t="“혼자 서지 못하세요”에서|부축을 휠체어로 바꾸자고 제안" /></p></li>
@@ -134,7 +135,7 @@ export const AIWhy = () => (
   <V id="v-ai-why">
     <Title eye="AI Role">개인정보를 가린 뒤 AI가 손글씨 서류의 이송 등급 판독</Title>
     <div className="g-why b-in">
-      <figure className="shot"><img src="/v3/ai-intake2.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
+      <figure className="shot"><img src="/v3/ai-intake2.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><SiteLive path="/console/intake" play="intake" crop={{ x: 236, y: 120, w: 1150 }} title="서류 읽기 화면" /><figcaption>서류 읽기 화면</figcaption></figure>
       <div className="roles">
         {[['개인정보 가림', 'shield', '이름과 주소, 연락처 삭제', '글자를 읽은 뒤 개인정보를 지우고|지운 글만 언어 모델에 전달'], ['AI 판독', 'sparkle', '손글씨 서류의 이송 등급', '네이버 CLOVA가 손글씨를 읽고|등급과 근거 문장 제시'], ['담당자 확정', 'approve', '원본 대조 뒤 명부 반영', '근거 문장을 원본과 맞춰 보고|확인하면 부족분 바로 재계산']].map(([t, ic, k, v], i) => (
           <section key={t} className={i === 1 ? 'ai' : ''}>
@@ -337,7 +338,7 @@ export const Scale = () => (
       </section>
       <section>
         <p className="cap">확장</p>
-        <ol>{EXT.map(([ic, k, v, who]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p><span>협의할 곳 {who}</span></div></li>)}</ol>
+        <ol>{EXT.map(([ic, k, v, who]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p><span>협의 기관: {who}</span></div></li>)}</ol>
       </section>
     </div>
   </V>
@@ -393,20 +394,20 @@ export const Contributors = () => (
 
 // ───── 실제 화면(피그마 담당자 화면 장 형식) ─────
 const SCRS = [
-  ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일'], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1]]],
-  ['scr-intake', 'AI Reading', 'AI가 읽은 이송 등급을 담당자가 원본과 맞춰 보고 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', 'AI가 찾은 근거 문장을 서류 원본과 비교'], ['/v3/live/i2-ai.jpg', 'AI 판독 결과', '못 읽은 글씨는 휠체어로 계산하고 담당자가 확인', 2]]],
-  ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 추천 배정표 발송과 미배정 인원 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인'], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1]]],
-  ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1]]],
+  ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일', 0, ['/console', 'dash']], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1, ['/m/f', 'dong']]]],
+  ['scr-intake', 'AI Reading', 'AI가 읽은 이송 등급을 담당자가 원본과 맞춰 보고 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', 'AI가 찾은 근거 문장을 서류 원본과 비교', 0, ['/console/intake', 'intake']], ['/v3/live/i2-ai.jpg', 'AI 판독 결과', '못 읽은 글씨는 휠체어로 계산하고 담당자가 확인', 2, ['/console/intake', 'intake-ai', { x: 942, y: 212, w: 436 }]]]],
+  ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 추천 배정표 발송과 미배정 인원 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인', 0, ['/console/dispatch', 'dispatch']], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1, ['/m/h/demo', 'assign']]]],
+  ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1, ['/m/h/demo', 'consent']], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1, ['/m/h/demo', 'assign']], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1, ['/m/h/demo', 'report']]]],
 ];
 export const Screens = () => SCRS.map(([id, eye, t, shots]) => (
   <V key={id} id={id}>
     <Title eye={eye}>{t}</Title>
     <div className={`g-scr b-in n${shots.length}`}>
-      {shots.map(([src, k, v, ph]) => (
+      {shots.map(([src, k, v, ph, lv]) => (
         <figure key={src} className={ph === 1 ? 'ph' : ph === 2 ? 'pc ai' : 'pc'}>
           {ph === 1
-            ? <div className="im"><div className="iphone"><div className="ip-scr"><img src={src} alt={k} /></div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div></div>
-            : <div className="im"><img src={src} alt={k} /></div>}
+            ? <div className="im"><div className="iphone"><div className="ip-scr"><img src={src} alt={k} />{lv ? <SiteLive path={lv[0]} play={lv[1]} kind="phone" title={k} /> : null}</div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div></div>
+            : <div className="im"><img src={src} alt={k} />{lv ? <SiteLive path={lv[0]} play={lv[1]} crop={lv[2]} title={k} /> : null}</div>}
           <figcaption><b>{k}</b><span>{v}</span></figcaption>
         </figure>
       ))}

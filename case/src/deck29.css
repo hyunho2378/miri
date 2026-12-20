@@ -573,3 +573,12 @@
 .g-scr figure.pc:not(.ai) { flex: 0 0 auto; }
 .g-scr figure.pc:not(.ai) .im { flex: 0 0 auto; }
 .g-scr figure.pc:not(.ai) .im img { height: calc(100cqh - 80px); width: auto; max-height: none; max-width: none; }
+/* 12. 21. 실제 사이트 자동 재생 틀: 사진 자리에 겹쳐 띄움 */
+.slv { position: absolute; overflow: hidden; pointer-events: none; display: block; z-index: 2; }
+.slv .slv-f { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity .35s; background: #fff; }
+.slv .slv-f.on { opacity: 1; }
+.g-scr .pc .slv { border-radius: 10px; }
+.g-why .shot, .g-notes .shot, .g-scr .im, .iphone .ip-scr { position: relative; }
+.iphone .ip-scr .slv { z-index: 1; }
+/* 12. 21. 39장: 기대 효과 카드 폭 고정, 확산 계획과 확장을 남은 폭에 고르게(열 사이 간격 같게) */
+#v-scale .g-scale2 { grid-template-columns: 580px max-content max-content; justify-content: space-between; column-gap: 0; }

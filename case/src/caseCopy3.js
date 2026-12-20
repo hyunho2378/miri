@@ -9,7 +9,7 @@ export const LINKS = {
   figma: 'https://www.figma.com/design/aWTIYw8qx594JnY9EHZYr1/-Civic-Tech--Miri-Wildfire-Evacuation_DS?node-id=13-2',
 };
 
-export const HERO = { badge: 'Civic Tech Service Design', title: '미리', sub: '동해시 재난취약자 사전 이송 서비스' };
+export const HERO = { badge: 'Civic Tech Service Design', title: '미리', sub: '동해시 재난취약자 사전 이송 배정 서비스' };
 
 export const OVERVIEW = {
   badge: 'Overview',
@@ -329,7 +329,7 @@ export const AWARD = {
 
 export const CREDITS = {
   name: '미리',
-  sub: '동해시 재난취약자 사전 이송 서비스',
+  sub: '동해시 재난취약자 사전 이송 배정 서비스',
   team: 'Team Oasis',
   people: ['주현호', '허준희', '김서환', '김채린'],
   course: 'Hallym University Service Design 2026',
