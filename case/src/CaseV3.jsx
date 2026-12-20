@@ -1111,6 +1111,7 @@ function CaseDeck() {
 
       <D26.Chapter id="prototype" photo="/v3/mock-desk.webp" n="04" en="Deliver" />
       <D23.StageCtx.Provider value="Prototype">
+        <D29.Screens />
         <D29.AIBefore />
         <D29.AINotes />
         <D29.AIWhy />
@@ -1118,8 +1119,6 @@ function CaseDeck() {
         <D27.Arch />
         <D27.Data />
         <D27.AICheck />
-        <D23.Demo />
-        {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
       </D23.StageCtx.Provider>
       <D23.StageCtx.Provider value="Evaluate">
         <D29.EvalPlan />
@@ -1129,6 +1128,7 @@ function CaseDeck() {
         <D29.VoiceToDesign />
         <D29.Impact />
         <D29.Scale />
+        <D29.Feasibility />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="05" en="Lessons Learned" />

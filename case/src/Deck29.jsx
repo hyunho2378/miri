@@ -209,7 +209,7 @@ export const EvalResult = () => (
 // ───── 공동창의 ─────
 const CO_MAIN = [
   ['av-prof', '한림대학교', '유재용 교수', '지적 14건', '“정답지가 있어야지 사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
-  ['av-dev', 'SafetyNevi', '이상혁 개발자', '지적 22건', '“발령 도중 새로고침하면 다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '“짧은 시간에 이렇게 많이 반영하셨다니 놀랍습니다.”'],
+  ['av-dev', 'SafetyNevi', '이상혁 개발자', '지적 22건', '“발령 도중 새로고침하면 다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 재검토'],
   ['av-official', '망상동 행정복지센터', '배종수 주무관', '지적 11건', '“만약에 연락이 안되면 더 이상 할 방도가 없죠”', ['대체 도우미 없을 때 다음 할 일 선택', '명부 확인자에 통장과 반장 추가', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
 ];
 const CO_MORE = [
@@ -223,7 +223,7 @@ const CO_MORE = [
 ];
 export const CoCreate = () => (
   <V id="v-cocreate">
-    <Title eye="Co-Creation">화면을 본 10곳의 의견으로 고치고 다시 확인받았습니다.</Title>
+    <Title eye="Co-Creation">자문 10곳의 지적 반영과 재검증</Title>
     <div className="g-co b-in">
       <div className="main">
         {CO_MAIN.map(([av, org, who, cnt, q, fixes, re]) => (
@@ -231,12 +231,12 @@ export const CoCreate = () => (
             <header><Ic n={av} c="s72" /><div><span>{org}</span><b>{who}</b></div><em>{cnt}</em></header>
             <p className="q">{q}</p>
             <ul>{fixes.map((f) => <li key={f}>{f}</li>)}</ul>
-            <p className="re"><em>다시 확인</em>{re}</p>
+            <p className="re"><em>재검증</em>{re}</p>
           </section>
         ))}
       </div>
       <div className="more">
-        <p className="tg">함께 고친 7곳</p>
+        <p className="tg">그 밖의 반영 사항</p>
         <ul>{CO_MORE.map(([who, fix]) => <li key={who}><span>{who}</span><b>{fix}</b></li>)}</ul>
       </div>
     </div>
@@ -245,42 +245,61 @@ export const CoCreate = () => (
 
 // ───── 의견 반영 ─────
 const FEED = [
-  ['한림대학교 유재용 교수', '이거를 알려면은 정답지가 있어야 돼요.', '정답지와 판정 기준표 도입'],
-  ['SafetyNevi 이상혁 개발자', '짧은 시간에 이렇게 많이 반영하셨다니 놀랍습니다.', '미배정자 소방 지원 요청 단계'],
-  ['충북대학교 행정학과 이주호 교수', '본 시스템 개발 자체는 매우 유용하다고 생각합니다.', '취약계층 보호 중심 첫 화면 문장'],
-  ['김현규 개발자', '미리의 출처 표는 제가 본 학생 기획서 가운데 가장 꼼꼼합니다.', '계산 기준일과 규칙 판 표시'],
-  ['디멘시아뉴스 황교진 기자', '누가 환자를 직접 찾아가 대피를 도울 것인지까지 연결되는 시스템이 필요합니다.', '평소 돌봄 담당자 동행 연락 표시'],
-  ['창신대학교 간호학과 김순희 교수', '실제 개발이 잘 되면 활용도가 매우 높다고 생각합니다.', '도우미 이동 중단과 119 연결 화면'],
+  ['한림대학교 유재용 교수', 'AI 판정이 맞는지 가릴 정답지 부재', '정답지와 판정 기준표 도입'],
+  ['SafetyNevi 이상혁 개발자', '발령 도중 새로고침 시 평시 화면으로 복귀', '발령 상태 서버 저장'],
+  ['망상동 행정복지센터 배종수 주무관', '도우미와 연락이 끊겼을 때의 대책 부재', '대체 도우미 없을 때 다음 할 일 선택'],
+  ['동해시청 안전과 이주영 주무관', '요청한 차량과 실제 확보한 차량의 구분 부재', '요청 차량과 확정 차량 분리 계산'],
+  ['한국척수장애인협회', '휠체어 특장차의 운전자 조건 누락', '휠체어 특장차 운전자 1명 조건'],
+  ['디멘시아뉴스 황교진 기자', '환자를 직접 찾아가 대피를 도울 사람까지의 연결 필요', '평소 돌봄 담당자 동행 연락 표시'],
 ];
 export const VoiceToDesign = () => (
   <V id="v-voice-design">
-    <Title eye="Feedback Loop">전문가와 기관의 의견을 계산 규칙과 화면에 반영했습니다.</Title>
+    <Title eye="Feedback Loop">전문가와 기관의 피드백을 계산 규칙과 화면에 반영</Title>
     <div className="g-feed b-in">
-      <div className="hd"><span>들은 의견</span><span /><span>반영한 개선</span></div>
+      <div className="hd"><span>피드백 내용</span><span /><span>반영한 개선</span></div>
       {FEED.map(([who, q, c]) => (
-        <div key={who} className="row"><div className="v"><p>“{q}”</p><cite>{who}</cite></div><Arrow len={64} /><b>{c}</b></div>
+        <div key={who} className="row"><div className="v"><p>{q}</p><cite>{who}</cite></div><Arrow len={64} /><b>{c}</b></div>
+      ))}
+    </div>
+  </V>
+);
+
+// ───── 실현 가능성 ─────
+const FEAS = [
+  ['av-dev', 'SafetyNevi 이상혁 개발자', '짧은 시간에 이렇게 많이 반영하셨다니 놀랍습니다.'],
+  ['av-prof', '충북대학교 행정학과 이주호 교수', '본 시스템 개발 자체는 매우 유용하다고 생각합니다.'],
+  ['av-dev', '김현규 개발자', '미리의 출처 표는 제가 본 학생 기획서 가운데 가장 꼼꼼합니다.'],
+  ['av-prof', '창신대학교 간호학과 김순희 교수', '실제 개발이 잘 되면 활용도가 매우 높다고 생각합니다.'],
+];
+export const Feasibility = () => (
+  <V id="v-feas">
+    <Title eye="Feasibility">전문가가 본 미리의 실현 가능성</Title>
+    <div className="g-feas b-in">
+      {FEAS.map(([av, who, q]) => (
+        <section key={who}><Ic n={av} c="s64" /><p>“{q}”</p><cite>{who}</cite></section>
       ))}
     </div>
   </V>
 );
 
 // ───── 임팩트 ─────
+const IMP = [
+  ['기존 배정', '지정된 도우미와 현재 차량 39대 그대로', '이동 불가 291명', ''],
+  ['추천 배정', '대피 기한 안에 닿는 도우미와 차로 다시 짝짓기', '이동 불가 267명', ''],
+  ['사전 협약', '남은 인원 기준 승용차 20대 평시 협약', '이동 불가 0명', 'on'],
+];
 export const Impact = () => (
   <V id="v-impact">
-    <Title eye="Impact">모자란 차와 사람을 평소에 알아 산불 전에 채웁니다.</Title>
-    <div className="g-imp b-in">
-      <div className="steps">
-        {[['현재 차량 39대', '이동 불가 291명'], ['추천 배정만 적용', '이동 불가 267명'], ['승용차 20대 사전 협약', '이동 불가 0명']].flatMap(([k, v], i) => [
-          ...(i ? [<Arrow key={`a${i}`} len={80} />] : []),
-          <div key={k} className={`st${i === 2 ? ' on' : ''}`}><p className="tg">{k}</p><b>{v}</b></div>,
+    <Title eye="Impact">추천 배정 뒤에도 남는 부족분을 평시 협약 대수로 전환</Title>
+    <div className="g-imp2 b-in">
+      <div className="st">
+        {IMP.flatMap(([k, d, v, c], i) => [
+          i ? <Arrow key={k + 'a'} len={120} /> : null,
+          <section key={k} className={c}><p className="tg">{k}</p><p className="d">{d}</p><b>{v}</b></section>,
         ])}
       </div>
-      <p className="basis">동해 대피 구역 12개 마을 재가 요양 주민 848명을 공개 통계로 추정해 계산했습니다.</p>
-      <div className="who">
-        {[['av-official', '동해시와 소방', ['협약할 차 대수를 평소에 정합니다.', '소방은 구조 대상을 기한 전에 위치와 함께 받습니다.']], ['av-elder', '주민과 도우미', ['설치와 조작 없이 이동 지원을 미리 확인합니다.', '도우미는 본인 배정만 보고 불이익 없이 수락 여부를 정합니다.']], ['av-taxi', '운수회사와 돌봄 기관', ['택시와 버스 회사와 요양시설이 필요 대수를 평시에 확인합니다.', '확인한 대수로 시와 사전 협약을 협의합니다.']]].map(([ic, k, v]) => (
-          <section key={k}><h3><Ic n={ic} c="s56" />{k}</h3>{v.map((t) => <p key={t}>{t}</p>)}</section>
-        ))}
-      </div>
+      <p className="band">추천 배정으로 24명이 줄어도 남는 267명을 산불 전 협약할 차 대수의 근거로 활용</p>
+      <p className="basis">계산 기준: 동해 대피 구역 12개 마을 재가 요양 주민 848명(공개 통계 추정)</p>
     </div>
   </V>
 );
@@ -314,15 +333,16 @@ export const Scale = () => (
 // ───── 배운 점 ─────
 export const Lessons2 = () => (
   <V id="v-lessons">
-    <Title eye="Lessons Learned">미리를 만들며 얻은 4가지</Title>
-    <ol className="g-les b-in">
+    <Title eye="Lessons Learned">미리를 만들며 배운 점</Title>
+    <ol className="g-les2 b-in">
       {[
-        ['Real Users', '실제 담당자가 쓰는 서비스까지 끌고 간 과제', '수업 과제로 시작했지만 자문과 검토 53곳을 거쳤고 동해시 공무원이 사용성 평가에 직접 참여했습니다. 실제로 쓸 사람의 업무 순서에 맞춰 고칠 때 화면이 달라진다는 점을 직접 겪었습니다.'],
-        ['Reframing', '기관 사이의 약속까지 설계한 서비스', '처음에는 차와 사람이 모자란 문제라고 봤지만 사람과 차는 이미 정해져 있었고 실제로 올지 확인하는 약속이 없었습니다. 그래서 화면보다 산불 전 약속 4가지를 먼저 설계했습니다.'],
-        ['Responsible AI', 'AI가 결정하지 않게 만든 설계', 'AI는 서류와 보고를 읽고 근거 문구만 내며 계산과 확정은 규칙과 담당자가 맡도록 나눴습니다. 애매하면 무거운 등급으로 계산하게 해 실제보다 가볍게 판정한 사람이 두 시험 모두 0명이었습니다.'],
-        ['Validation', '수업 밖에서 다시 검증받은 결과', '같은 서비스로 629팀이 참가한 대회에서 서비스 개발 부문 특별상을 받았습니다. 반복해서 고친 과정이 결과로 이어졌다는 점을 확인했습니다.'],
+        ['Field', '현장에서 찾은 진짜 문제', '차와 사람 부족이라는 처음 가설과 달리|도우미가 오지 않을 때의 대책 부재 확인'],
+        ['Public-Private', '민관협력의 어려움', '기관마다 다른 업무 절차와 자료 공개 범위|명부 같은 개인정보 접근의 제약'],
+        ['Real Needs', '담당자가 진짜 원하는 것', '새 화면보다 기존 업무 순서에 맞는 도구|연락이 끊겼을 때 바로 할 수 있는 다음 행동'],
+        ['Domain', '도메인 지식의 학습', '장기요양 등급과 대피 기한, 특장차 조건 같은|재난과 돌봄 지식 없이는 완성도 확보 불가'],
+        ['Stakeholders', '얽혀 있는 여러 이해관계자', '시와 동, 소방, 돌봄 기관, 운수회사, 도우미의|역할과 책임이 맞물린 구조'],
       ].map(([eye, k, v]) => (
-        <li key={k}><div><p className="tg">{eye}</p><b>{k}</b></div><p>{v}</p></li>
+        <li key={k}><div><p className="tg">{eye}</p><b>{k}</b></div><p><K t={v} /></p></li>
       ))}
     </ol>
   </V>
@@ -358,3 +378,21 @@ export const Contributors = () => (
     </div>
   </V>
 );
+
+// ───── 실제 화면(피그마 담당자 화면 장 형식) ─────
+const SCRS = [
+  ['scr-dash', 'Dashboard', '현황판에서 오늘 옮기지 못할 인원과 할 일 확인', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일'], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1]]],
+  ['scr-intake', 'AI Reading', 'AI가 찾은 이송 등급과 근거 문구를 담당자가 원본과 대조해 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', '서류 원본과 AI 판정 근거 문구 대조']]],
+  ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 추천 배정표 발송과 미배정 인원 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인'], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1]]],
+  ['scr-helper', 'Helper Mobile', '도우미는 문자 링크로 배정을 받고 출발과 도착, 인계를 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1]]],
+];
+export const Screens = () => SCRS.map(([id, eye, t, shots]) => (
+  <V key={id} id={id}>
+    <Title eye={eye}>{t}</Title>
+    <div className={`g-scr b-in n${shots.length}`}>
+      {shots.map(([src, k, v, ph]) => (
+        <figure key={src} className={ph ? 'ph' : 'pc'}><div className="im"><img src={src} alt={k} /></div><figcaption><b>{k}</b><span>{v}</span></figcaption></figure>
+      ))}
+    </div>
+  </V>
+));

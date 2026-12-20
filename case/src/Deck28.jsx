@@ -213,17 +213,17 @@ export const Voices = () => (
     <div className="f-voice b-in">
       <section className="big">
         <Ic n="av-official" c="s96" />
-        <p className="q"><K t="“각 마을마다|방송 시스템이 다 돼 있어요.|근데 이제 만약에 연락이 안되면|더 이상 할 방도가 없죠”" /></p>
+        <p className="q"><K t="“각 마을마다|방송 시스템이 다 돼 있어요.|근데 이제 만약에 통장, 반장과|연락이 안되면 더 이상 할 방도가 없죠”" /></p>
         <p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p>
       </section>
       <div className="side">
         <section>
           <Ic n="av-official" c="s64" />
-          <div><p className="q"><K t="“구성은 되어있지만|그런 경우는 생각을 안 해봤어요”" /></p><p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p></div>
+          <div><p className="q"><K t="“1대1 도우미 지정 구성은 되어있지만|도우미와 연락이 안 되는 그런 경우는|생각을 안 해봤어요”" /></p><p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p></div>
         </section>
         <section>
           <Ic n="av-social" c="s64" />
-          <div><p className="q"><K t="“그 집에 와상 환자 있다.|그럼 차량에 한 명밖에|탈 수 없어요.”" /></p><p className="who">동해시노인종합복지관 사회복지사</p></div>
+          <div><p className="q"><K t="“그 집에 누워 지내는 와상 환자 있다.|그럼 대피 차량에 한 명밖에|탈 수 없어요.”" /></p><p className="who">동해시노인종합복지관 사회복지사</p></div>
         </section>
       </div>
     </div>
