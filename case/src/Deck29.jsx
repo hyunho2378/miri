@@ -395,7 +395,7 @@ export const Contributors = () => (
 // ───── 실제 화면(피그마 담당자 화면 장 형식) ─────
 const SCRS = [
   ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일'], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1]]],
-  ['scr-intake', 'AI Reading', 'AI 판독 이송 등급과 근거 문구의 원본 대조 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', '서류 원본과 AI 판정 근거 문구 대조']]],
+  ['scr-intake', 'AI Reading', 'AI 판독 이송 등급과 근거 문구의 원본 대조 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', '서류 원본과 AI 판정 근거 문구 대조'], ['/v3/live/i2-ai.jpg', 'AI 판독 결과', '읽지 못한 칸은 휠체어로 계산 후 담당자 확인', 2]]],
   ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 추천 배정표 발송과 미배정 인원 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인'], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1]]],
   ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1]]],
 ];
@@ -404,8 +404,31 @@ export const Screens = () => SCRS.map(([id, eye, t, shots]) => (
     <Title eye={eye}>{t}</Title>
     <div className={`g-scr b-in n${shots.length}`}>
       {shots.map(([src, k, v, ph]) => (
-        <figure key={src} className={ph ? 'ph' : 'pc'}><div className="im"><img src={src} alt={k} /></div><figcaption><b>{k}</b><span>{v}</span></figcaption></figure>
+        <figure key={src} className={ph === 1 ? 'ph' : ph === 2 ? 'pc ai' : 'pc'}>
+          {ph === 1
+            ? <div className="im"><div className="iphone"><div className="ip-scr"><img src={src} alt={k} /></div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div></div>
+            : <div className="im"><img src={src} alt={k} /></div>}
+          <figcaption><b>{k}</b><span>{v}</span></figcaption>
+        </figure>
       ))}
     </div>
   </V>
 ));
+
+// ───── 12. 21. 시연 장: Deliver 간지 바로 앞. 이 장에서 실제 서비스를 열어 시연한다 ─────
+export const Demo = () => (
+  <V id="v-demo2">
+    <Title eye="Demo">담당자 컴퓨터와 도우미 휴대폰 실제 화면 시연</Title>
+    <div className="g-demo b-in">
+      <a className="dm-mock" href="https://miri-indol.vercel.app/console" target="_blank" rel="noreferrer">
+        <div className="dk"><img src="/v3/live/d1.jpg" alt="시 담당자 컴퓨터 현황판" /></div>
+        <div className="iphone ph"><div className="ip-scr"><img src="/v3/phone-assign.webp" alt="도우미 배정 알림" /></div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div>
+      </a>
+      <div className="dm-order">
+        {[['평시', '부족분 계산과 서류 읽기'], ['발령', '추천 배정과 도우미 수락'], ['어긋남', '도우미 불가와 대체 배정'], ['마무리', '이동 불가 주민 소방 인계']].map(([k, v], i) => (
+          <p key={k}><em>{String(i + 1).padStart(2, '0')}</em><b>{k}</b><span>{v}</span></p>
+        ))}
+      </div>
+    </div>
+  </V>
+);

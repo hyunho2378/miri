@@ -1108,6 +1108,7 @@ function CaseDeck() {
         <D26.Blueprint />
         <D27.Different />
         <D29.Screens />
+        <D29.Demo />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="prototype" photo="/v3/mock-desk.webp" n="04" en="Deliver" />

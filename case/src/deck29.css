@@ -511,3 +511,39 @@
 #v-service .f-svc { grid-template-columns: max-content auto max-content auto max-content; justify-content: start; column-gap: 0; }
 #v-service .f-svc .ga { padding: 0 64px; justify-content: flex-start; }
 #v-service .f-svc .ga .f-arw { width: 122px !important; }
+/* 12. 21. 청사진: 단계 머리 칸과 아래 칸 폭 맞춤(레인 좌우 12px 여백과 칸 3px 바깥 여백 제거) */
+#v-blueprint .bp-lane { padding-left: 0; padding-right: 0; }
+#v-blueprint .bp-row .cell { margin: 3px 0; }
+/* 12. 21. 화면 장 휴대폰: 표지와 같은 아이폰 목업 */
+.g-scr figure.ph .im { height: 100%; }
+.g-scr figure.ph .iphone { height: 100%; width: auto; }
+.g-scr figure.ph .iphone .ip-scr > img { border: 0; border-radius: 0; padding-top: 0; height: 100%; min-height: 0; max-height: none; max-width: none; object-fit: cover; object-position: top; background: #f2f2f7; }
+.g-scr figure.ph .iphone .ip-bz { filter: none; border: 0; border-radius: 0; max-height: none; max-width: none; }
+.g-scr figure.pc.ai { flex: 0 0 560px; }
+/* 12. 21. 시연 장 */
+.g-demo { flex: 1; min-height: 0; margin-top: 48px; display: grid; grid-template-columns: 1fr 420px; gap: 96px; align-items: center; }
+.g-demo .dm-mock { position: relative; display: block; padding: 0 0 40px 150px; }
+.g-demo .dm-mock .dk { border: 2px solid var(--blue); border-radius: 16px; overflow: hidden; background: #fff; }
+.g-demo .dm-mock .dk img { display: block; width: 100%; }
+.g-demo .dm-mock .ph { position: absolute; left: 0; bottom: 0; width: 250px; }
+.g-demo .dm-mock .ph .ip-scr > img { padding-top: 0; height: 100%; min-height: 0; object-fit: cover; object-position: top; background: #f2f2f7; }
+.g-demo .dm-mock .ph .ip-bz { filter: none; }
+.g-demo .dm-order { display: flex; flex-direction: column; gap: 40px; }
+.g-demo .dm-order p { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; column-gap: 20px; row-gap: 6px; align-items: center; }
+.g-demo .dm-order em { grid-row: 1 / 3; width: 56px; height: 56px; border-radius: 50%; background: var(--blue); color: #fff; font-style: normal; font-size: 26px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.g-demo .dm-order b { font-size: 30px; font-weight: 800; color: var(--blue); }
+.g-demo .dm-order span { font-size: 24px; font-weight: 600; color: var(--ink); }
+.g-demo .dm-order em { width: auto; height: auto; border-radius: 0; background: none; color: var(--blue); font-size: 40px; justify-content: flex-start; }
+.g-scr figure.ph { flex: 0 0 auto; }
+.g-scr figure.ph .im { height: auto; flex: 1; }
+.g-scr figure.ph .iphone { width: 300px; height: auto; }
+.g-scr figure.pc.ai { flex: 0 0 520px; }
+.g-scr figure.pc.ai .im img { width: 100%; height: auto; max-height: none; }
+#scr-dash .g-scr figure.ph .iphone, #scr-dispatch .g-scr figure.ph .iphone { width: 380px; }
+/* 휴대폰 목업 높이 = 화면 칸 높이에서 설명 글 높이를 뺀 값. 컴퓨터 화면 높이와 맞춤 */
+.g-scr { container-type: size; }
+.g-scr figure.ph .im { flex: 0 0 auto; height: auto; }
+.g-scr figure.ph .iphone, #scr-dash .g-scr figure.ph .iphone, #scr-dispatch .g-scr figure.ph .iphone { width: calc((100cqh - 80px) * 900 / 1840); height: auto; }
+/* 섬(카메라) 아래로 화면 내용 내림: 위 9% 여백, 그림은 잘리지 않게 contain */
+.g-scr figure.ph .iphone .ip-scr { box-sizing: border-box; padding-top: 9%; background: #f2f2f7; }
+.g-scr figure.ph .iphone .ip-scr > img { object-fit: contain; object-position: center top; }
