@@ -473,3 +473,5 @@
 #v-cover .c-cv p.c-cv-t { font-size: 38px; margin-top: 40px !important; }
 #v-cover .c-cv-mock { padding: 0 0 48px 170px; }
 #v-cover .c-cv-mock .ph { width: 290px; }
+#v-cover .c-cv-mock { padding-bottom: 0; } #v-cover .c-cv-mock .ph { bottom: -48px; }
+#v-cover .c-cv-mock { margin-top: 8px; }
