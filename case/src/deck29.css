@@ -547,3 +547,14 @@
 /* 섬(카메라) 아래로 화면 내용 내림: 위 9% 여백, 그림은 잘리지 않게 contain */
 .g-scr figure.ph .iphone .ip-scr { box-sizing: border-box; padding-top: 9%; background: #f2f2f7; }
 .g-scr figure.ph .iphone .ip-scr > img { object-fit: contain; object-position: center top; }
+/* 12. 21. 배운 점: 카드 안 글은 왼쪽 기준선 하나에 맞추고, 글 묶음은 카드 가운데 */
+#v-lessons .g-les2 li { display: grid; place-items: center; text-align: left; justify-items: center; }
+#v-lessons .g-les2 li > .in { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+#v-lessons .g-les2 li > .in > b { margin-top: 4px; }
+#v-lessons .g-les2 li > .in > p.d { margin-top: 24px; font-size: 25px; line-height: 1.6; }
+/* 기대 효과 카드: 글 묶음 폭을 넷 다 같게 두고 카드 가운데. 넷의 왼쪽 기준선이 한 줄 */
+#v-scale .g-scale2 ol.cards li { justify-content: center; padding: 0 20px; }
+#v-scale .g-scale2 ol.cards li > div { width: 340px; flex: none; }
+#v-lessons .g-les2 li > .in { width: max-content; max-width: 100%; }
+#v-lessons .g-les2 li > .in > p.d .kc { display: block; }
+#v-lessons .g-les2 li { grid-template-rows: 1fr; gap: 0; }

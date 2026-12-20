@@ -75,13 +75,13 @@ export const Converge = () => (
 // ───── 사전 약속 4가지 ─────
 export const Promise4 = () => (
   <V id="v-promise">
-    <Title eye="Solution">산불 발생 전 맺는 사전 약속 4가지</Title>
+    <Title eye="Solution">산불이 나기 전에 미리 맺어 두는 약속 4가지</Title>
     <div className="g-prom b-in">
       {[
-        ['도우미', '도우미 사전 동의와|발령 시 수락 확인', '지정된 도우미의 출동 여부를 산불 발생 뒤에 확인했습니다.', 'helper'],
-        ['차량', '택시 운송조합과|승용차 사전 협약', '교통 부서가 재난 발생 뒤에 요청해 도착 대수가 불확실했습니다.', 'taxi'],
-        ['몸 상태', '돌봄 인력 거동 변화 보고와|동 담당자 승인', '요양보호사와 생활지원사가 아는 변화가 명부에 반영되지 않았습니다.', 'pulse'],
-        ['소방', '이송이 어려운 주민 위치의|소방 사전 인계', '옮기지 못한 주민을 발령 뒤에야 소방에 전달했습니다.', 'firetruck'],
+        ['도우미', '도우미는 평소에 미리 동의하고|불이 나면 휴대폰으로 수락', '지정된 도우미의 출동 여부를 산불 발생 뒤에 확인했습니다.', 'helper'],
+        ['차량', '택시 운송조합과 평소에|승용차 지원 협약', '교통 부서가 재난 발생 뒤에 요청해 도착 대수가 불확실했습니다.', 'taxi'],
+        ['몸 상태', '요양보호사가 몸 상태 변화를 알리면|담당자가 확인하고 명부에 반영', '요양보호사와 생활지원사가 아는 변화가 명부에 반영되지 않았습니다.', 'pulse'],
+        ['소방', '차로 옮기기 어려운 주민은|위치를 소방에 미리 전달', '옮기지 못한 주민을 발령 뒤에야 소방에 전달했습니다.', 'firetruck'],
       ].map(([k, to, , ic], i) => (
         <section key={k}>
           <Ic n={ic} c="s120" />
@@ -117,13 +117,13 @@ export const AIBefore = () => (
 // ───── AI 기능: 거동 변화 보고 ─────
 export const AINotes = () => (
   <V id="v-ai-notes">
-    <Title eye="AI Feature">요양보호사 보고 기반 명부 이송 등급 변경</Title>
+    <Title eye="AI Feature">요양보호사가 알린 몸 상태 변화를 명부 등급에 반영</Title>
     <div className="g-notes b-in">
-      <figure className="shot"><img src="/v3/notes-ai2.jpg" alt="거동 변화 보고 화면: 보고 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>거동 변화 보고 화면의 AI 변경 후보</figcaption></figure>
+      <figure className="shot"><img src="/v3/notes-ai2.jpg" alt="거동 변화 보고 화면: 보고 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>현장 소식 화면: AI가 제안한 등급 변경</figcaption></figure>
       <ol>
         <li><p className="tg">받은 보고</p><p className="q"><K t="“지난주 화장실에서 넘어지신 뒤로는|혼자 서지 못하세요.|이제 휠체어를 타고 이동하시고”" /></p><cite>요양보호사</cite></li>
-        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />AI 변경 후보</p><p><K t="부축에서 휠체어로 등급 상향|근거 문구의 보고 원문 존재 확인" /></p></li>
-        <li><p className="tg">담당자 반영</p><p><K t="등급 하향 보고는 일치도 1단계 하향|담당자의 직접 확인 필수" /></p></li>
+        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />AI 제안</p><p><K t="보고를 읽고|부축에서 휠체어로 바꾸자고 제안" /></p></li>
+        <li><p className="tg">담당자 반영</p><p><K t="담당자가 확인한 뒤 명부에 반영|등급을 낮추는 보고는 반드시 직접 확인" /></p></li>
       </ol>
     </div>
   </V>
@@ -132,11 +132,11 @@ export const AINotes = () => (
 // ───── AI 역할 ─────
 export const AIWhy = () => (
   <V id="v-ai-why">
-    <Title eye="AI Role">AI는 서류와 보고 판독, 계산과 결정은 규칙과 담당자 몫</Title>
+    <Title eye="AI Role">AI는 읽기만, 계산은 규칙이, 결정은 담당자가</Title>
     <div className="g-why b-in">
       <figure className="shot"><img src="/v3/ai-intake2.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
       <div className="roles">
-        {[['AI', 'sparkle', '서류와 거동 변화 보고 읽기', 'CLOVA OCR과 CLOVA Speech|HyperCLOVA X로 서류와 음성 보고 판독|이송 등급 초안 작성'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 필요한 일이라|AI 대신 규칙으로 계산'], ['사람', 'approve', '등급 확정과 발령', '책임지고 결정하는 일은|담당자가 직접 판단']].map(([t, ic, k, v], i) => (
+        {[['AI', 'sparkle', '서류와 거동 변화 보고 읽기', '네이버 CLOVA로 손글씨 서류와|음성 보고를 읽고 등급 초안 작성'], ['규칙', 'shield', '부족분 계산과 배정', '몇 번을 계산해도 같은 답이 나와야 해서|AI 대신 정해 둔 계산식 사용'], ['사람', 'approve', '등급 확정과 발령', '책임이 따르는 결정이라|담당자가 직접 판단']].map(([t, ic, k, v], i) => (
           <section key={t} className={i === 0 ? 'ai' : ''}>
             <Ic n={ic} c="s96" />
             <div><p className="tg">{t}</p><b>{k}</b><p><K t={v} /></p></div>
@@ -355,7 +355,7 @@ export const Lessons2 = () => (
         ['Domain', '도메인 지식의 학습', '장기요양 등급과 대피 기한, 특장차 조건 같은|재난과 돌봄 지식 없이는 완성도 확보 불가'],
         ['Stakeholders', '얽혀 있는 여러 이해관계자', '시와 동, 소방, 돌봄 기관, 운수회사, 도우미의|역할과 책임이 맞물린 구조'],
       ].map(([eye, k, v]) => (
-        <li key={k}><div><p className="tg">{eye}</p><b>{k}</b></div><p><K t={v} /></p></li>
+        <li key={k}><div className="in"><p className="tg">{eye}</p><b>{k}</b><p className="d"><K t={v} /></p></div></li>
       ))}
     </ol>
   </V>
@@ -395,7 +395,7 @@ export const Contributors = () => (
 // ───── 실제 화면(피그마 담당자 화면 장 형식) ─────
 const SCRS = [
   ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일'], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1]]],
-  ['scr-intake', 'AI Reading', 'AI 판독 이송 등급과 근거 문구의 원본 대조 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', '서류 원본과 AI 판정 근거 문구 대조'], ['/v3/live/i2-ai.jpg', 'AI 판독 결과', '읽지 못한 칸은 휠체어로 계산 후 담당자 확인', 2]]],
+  ['scr-intake', 'AI Reading', 'AI가 읽은 이송 등급을 담당자가 원본과 맞춰 보고 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', 'AI가 찾은 근거 문장을 서류 원본과 비교'], ['/v3/live/i2-ai.jpg', 'AI 판독 결과', '못 읽은 글씨는 휠체어로 계산하고 담당자가 확인', 2]]],
   ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 추천 배정표 발송과 미배정 인원 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인'], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1]]],
   ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1]]],
 ];
@@ -420,12 +420,12 @@ export const Demo = () => (
   <V id="v-demo2">
     <Title eye="Demo">담당자 컴퓨터와 도우미 휴대폰 실제 화면 시연</Title>
     <div className="g-demo b-in">
-      <a className="dm-mock" href="https://miri-indol.vercel.app/console" target="_blank" rel="noreferrer">
+      <a className="dm-mock" href="https://miri-indol.vercel.app/demo" target="_blank" rel="noreferrer">
         <div className="dk"><img src="/v3/live/d1.jpg" alt="시 담당자 컴퓨터 현황판" /></div>
         <div className="iphone ph"><div className="ip-scr"><img src="/v3/phone-assign.webp" alt="도우미 배정 알림" /></div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div>
       </a>
       <div className="dm-order">
-        {[['평시', '부족분 계산과 서류 읽기'], ['발령', '추천 배정과 도우미 수락'], ['어긋남', '도우미 불가와 대체 배정'], ['마무리', '이동 불가 주민 소방 인계']].map(([k, v], i) => (
+        {[['평시', '부족분 계산과 서류 읽기'], ['현장', '현장 소식과 상황판'], ['발령', '추천 배정과 소방 인계'], ['문서와 휴대폰', '한글 공문과 도우미 수락']].map(([k, v], i) => (
           <p key={k}><em>{String(i + 1).padStart(2, '0')}</em><b>{k}</b><span>{v}</span></p>
         ))}
       </div>
