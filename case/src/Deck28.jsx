@@ -13,20 +13,92 @@ export const Arrow = ({ d = 'r', len = 64 }) => (
   <span className={`f-arw ${d}`} style={d === 'r' || d === 'l' ? { width: len } : { height: len }} aria-hidden="true"><i /></span>
 );
 
-// ───── 주제 선정 ─────
+// ───── 주제 선정: 그래프 카드 3장과 핵심 문장 ─────
+const ChartCard = ({ t, unit, src, children }) => (
+  <section className="cc">
+    <div className="cc-hd"><h3>{t}</h3><span>[단위: {unit}]</span></div>
+    <p className="cc-src">출처: {src}</p>
+    <div className="cc-body">{children}</div>
+  </section>
+);
+const TopicBars = () => {
+  const rows = [['서울', 21.3], ['전국', 22.3], ['동해시', 27.7]];
+  const H = 300, max = 30;
+  return (
+    <svg viewBox="0 0 480 400" className="cc-svg">
+      {rows.map(([k, v], i) => {
+        const x = 70 + i * 150, h = (v / max) * H, y = 340 - h, on = i === 2;
+        return (
+          <g key={k}>
+            <rect x={x} y={y} width="64" height={h} rx="6" fill={on ? '#1E6EF4' : '#FFFFFF'} stroke="#1E6EF4" strokeWidth="2" />
+            <text x={x + 32} y={y - (on ? 18 : 14)} textAnchor="middle" className={on ? 'v on' : 'v'}>{v}%</text>
+            <text x={x + 32} y="380" textAnchor="middle" className="k">{k}</text>
+          </g>
+        );
+      })}
+      <line x1="30" x2="460" y1="340" y2="340" stroke="#111214" strokeWidth="2" />
+    </svg>
+  );
+};
+const TopicLine = () => {
+  const pts = [['2020', 20.2], ['2022', 22.3], ['2024', 25.0], ['2026', 27.7]];
+  const X = (i) => 60 + i * 120, Y = (v) => 340 - ((v - 16) / 14) * 280;
+  return (
+    <svg viewBox="0 0 480 400" className="cc-svg">
+      <line x1="30" x2="460" y1="340" y2="340" stroke="#111214" strokeWidth="2" />
+      <polyline points={pts.map(([, v], i) => `${X(i)},${Y(v)}`).join(' ')} fill="none" stroke="#1E6EF4" strokeWidth="4" strokeLinejoin="round" />
+      {pts.map(([k, v], i) => {
+        const on = i === pts.length - 1;
+        return (
+          <g key={k}>
+            {on && <circle cx={X(i)} cy={Y(v)} r="22" fill="#FFFFFF" stroke="#1E6EF4" strokeWidth="2" />}
+            <circle cx={X(i)} cy={Y(v)} r="9" fill="#1E6EF4" />
+            <text x={X(i)} y={Y(v) - (on ? 38 : 22)} textAnchor="middle" className={on ? 'v on' : 'v'}>{v.toFixed(1)}%</text>
+            <text x={X(i)} y="380" textAnchor="middle" className="k">{on ? '2026. 11.' : k}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+const TopicDonut = () => {
+  const r = 120, c = 2 * Math.PI * r, p = 0.903;
+  return (
+    <div className="cc-donut">
+      <svg viewBox="0 0 320 320" className="cc-svg dn">
+        <circle cx="160" cy="160" r={r + 30} fill="none" stroke="#1E6EF4" strokeWidth="2" />
+        <circle cx="160" cy="160" r={r - 30} fill="none" stroke="#1E6EF4" strokeWidth="2" />
+        <circle cx="160" cy="160" r={r} fill="none" stroke="#1E6EF4" strokeWidth="60" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 160 160)" />
+        <text x="160" y="160" textAnchor="middle" className="v on">90.3%</text>
+        <text x="160" y="200" textAnchor="middle" className="k">60대 이상</text>
+      </svg>
+      <ul className="cc-lg"><li><i className="f" />60대 이상 28명</li><li><i />그 외 3명</li></ul>
+    </div>
+  );
+};
+
+const TopicCars = () => (
+  <div className="cc-cars">
+    <div className="row"><b className="on">3,120명</b><span>노인장기요양 인정자</span></div>
+    <div className="row"><b>6대</b><span>119 구급차</span></div>
+    <div className="fleet">{Array.from({ length: 6 }, (_, i) => <img key={i} src="/v3/ic/firetruck.png" alt="" />)}</div>
+    <p className="per">구급차 1대가 맡는 인정자 <b>520명</b></p>
+  </div>
+);
+
 export const DeskTopic = () => (
   <V id="v-desk">
-    <Title eye="Topic Selection">재난 알림은 닿지만 스스로 나갈 수 없는 고령자는 남겨집니다.</Title>
-    <div className="f-desk b-in">
-      <div className="tx">
-        <dl>
-          <div><dt>동해시 고령 인구</dt><dd><K t="65세 이상 인구가 23.6%로|전국 20.0%보다 많습니다." /></dd></div>
-          <div><dt>영남 산불 사망자</dt><dd>31명 가운데 90.3%가 60대 이상이었습니다.</dd></div>
-          <div><dt>대피 포기</dt><dd>고령자 57.7%가 스스로 대피를 포기했습니다.</dd></div>
-        </dl>
-        <p className="end"><K t="재난 알림 체계는 갖춰졌지만|거동이 불편한 주민을 옮기는|이송 체계는 비어 있었습니다." /></p>
+    <Title eye="Topic Selection">동해는 고령자가 많지만 거동이 불편한 주민을 옮길 차는 모자랍니다.</Title>
+    <div className="f-desk2 b-in">
+      <div className="cards">
+        <ChartCard t="65세 이상 인구 비율" unit="%" src="행정안전부, 주민등록 인구통계(2026. 11.)"><TopicBars /></ChartCard>
+        <ChartCard t="영남 산불 사망자 연령" unit="명" src="중앙재난안전대책본부(2025. 3.)"><TopicDonut /></ChartCard>
+        <ChartCard t="동해시 이송 수요와 구급차" unit="명, 대" src="국민건강보험공단(2023. 12.), 강원소방본부(2025. 1.)"><TopicCars /></ChartCard>
       </div>
-      <figure className="ph"><img src="/v3/real/fire-sancheong.webp" alt="경남 산청 산불" /><figcaption>경남 산청 산불</figcaption></figure>
+      <div className="ins">
+        <p className="en">Key Insight</p>
+        <p className="tx">재난 알림 체계는 갖춰졌지만 거동이 불편한 주민을 옮기는 이송 체계는 비어 있었습니다.</p>
+      </div>
     </div>
   </V>
 );

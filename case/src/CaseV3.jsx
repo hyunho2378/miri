@@ -1083,7 +1083,6 @@ function CaseDeck() {
       <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" />
       <D23.StageCtx.Provider value="Empathize">
         <D27.DeskTopic />
-        <D27.WhyDonghae />
         <D27.Fire />
         <D27.Hypo />
         <D27.Research />
