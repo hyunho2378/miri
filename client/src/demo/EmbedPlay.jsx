@@ -37,6 +37,9 @@ export default function EmbedPlay() {
   useEffect(() => {
     if (!sc) return undefined
     let dead = false
+    let started = false
+    const onMsg = (e) => { if (e.data?.miriPlay === 'start') started = true }
+    window.addEventListener('message', onMsg)
     const waitFor = async (t, max = 6000) => { let el = find(t); let n = 0; while (!el && n < max && !dead) { await sleep(100); n += 100; el = find(t) } return el }
     ;(async () => {
       if (sc.clearServer) {
@@ -49,8 +52,13 @@ export default function EmbedPlay() {
       // 본문이 그려질 때까지 기다린 뒤 바깥 덱에 알린다(그 전까지 덱은 사진을 보인다)
       for (let n = 0; n < 100 && !dead; n += 1) { const m = document.querySelector('main'); if (m && m.innerText.trim().length > 30) break; await sleep(100) }
       await sleep(400)
+      // 첫 화면 만들기(계정 고르기 등)는 덱에 보이기 전에 커서 없이 끝낸다
+      for (const p of sc.pre || []) { const el = await waitFor(p.t, p.max ?? 6000); if (el) { try { el.click() } catch { /* 사라짐 */ } } await sleep(p.ms ?? 900) }
       try { window.parent.postMessage({ miriPlay: 'ready' }, '*') } catch { /* 바깥 없음 */ }
-      await sleep(sc.settle ?? 1500)
+      // 덱 안에서는 그 장이 화면에 올라와 'start'를 보낼 때까지 첫 화면에 머문다. 덱 밖에서 열면 바로 시작
+      if (window.parent !== window) { while (!started && !dead) await sleep(80) }
+      // 첫 화면을 1초 보인 뒤 움직이기 시작
+      await sleep(1000)
       for (const st of sc.steps) {
         if (dead) return
         if (st.go) { nav(st.go); await sleep(st.ms ?? 1500); continue }
@@ -76,7 +84,7 @@ export default function EmbedPlay() {
       await sleep(350)
       if (!dead) window.location.replace(START)
     })()
-    return () => { dead = true }
+    return () => { dead = true; window.removeEventListener('message', onMsg) }
   }, [sc, nav])
 
   if (!sc) return null

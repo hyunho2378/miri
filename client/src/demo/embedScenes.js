@@ -29,8 +29,7 @@ export const EMBED_SCENES = {
     { t: { text: '근거 문구', in: 'main p, main span, main div' }, do: 'point', ms: 2500 },
     { t: { text: '이송 등급', in: 'main label, main p, main span' }, do: 'point', ms: 2200 }
   ] },
-  notes: { settle: 1200, hold: 3000, steps: [
-    { t: { text: '천곡동 001', in: '[role="option"]' }, silent: true, ms: 1500 },
+  notes: { settle: 1200, hold: 3000, pre: [{ t: { text: '천곡동 001', in: '[role="option"]' }, ms: 900 }], steps: [
     { t: { text: 'AI가 읽은 결과', in: 'main p, main span, main h2, main h3' }, do: 'point', ms: 2500 },
     { t: { text: '근거 문구', in: 'main p, main span, main div' }, do: 'point', ms: 2200 },
     { t: { text: '명부에 반영', exact: true, in: 'main button' }, do: 'click', ms: 2600 }
@@ -44,8 +43,7 @@ export const EMBED_SCENES = {
     { t: { text: '소방 지원', in: 'main button' }, do: 'click', max: 4000, ms: 2500 },
     { go: '/console/handover', ms: 4000 }
   ] },
-  dong: { settle: 1500, hold: 2500, steps: [
-    { t: { text: '동 담당자' }, do: 'click', ms: 2200 },
+  dong: { settle: 1500, hold: 2500, pre: [{ t: { text: '동 담당자' }, ms: 1200 }], steps: [
     { t: { text: '서류 확인' }, do: 'click', ms: 2400 },
     { back: true, ms: 1200 },
     { t: { text: '마을', exact: true }, do: 'click', ms: 2400 },
