@@ -17,8 +17,8 @@ export const Arrow = ({ d = 'r', len = 64 }) => (
 const ChartCard = ({ t, unit, src, children }) => (
   <section className="cc">
     <div className="cc-hd"><h3>{t}</h3><span>[단위: {unit}]</span></div>
-    <p className="cc-src">출처: {src}</p>
     <div className="cc-body">{children}</div>
+    <p className="cc-src">출처: {src}</p>
   </section>
 );
 const TopicBars = () => {
@@ -27,16 +27,16 @@ const TopicBars = () => {
   return (
     <svg viewBox="0 0 480 400" className="cc-svg">
       {rows.map(([k, v], i) => {
-        const x = 70 + i * 150, h = (v / max) * H, y = 340 - h, on = i === 2;
+        const x = 48 + i * 160, h = (v / max) * H, y = 340 - h, on = i === 2;
         return (
           <g key={k}>
-            <rect x={x} y={y} width="64" height={h} rx="6" fill={on ? '#1E6EF4' : '#FFFFFF'} stroke="#1E6EF4" strokeWidth="2" />
+            <path d={`M${x} 340 V${y + 8} Q${x} ${y} ${x + 8} ${y} H${x + 56} Q${x + 64} ${y} ${x + 64} ${y + 8} V340 Z`} fill={on ? '#1E6EF4' : '#D4D6DB'} />
             <text x={x + 32} y={y - (on ? 18 : 14)} textAnchor="middle" className={on ? 'v on' : 'v'}>{v}%</text>
             <text x={x + 32} y="380" textAnchor="middle" className="k">{k}</text>
           </g>
         );
       })}
-      <line x1="30" x2="460" y1="340" y2="340" stroke="#111214" strokeWidth="2" />
+      <line x1="0" x2="480" y1="340" y2="340" stroke="#111214" strokeWidth="2" />
     </svg>
   );
 };
@@ -66,8 +66,7 @@ const TopicDonut = () => {
   return (
     <div className="cc-donut">
       <svg viewBox="0 0 320 320" className="cc-svg dn">
-        <circle cx="160" cy="160" r={r + 30} fill="none" stroke="#1E6EF4" strokeWidth="2" />
-        <circle cx="160" cy="160" r={r - 30} fill="none" stroke="#1E6EF4" strokeWidth="2" />
+        <circle cx="160" cy="160" r={r} fill="none" stroke="#D4D6DB" strokeWidth="60" />
         <circle cx="160" cy="160" r={r} fill="none" stroke="#1E6EF4" strokeWidth="60" strokeDasharray={`${c * p} ${c}`} transform="rotate(-90 160 160)" />
         <text x="160" y="160" textAnchor="middle" className="v on">90.3%</text>
         <text x="160" y="200" textAnchor="middle" className="k">60대 이상</text>
@@ -79,10 +78,13 @@ const TopicDonut = () => {
 
 const TopicCars = () => (
   <div className="cc-cars">
-    <div className="row"><b className="on">3,120명</b><span>노인장기요양 인정자</span></div>
-    <div className="row"><b>6대</b><span>119 구급차</span></div>
-    <div className="fleet">{Array.from({ length: 6 }, (_, i) => <img key={i} src="/v3/ic/firetruck.png" alt="" />)}</div>
-    <p className="per">구급차 1대가 맡는 인정자 <b>520명</b></p>
+    <p className="lb">구급차 1대가 맡는 장기요양 인정자</p>
+    <p className="big">520<small>명</small></p>
+    <div className="eq">
+      <div><b>3,120명</b><span>노인장기요양 인정자</span></div>
+      <i>÷</i>
+      <div><b>6대</b><span>119 구급차</span></div>
+    </div>
   </div>
 );
 

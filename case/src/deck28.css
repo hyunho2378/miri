@@ -371,11 +371,11 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 /* 주제 선정: 그래프 카드 */
 .f-desk2 { flex: 1; min-height: 0; margin-top: 40px; display: flex; flex-direction: column; gap: 32px; }
 .f-desk2 .cards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.f-desk2 .cc { border: 2px solid var(--blue); border-radius: 24px; background: #fff; padding: 36px 40px 28px; display: flex; flex-direction: column; min-height: 0; }
+.f-desk2 .cc { border: 2px solid var(--blue); border-radius: 24px; background: #fff; padding: 36px 40px 32px; display: flex; flex-direction: column; min-height: 0; }
 .f-desk2 .cc-hd { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .f-desk2 .cc-hd h3 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
 .f-desk2 .cc-hd span { font-size: 18px; color: var(--ink); white-space: nowrap; }
-.f-desk2 .cc-src { margin: 10px 0 0; font-size: 17px; color: var(--ink); word-break: keep-all; }
+.f-desk2 .cc-src { margin: 16px 0 0; text-align: left; font-size: 17px; color: var(--ink); word-break: keep-all; }
 .f-desk2 .cc-body { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
 .f-desk2 .cc-svg { width: 100%; height: 100%; max-height: 420px; overflow: visible; }
 .f-desk2 .cc-svg text { font-family: inherit; fill: #111214; }
@@ -386,17 +386,18 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-desk2 .cc-svg.dn { height: auto; width: 300px; }
 .f-desk2 .cc-lg { list-style: none; margin: 0; padding: 0; display: flex; gap: 36px; font-size: 20px; font-weight: 600; color: var(--ink); }
 .f-desk2 .cc-lg li { display: flex; align-items: center; gap: 10px; }
-.f-desk2 .cc-lg i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
+.f-desk2 .cc-lg i { width: 20px; height: 20px; border-radius: 50%; background: #D4D6DB; }
 .f-desk2 .cc-lg i.f { background: var(--blue); }
 .f-desk2 .ins { background: var(--blue); border-radius: 24px; padding: 32px 48px; text-align: center; }
 .f-desk2 .ins .en { margin: 0; font-size: 22px; font-weight: 800; color: #fff; letter-spacing: 0.02em; }
 .f-desk2 .ins .tx { margin: 12px 0 0; font-size: 34px; font-weight: 800; color: #fff; letter-spacing: -0.03em; word-break: keep-all; }
-.f-desk2 .cc-cars { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.f-desk2 .cc-cars .row { display: flex; align-items: baseline; gap: 16px; }
-.f-desk2 .cc-cars .row b { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-.f-desk2 .cc-cars .row b.on { font-size: 44px; color: var(--blue); }
-.f-desk2 .cc-cars .row span { font-size: 22px; font-weight: 600; color: var(--ink); }
-.f-desk2 .cc-cars .fleet { display: grid; grid-template-columns: repeat(6, 56px); gap: 10px; margin-top: 8px; }
-.f-desk2 .cc-cars .fleet img { width: 56px; height: 56px; }
-.f-desk2 .cc-cars .per { margin: 10px 0 0; font-size: 22px; font-weight: 700; color: var(--ink); }
-.f-desk2 .cc-cars .per b { font-size: 30px; color: var(--blue); }
+.f-desk2 .cc-cars { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.f-desk2 .cc-cars .lb { margin: 0; font-size: 24px; font-weight: 700; color: var(--ink); }
+.f-desk2 .cc-cars .big { margin: 8px 0 0; font-size: 120px; line-height: 1; font-weight: 800; color: var(--blue); letter-spacing: -0.04em; }
+.f-desk2 .cc-cars .big small { font-size: 48px; margin-left: 4px; }
+.f-desk2 .cc-cars .eq { margin-top: 40px; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; border-top: 2px solid #111214; padding-top: 28px; }
+.f-desk2 .cc-cars .eq div { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.f-desk2 .cc-cars .eq b { font-size: 36px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.f-desk2 .cc-cars .eq span { font-size: 19px; font-weight: 600; color: var(--ink); }
+.f-desk2 .cc-cars .eq i { font-style: normal; font-size: 36px; font-weight: 700; color: var(--ink); }
+.f-desk2 .cc-body > .cc-svg { width: 100%; }
