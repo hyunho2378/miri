@@ -14,7 +14,7 @@ export const Topic = () => (
     <div className="g-topic b-in">
       <div className="tx">
         <dl>
-          <div><dt>Policy</dt><dd><K t="혼자 대피하지 못하는 주민을 옮길 사람과 차를|산불 전에 미리 정해 두는 동해시 대피 정책" /></dd></div>
+          <div><dt>Policy</dt><dd><K t="동해시는 거동이 불편한 주민마다|1대1 도우미를 정해 두는 대피 정책 운영" /></dd></div>
           <div><dt>Who</dt><dd>거동이 불편해 혼자 대피하지 못하는 재난취약자</dd></div>
           <div><dt>How</dt><dd>통반장과 자율방재단원을 주민마다 1대1로 지정</dd></div>
           <div><dt>Service</dt><dd className="sv"><K t="지정한 도우미와 차량이 실제로 올 수 있는지|산불 전에 확인하는 서비스 미리" /></dd></div>
