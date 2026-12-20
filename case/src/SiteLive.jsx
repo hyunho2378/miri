@@ -25,6 +25,18 @@ export function SiteLive({ path, play, kind = 'desktop', crop, title = '미리 �
     return () => { ro.disconnect(); io.disconnect(); img.removeEventListener('load', measure); };
   }, []);
   useEffect(() => { if (!on) setShown(false); }, [on]);
+  // 사이트가 첫 화면을 다 그리면 'ready', 처음부터 다시 불러오기 직전에 'reload'를 보낸다. 다시 불러오는 동안은 사진을 보인다
+  const fr = useRef(null);
+  const fallback = useRef(0);
+  useEffect(() => {
+    const onMsg = (e) => {
+      if (!fr.current || e.source !== fr.current.contentWindow) return;
+      if (e.data?.miriPlay === 'ready') { clearTimeout(fallback.current); setShown(true); }
+      if (e.data?.miriPlay === 'reload') setShown(false);
+    };
+    window.addEventListener('message', onMsg);
+    return () => { window.removeEventListener('message', onMsg); clearTimeout(fallback.current); };
+  }, []);
 
   const sep = path.includes('?') ? '&' : '?';
   const src = `${SITE}${path}${sep}play=${play}${kind === 'phone' ? '&platform=ios' : ''}`;
@@ -40,7 +52,7 @@ export function SiteLive({ path, play, kind = 'desktop', crop, title = '미리 �
   return (
     <span ref={ref} className={`slv k-${kind}`} style={g ? { left: g.l, top: g.t, width: g.w, height: g.h } : { display: 'none' }}>
       {on && frame ? (
-        <iframe className={`slv-f${shown ? ' on' : ''}`} src={src} title={title} tabIndex={-1} style={frame} onLoad={() => setTimeout(() => setShown(true), 700)} />
+        <iframe className={`slv-f${shown ? ' on' : ''}`} src={src} title={title} tabIndex={-1} style={frame} ref={fr} onLoad={() => { clearTimeout(fallback.current); fallback.current = setTimeout(() => setShown(true), 9000); }} />
       ) : null}
     </span>
   );
