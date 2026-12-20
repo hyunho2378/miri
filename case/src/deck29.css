@@ -566,3 +566,10 @@
 /* 12. 21. 처음 가설: 선 길이 122px 고정, 관찰 글 끝과 가설 글 시작 사이 한가운데(양쪽 여백 같게). 가설 칸 위치는 그대로 */
 #v-situation .f-hypo { grid-template-columns: max-content 1fr calc(50% - 108px); column-gap: 0; }
 #v-situation .f-hypo .f-arw { justify-self: center; width: 122px !important; }
+/* 12. 21. 서비스 흐름: 세 묶음을 좌우 여백 안에 고르게 펼침. 선은 122px 고정, 묶음 사이 한가운데 */
+#v-service .f-svc { grid-template-columns: max-content 1fr max-content 1fr max-content; justify-content: stretch; }
+#v-service .f-svc .ga { padding: 0; justify-content: center; }
+/* 12. 21. 화면 장: 컴퓨터 화면 폭을 그림 폭에 맞춰 묶음 전체가 가운데 */
+.g-scr figure.pc:not(.ai) { flex: 0 0 auto; }
+.g-scr figure.pc:not(.ai) .im { flex: 0 0 auto; }
+.g-scr figure.pc:not(.ai) .im img { height: calc(100cqh - 80px); width: auto; max-height: none; max-width: none; }

@@ -1114,8 +1114,8 @@ function CaseDeck() {
       <D26.Chapter id="prototype" photo="/v3/mock-desk.webp" n="04" en="Deliver" />
       <D23.StageCtx.Provider value="Prototype">
         <D29.AIBefore />
-        <D29.AINotes />
         <D29.AIWhy />
+        <D29.AINotes />
         <D29.AI />
         <D27.Arch />
         <D27.Data />

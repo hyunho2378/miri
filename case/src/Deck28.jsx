@@ -290,8 +290,8 @@ export const Real = () => (
     <div className="f-real" data-noanim="">
       <section className="s1"><p className="lb">처음 생각한 문제</p><div><p className="t"><K t="차와 사람 부족으로|거동이 불편한 주민을|대피 기한 안에 옮기지 못함" /></p>
         <ul className="dt"><li>울진 삼척 산불 때 요양시설 이송 차량과 담당자 부족</li><li>차와 담당자를 더 확보해야 한다고 판단</li></ul></div></section>
-      <section className="s2"><p className="lb">현장에서 확인한 사실</p><div><p className="t">주민마다 도와줄 사람과 차를 정해 두는 체계는 이미 존재</p>
-        <ul className="dt"><li><b>동</b>통장과 반장과 동네 활동가를 거동 불편 주민 도우미로 1대1 지정</li><li><b>시</b>통반장과 자율방재단 인력을 거동불편자와 1대1로 연결하는 계획</li><li><b>차</b>시 교통과를 거쳐 택시와 운송조합에 필요할 때 요청</li><li><b>명단</b>시 문서가 내려오면 바뀐 명단 보충</li></ul></div></section>
+      <section className="s2"><p className="lb">현장에서 확인한 사실</p><div><p className="t">도와줄 사람과 차를 정하는 체계는 있으나 서류상 지정에 그침</p>
+        <ul className="dt"><li><b>동</b>통장과 반장과 동네 활동가를 거동 불편 주민 도우미로 1대1 지정</li><li><b>시</b>통반장과 자율방재단 인력을 거동불편자와 1대1로 연결하는 계획</li><li><b>차</b>시 교통과를 거쳐 택시와 운송조합에 필요할 때 요청</li><li><b>명단</b>시 문서가 내려오면 바뀐 명단 보충</li><li><b>실제</b>도우미 훈련 참가 거의 없음, 연락이 끊기면 다음 방도 없음</li></ul></div></section>
       <section className="s3"><p className="lb">진짜 문제</p><p className="t"><K t="주민을 옮겨 줄 사람과 차가 실제로 올지|불이 나기 전에는 아무도 알 수 없음" /></p></section>
     </div>
   </V>

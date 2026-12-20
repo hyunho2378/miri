@@ -34,7 +34,7 @@ export const Hmw = () => (
         <Ic n="av-official" c="s120" />
         <div>
           <p className="tg">POV</p>
-          <p className="pv"><K t="동 재난 담당자에게 필요한 일은|불이 나기 전 도와줄 사람과 차의|실제 도착 가능 여부 확인" /></p>
+          <p className="pv"><K t="동 재난 담당자에게 필요한 일은|불이 나기 전 올 사람과 차를 약속받고|모자란 수를 미리 파악" /></p>
           <p className="why"><K t="사람도 차도 미리 약속하지 않아|산불이 난 뒤 부탁해 봐야 아는 구조" /></p>
         </div>
       </div>
@@ -78,10 +78,10 @@ export const Promise4 = () => (
     <Title eye="Solution">산불이 나기 전에 미리 맺어 두는 약속 4가지</Title>
     <div className="g-prom b-in">
       {[
-        ['도우미', '도우미는 평소에 미리 동의하고|불이 나면 휴대폰으로 수락', '지정된 도우미의 출동 여부를 산불 발생 뒤에 확인했습니다.', 'helper'],
-        ['차량', '택시 운송조합과 평소에|승용차 지원 협약', '교통 부서가 재난 발생 뒤에 요청해 도착 대수가 불확실했습니다.', 'taxi'],
-        ['몸 상태', '요양보호사가 몸 상태 변화를 알리면|담당자가 확인하고 명부에 반영', '요양보호사와 생활지원사가 아는 변화가 명부에 반영되지 않았습니다.', 'pulse'],
-        ['소방', '차로 옮기기 어려운 주민은|위치를 소방에 미리 전달', '옮기지 못한 주민을 발령 뒤에야 소방에 전달했습니다.', 'firetruck'],
+        ['도우미', '도우미 평소 동의 뒤|불이 나면 문자 링크로 수락', '지정된 도우미의 출동 여부를 산불 발생 뒤에 확인했습니다.', 'helper'],
+        ['차량', '택시 운송조합과 평소|승용차 20대 지원 협약', '교통 부서가 재난 발생 뒤에 요청해 도착 대수가 불확실했습니다.', 'taxi'],
+        ['몸 상태', '요양보호사 몸 상태 보고를|명부 이송 등급에 바로 반영', '요양보호사와 생활지원사가 아는 변화가 명부에 반영되지 않았습니다.', 'pulse'],
+        ['소방', '차로 못 옮길 주민 위치를|불이 닿기 전 소방에 전달', '옮기지 못한 주민을 발령 뒤에야 소방에 전달했습니다.', 'firetruck'],
       ].map(([k, to, , ic], i) => (
         <section key={k}>
           <Ic n={ic} c="s120" />
@@ -99,7 +99,7 @@ export const Promise4 = () => (
 const BA = [
   ['요양보호사의 전화로 상태 변화 전달', '요양보호사와 생활지원사의 글이나 음성 보고'],
   ['담당자가 서류와 통화 내용을 1건씩 명부에 수기 입력', 'AI가 보고를 받아 적고 바뀐 이송 등급과 근거 문구 추출'],
-  ['1년에 1번 문서가 내려올 때만 명단 보충', '담당자가 원문과 대조한 뒤 반영 단추 클릭'],
+  ['1년에 1번 문서가 내려올 때만 명단 보충', '담당자가 원문과 대조한 뒤 명부 반영'],
 ];
 export const AIBefore = () => (
   <V id="v-ai-ba">
@@ -109,7 +109,7 @@ export const AIBefore = () => (
       {BA.map(([a, b], i) => (
         <div key={a} className={`row${i === 1 ? ' ai' : ''}`}><em>{nn(i)}</em><p>{a}</p><Arrow len={64} /><p className="b">{b}</p></div>
       ))}
-      <div className="row res"><em>결과</em><p className="bad"><K t="상태가 나빠진 분이 “보행 가능”으로 남아|부족한 차 사전 파악 불가" /></p><Arrow len={64} /><p className="good"><K t="반영 단추를 누르면|마을별 부족분 즉시 재계산" /></p></div>
+      <div className="row res"><em>결과</em><p className="bad"><K t="상태가 나빠진 분이 “보행 가능”으로 남아|부족한 차 사전 파악 불가" /></p><Arrow len={64} /><p className="good"><K t="명부에 반영하면|마을별 부족분 즉시 재계산" /></p></div>
     </div>
   </V>
 );
@@ -117,13 +117,13 @@ export const AIBefore = () => (
 // ───── AI 기능: 거동 변화 보고 ─────
 export const AINotes = () => (
   <V id="v-ai-notes">
-    <Title eye="AI Feature">요양보호사가 알린 몸 상태 변화를 명부 등급에 반영</Title>
+    <Title eye="AI Feature">요양보호사의 음성 보고로 바뀐 몸 상태를 명부에 바로 반영</Title>
     <div className="g-notes b-in">
-      <figure className="shot"><img src="/v3/notes-ai2.jpg" alt="거동 변화 보고 화면: 보고 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>현장 소식 화면: AI가 제안한 등급 변경</figcaption></figure>
+      <figure className="shot"><img src="/v3/notes-ai2.jpg" alt="현장 소식 화면: 보고에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>현장 소식 화면: AI가 제안한 등급 변경</figcaption></figure>
       <ol>
-        <li><p className="tg">받은 보고</p><p className="q"><K t="“지난주 화장실에서 넘어지신 뒤로는|혼자 서지 못하세요.|이제 휠체어를 타고 이동하시고”" /></p><cite>요양보호사</cite></li>
-        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />AI 제안</p><p><K t="보고를 읽고|부축에서 휠체어로 바꾸자고 제안" /></p></li>
-        <li><p className="tg">담당자 반영</p><p><K t="담당자가 확인한 뒤 명부에 반영|등급을 낮추는 보고는 반드시 직접 확인" /></p></li>
+        <li><p className="tg">음성 보고</p><p><K t="요양보호사가 현장에서 말로 보고|CLOVA Speech가 바로 받아 적음" /></p></li>
+        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />AI 판단</p><p><K t="“혼자 서지 못하세요”에서|부축을 휠체어로 바꾸자고 제안" /></p></li>
+        <li><p className="tg">담당자 반영</p><p><K t="확인 뒤 명부 반영과 부족분 재계산|등급을 낮추는 보고는 직접 확인" /></p></li>
       </ol>
     </div>
   </V>
@@ -132,12 +132,12 @@ export const AINotes = () => (
 // ───── AI 역할 ─────
 export const AIWhy = () => (
   <V id="v-ai-why">
-    <Title eye="AI Role">AI가 손글씨 서류와 음성 보고를 읽어 이송 등급 초안 작성</Title>
+    <Title eye="AI Role">개인정보를 가린 뒤 AI가 손글씨 서류의 이송 등급 판독</Title>
     <div className="g-why b-in">
       <figure className="shot"><img src="/v3/ai-intake2.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
       <div className="roles">
-        {[['AI', 'sparkle', '서류와 거동 변화 보고 판독', '네이버 CLOVA로 손글씨 서류와 음성 보고를 읽고|이송 등급 초안과 근거 문장 제시'], ['규칙', 'shield', '부족분 계산과 배정', 'AI가 읽은 등급으로|모자란 차와 사람을 바로 다시 계산'], ['사람', 'approve', '등급 확정과 발령', 'AI가 찾은 근거 문장을|담당자가 원본과 맞춰 보고 확정']].map(([t, ic, k, v], i) => (
-          <section key={t} className={i === 0 ? 'ai' : ''}>
+        {[['개인정보 가림', 'shield', '이름과 주소, 연락처 삭제', '글자를 읽은 뒤 개인정보를 지우고|지운 글만 언어 모델에 전달'], ['AI 판독', 'sparkle', '손글씨 서류의 이송 등급', '네이버 CLOVA가 손글씨를 읽고|등급과 근거 문장 제시'], ['담당자 확정', 'approve', '원본 대조 뒤 명부 반영', '근거 문장을 원본과 맞춰 보고|확인하면 부족분 바로 재계산']].map(([t, ic, k, v], i) => (
+          <section key={t} className={i === 1 ? 'ai' : ''}>
             <Ic n={ic} c="s96" />
             <div><p className="tg">{t}</p><b>{k}</b><p><K t={v} /></p></div>
           </section>
