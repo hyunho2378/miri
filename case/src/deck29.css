@@ -475,3 +475,23 @@
 #v-cover .c-cv-mock .ph { width: 290px; }
 #v-cover .c-cv-mock { padding-bottom: 0; } #v-cover .c-cv-mock .ph { bottom: -48px; }
 #v-cover .c-cv-mock { margin-top: 8px; }
+/* 12. 20. 쪽 번호 누르면 장 목록 */
+.dk-nav { position: fixed; z-index: 80; right: 28px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.dk-nav .dk-count { position: static; border: 0; cursor: pointer; font: inherit; font-size: 16px; font-weight: 700; }
+.dk-pages { margin: 0; padding: 8px; list-style: none; width: 440px; max-height: min(560px, 70vh); overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 2px solid var(--blue, #1E6EF4); border-radius: 16px; }
+.dk-pages button { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; font: inherit; color: #111214; }
+.dk-pages button:hover { background: #EEF4FF; }
+.dk-pages button[aria-current="page"] { background: var(--blue, #1E6EF4); color: #fff; }
+.dk-pages em { flex: none; width: 28px; font-style: normal; font-size: 15px; font-weight: 800; color: var(--blue, #1E6EF4); text-align: right; }
+.dk-pages button[aria-current="page"] em { color: #fff; }
+.dk-pages span { display: flex; flex-direction: column; gap: 2px; font-size: 15px; font-weight: 600; line-height: 1.4; word-break: keep-all; }
+.dk-pages small { font-size: 12px; font-weight: 700; color: var(--blue, #1E6EF4); }
+.dk-pages button[aria-current="page"] small { color: #fff; }
+/* 12. 20. 표지: 아이콘과 미리 한 줄, 이름 키움, 화면 약간 축소 */
+#v-cover .c-cv { grid-template-columns: 600px 1fr; gap: 64px; }
+#v-cover .c-cv-mid { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 28px; }
+#v-cover .c-cv-tile { width: 112px; height: 112px; }
+#v-cover .c-cv .c-cv-name { margin-top: 0 !important; font-size: 132px; line-height: 1; }
+#v-cover .c-cv p.c-cv-t { grid-column: 1 / -1; margin-top: 44px !important; font-size: 42px; }
+#v-cover .c-cv-mock { padding-left: 150px; width: 92%; justify-self: end; }
+#v-cover .c-cv-mock .ph { width: 250px; bottom: -40px; }

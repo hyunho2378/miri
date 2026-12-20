@@ -184,6 +184,7 @@ export function useDeckNav() {
     const onKey = (e) => {
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (document.querySelector('.dk-pages')) return;
       if (STEP_KEYS_NEXT.includes(e.key)) { e.preventDefault(); step(1); }
       else if (STEP_KEYS_PREV.includes(e.key)) { e.preventDefault(); step(-1); }
       else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
@@ -201,7 +202,7 @@ export function useDeckNav() {
     let ty = null;
     const onTs = (e) => { ty = e.touches[0].clientY; };
     const onTe = (e) => { if (ty == null) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) step(d > 0 ? 1 : -1); ty = null; };
-    const onTm = (e) => { if (!e.target.closest?.('input')) e.preventDefault(); };
+    const onTm = (e) => { if (!e.target.closest?.('input') && !e.target.closest?.('.layer-scroll')) e.preventDefault(); };
     window.addEventListener('keydown', onKey, true);
     // 시연 화면(같은 출처 iframe)에 초점이 들어가도 화살표가 먹도록 안쪽 창에도 같은 키를 건다
     const hook = (f) => { try { const w = f.contentWindow; if (w && !w.__deckHooked) { w.__deckHooked = true; w.addEventListener('keydown', onKey, true); } } catch (err) { /* 다른 출처 */ } };
@@ -224,8 +225,44 @@ export function useDeckNav() {
   }, []);
   return pos;
 }
+const pageName = (sec, i) => {
+  const eye = sec.querySelector('.c-eye')?.textContent?.trim();
+  const t = sec.querySelector('.c-title')?.textContent?.trim();
+  if (t) return [eye || '', t];
+  if (sec.classList.contains('t-photo')) return ['Chapter', (sec.textContent || '').replace(/\s+/g, ' ').replace(/(\d)([A-Za-z])/, '$1 $2').trim() || sec.id];
+  if (sec.id === 'credits') return ['Credits', '팀과 수업 정보'];
+  const h = sec.querySelector('h1, h2, h3')?.textContent?.trim();
+  return [i === 0 ? 'Cover' : '', h || sec.id];
+};
 export function DeckCounter({ pos }) {
-  return <p className="dk-count" aria-live="polite"><b>{pos[0]}</b> / {pos[1]}</p>;
+  const [open, setOpen] = useState(false);
+  const [list, setList] = useState([]);
+  const box = useRef(null);
+  const toggle = () => {
+    if (!open) setList([...document.querySelectorAll('.portfolio > section')].map(pageName));
+    setOpen(!open);
+  };
+  useEffect(() => {
+    if (!open) return undefined;
+    box.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'center' });
+    const onDown = (e) => { if (!e.target.closest?.('.dk-nav')) setOpen(false); };
+    const onEsc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', onDown, true); window.addEventListener('keydown', onEsc, true);
+    return () => { document.removeEventListener('pointerdown', onDown, true); window.removeEventListener('keydown', onEsc, true); };
+  }, [open]);
+  const go = (i) => { setOpen(false); window.__deckGo?.(i + 1); };
+  return (
+    <div className="dk-nav">
+      {open ? (
+        <ol className="dk-pages layer-scroll" ref={box} aria-label="장 목록">
+          {list.map(([eye, t], i) => (
+            <li key={i}><button type="button" aria-current={i + 1 === pos[0] ? 'page' : undefined} onClick={() => go(i)}><em>{i + 1}</em><span>{eye ? <small>{eye}</small> : null}{t}</span></button></li>
+          ))}
+        </ol>
+      ) : null}
+      <button type="button" className="dk-count" aria-live="polite" aria-expanded={open} aria-label="장 목록 열기" onClick={toggle}><b>{pos[0]}</b> / {pos[1]}</button>
+    </div>
+  );
 }
 
 // ───── Title: 팀 번호와 팀명, 팀원 전체 ─────
