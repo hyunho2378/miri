@@ -465,4 +465,11 @@
 #v-overview .g-topic dd { font-size: 30px; line-height: 1.5; }
 #v-overview .g-topic dd .kc { display: block; }
 #v-overview .g-topic dd.sv { font-size: 36px; }
-#v-overview .g-topic dl > div:last-child { padding-top: 36px; border-top: 2px solid var(--blue); }
+
+
+#v-cover .c-cv { grid-template-columns: 500px 1fr; gap: 48px; }
+#v-cover .c-cv-tile { width: 76px; height: 76px; }
+#v-cover .c-cv .c-cv-name { font-size: 96px; margin-top: 20px !important; }
+#v-cover .c-cv p.c-cv-t { font-size: 38px; margin-top: 40px !important; }
+#v-cover .c-cv-mock { padding: 0 0 48px 170px; }
+#v-cover .c-cv-mock .ph { width: 290px; }
