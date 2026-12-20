@@ -107,7 +107,7 @@ export const Cover = () => (
         <div className="c-cv-mid b-in">
           <img className="c-cv-tile" src="/logo-mark.svg" alt="" />
           <h1 className="c-cv-name">미리</h1>
-          <p className="c-cv-t">동해시 재난취약자 사전 이송 배정 서비스 디자인</p>
+          <p className="c-cv-t">동해시 재난취약자<br />사전 이송 배정 서비스 디자인</p>
         </div>
         <p className="c-cv-team b-in">Team {TEAM23.no} {TEAM23.name}<span>{TEAM23.people.join(' ')}</span></p>
       </div>
