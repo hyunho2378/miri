@@ -161,7 +161,7 @@ export const AI = () => {
               <Ic n={['scan', 'mask', 'shield', 'split', 'sparkle', 'search', 'approve'][i]} c="s72" />
               <b>{nn(i)} {st.t}</b>
               <p><K t={st.v} /></p>
-              {st.f ? <p className="stop"><em>멈춤 조건</em>{st.f}</p> : null}
+              {st.f ? <p className="stop"><em>멈춤 조건</em>{st.f}</p> : <span className="stop-none" />}
             </li>
           ))}
         </ol>

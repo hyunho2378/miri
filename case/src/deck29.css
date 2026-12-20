@@ -317,3 +317,14 @@
 .portfolio .live-box { background: #FFFFFF; }
 #v-blueprint .bp-line::after { border-top: 1.5px solid var(--blue); }
 .g-hmw .hm .q .kc { display: block; white-space: nowrap; }
+
+/* 파이프라인: 7칸 같은 폭, 칸 안 요소는 행마다 같은 높이, 멈춤 조건은 같은 줄의 상자 */
+.g-pipe ol { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); column-gap: 24px; row-gap: 0; }
+.g-pipe li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 14px; min-width: 0; }
+.g-pipe li p .kc { display: block; white-space: normal; word-break: keep-all; }
+.g-pipe li p { font-size: 19px; }
+.g-pipe li .stop { margin-top: 10px; padding: 16px 18px; border: 2px solid var(--red); border-radius: 16px; font-size: 18px; line-height: 1.5; word-break: keep-all; }
+.g-pipe li .stop-none { display: block; }
+.g-pipe li .stop { display: flex; flex-direction: column; justify-content: center; }
+.g-pipe .facts { width: 100%; max-width: none; margin-left: 0; margin-right: 0; }
+.portfolio #v-ai .g-pipe .facts { padding-left: 0; padding-right: 0; }

@@ -408,7 +408,7 @@ export const Arch = () => (
         <Box ic="av-official" k="담당자 콘솔" s="시와 동 담당자 컴퓨터" x={0} y={160} w={330} h={130} />
         <Box ic="av-social" k="휴대폰 화면" s="현장 담당자와 도우미" x={0} y={410} w={330} h={130} />
         <div className="srv" style={{ left: 566, top: 226, width: 314, height: 248 }}>
-          <p className="t">네이버 클라우드 서버</p>
+          <p className="t"><svg className="nv" viewBox="0 0 40 40" aria-label="NAVER"><rect width="40" height="40" rx="9" fill="#FFFFFF" /><path d="M23.3 20.7 16.3 10.5H10.5v19h6.2V19.3l7 10.2h5.8v-19h-6.2z" fill="#1E6EF4" /></svg>네이버 클라우드 서버</p>
           <div className="in"><div><Ic n="doc" c="s56" /><b>화면 배포</b></div><div><Ic n="split" c="s56" /><b>서버 함수</b></div></div>
         </div>
         <Box ic="safe" k="서버 저장소" s="Redis 발령 상태와 보고" x={566} y={552} w={314} h={120} />

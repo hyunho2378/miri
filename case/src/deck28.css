@@ -416,3 +416,9 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-svc section { height: auto; display: grid; grid-template-rows: 80px auto auto; gap: 32px; }
 .f-svc .ds .kc { display: block; }
 .f-svc .ga { display: flex; justify-content: center; }
+/* 구성도: 화면 비율과 상관없이 가운데 */
+.f-arch { display: flex; justify-content: center; align-items: center; }
+.f-arch .cv { flex: none; }
+.f-arch .srv .t { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.f-arch .srv .t .nv { width: 36px; height: 36px; flex: none; }
+.f-arch .srv .t .nv { position: static; inset: auto; width: 36px; height: 36px; }
