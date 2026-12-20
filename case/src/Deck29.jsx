@@ -226,15 +226,14 @@ const CO_MORE = [
 ];
 export const CoCreate = () => (
   <V id="v-cocreate">
-    <Title eye="Co-Creation">현장과 전문가가 함께 다듬은 계산 규칙과 화면</Title>
+    <Title eye="Co-Creation">공동창의로 현장과 전문가가 함께 다듬은 계산 규칙과 화면</Title>
     <div className="g-co b-in">
       <div className="main">
-        {CO_MAIN.map(([av, org, who, cnt, q, fixes, re]) => (
+        {CO_MAIN.map(([av, org, who, cnt, q, fixes]) => (
           <section key={who}>
             <header><Ic n={av} c="s72" /><div><span>{org}</span><b>{who}</b></div><em>{cnt}</em></header>
             <p className="q"><K t={q} /></p>
             <ul>{fixes.map((f) => <li key={f}>{f}</li>)}</ul>
-            <p className="re"><em>이후 참여</em>{re}</p>
           </section>
         ))}
       </div>
