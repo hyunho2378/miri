@@ -182,7 +182,7 @@ const PEOPLE = [
 const PROF = ['한림대학교 방기석 교수', '한림대학교 유재용 교수', '한림대학교 이아영 조교수', '한림대학교 김수희 부교수', '한림대학교 최정원 조교수', '강원대학교 최충익 교수', '충북대학교 이주호 교수', '창신대학교 김순희 교수', '세명대학교 나영우 교수', '호남대학교 문현철 교수'];
 export const Research = () => (
   <V id="v-research">
-    <Title eye="User Research">공무원과 소방관 돌봄 종사자와 교수에게 직접 물었습니다.</Title>
+    <Title eye="User Research">재난 대피 현장 이해관계자 심층 인터뷰</Title>
     <div className="f-res b-in">
       <div className="photos">
         {[['/v3/photo-mangsang.webp', '망상동 행정복지센터 배종수 주무관'], ['/v3/photo-welfare.webp', '동해시노인종합복지관 사회복지사'], ['/v3/photo-yoo.webp', '한림대학교 유재용 교수'], ['/v3/photo-bang.webp', '한림대학교 방기석 교수']].map(([src, cap]) => (
