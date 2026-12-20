@@ -315,7 +315,7 @@
 #v-award * { --sub: #111214; }
 .portfolio .auto-notes li p { color: #111214 !important; }
 .portfolio .live-box { background: #FFFFFF; }
-#v-blueprint .bp-line::after { border-top: 1.5px solid var(--blue); }
+#v-blueprint .bp-line::after { border-top: 1.5px dashed var(--blue); }
 .g-hmw .hm .q .kc { display: block; white-space: nowrap; }
 
 /* 파이프라인: 7칸 같은 폭, 칸 안 요소는 행마다 같은 높이, 멈춤 조건은 같은 줄의 상자 */
@@ -404,3 +404,44 @@
 .g-feas2 p { font-size: 22px; font-weight: 800; line-height: 1.6; }
 .g-feas2 cite { font-size: 17px; font-weight: 700; }
 .g-les2 li { border-top: 0; }
+
+/* 12. 20. 원선 간격: 글 너비 기준, 양쪽 같은 간격 */
+#v-saydo .f-saydo2, #v-different .f-diff2 { grid-template-columns: max-content 64px 240px 64px max-content; justify-content: start; column-gap: 0; }
+#v-saydo .f-saydo2 .rw, #v-different .f-diff2 .rw { grid-column: 1 / -1; grid-template-columns: subgrid; }
+#v-saydo .f-saydo2 .h.say, #v-different .f-diff2 h3.o, #v-saydo .f-saydo2 .rw > :nth-child(1), #v-different .f-diff2 .rw > :nth-child(1) { grid-column: 1; }
+#v-saydo .f-saydo2 > span, #v-different .f-diff2 > span { grid-column: 2 / 5; }
+#v-saydo .f-saydo2 .h.do, #v-different .f-diff2 h3.n, #v-saydo .f-saydo2 .rw > :nth-child(3), #v-different .f-diff2 .rw > :nth-child(3) { grid-column: 5; }
+#v-saydo .f-saydo2 .rw > .ln, #v-different .f-diff2 .rw > .ln { grid-column: 3; width: calc(100% - 9px); justify-self: start; margin: 0; }
+#v-service .f-svc { grid-template-columns: max-content 1fr max-content 1fr max-content; column-gap: 0; }
+#v-service .f-svc .ga { padding: 0 64px; justify-content: stretch; }
+#v-service .f-svc .ga .f-arw { width: 100% !important; }
+
+/* 12. 20. 청사진 화살표: 위아래 상자 사이 같은 간격 */
+#v-blueprint .bp-arrows { top: -19px; height: 70px; grid-template-rows: 1fr; }
+#v-blueprint .bp-lane:last-child .bp-arrows { height: 54px; }
+#v-blueprint .bp-arrows .ar { height: auto; align-self: stretch; margin: 12px 0; }
+
+/* 12. 20. AI 처리 순서 단계 카드 */
+#v-ai .g-pipe ol { grid-template-rows: 1fr auto; row-gap: 0; }
+#v-ai .g-pipe li { grid-row: span 2; grid-template-rows: subgrid; row-gap: 16px; }
+#v-ai .g-pipe li .cd { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 12px; padding: 24px 12px 28px; border: 2px solid var(--blue); border-radius: 20px; text-align: center; }
+#v-ai .g-pipe li .cd .stg { font-size: 18px; font-weight: 800; color: var(--blue); margin-bottom: 4px; }
+#v-ai .g-pipe li .stop { margin-top: 0; }
+
+/* 12. 20. 공동창의 3명 카드 */
+#v-cocreate .g-co .main { gap: 32px; }
+#v-cocreate .g-co .main section { justify-content: flex-start; padding: 36px 32px; border: 2px solid var(--blue); border-radius: 20px; }
+#v-scale .g-scale2 ol.cards li { display: flex; justify-content: center; align-items: center; gap: 20px; }
+#v-scale .g-scale2 ol.cards li > div { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; }
+#v-scale .g-scale2 ol.cards li p { white-space: nowrap; line-height: 1.5; }
+/* 12. 20. 배운 점: 위 3장, 아래 2장 카드로 가로 채움 */
+#v-lessons .g-les2 { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 1fr); gap: 28px; margin-top: 48px; }
+#v-lessons .g-les2 li { grid-column: span 2; grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; justify-items: center; gap: 24px; padding: 32px; text-align: center; border: 2px solid var(--blue); border-radius: 20px; }
+#v-lessons .g-les2 li:nth-child(n+4) { grid-column: span 3; }
+#v-lessons .g-les2 li > p { font-size: 23px; line-height: 1.6; }
+#v-cocreate .g-co .q .kc { display: block; }
+#v-blueprint .bp-lane:last-child .bp-row { margin-top: 16px; }
+#v-saydo .f-saydo2, #v-different .f-diff2 { justify-content: center; }
+#v-cocreate .g-co .main section { justify-content: center; }
+#v-lessons .g-les2 b { font-size: 36px; }
+#v-lessons .g-les2 li > p { font-size: 25px; }

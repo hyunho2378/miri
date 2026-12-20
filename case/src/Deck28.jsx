@@ -244,7 +244,7 @@ const SDCell = ({ c, d }) => (
 );
 export const SayDo = () => (
   <V id="v-saydo">
-    <Title eye="Say vs Do">도와줄 사람을 지정해 두었지만 실제로 올 수 있는지는 확인하지 않았습니다.</Title>
+    <Title eye="Say vs Do">도우미 지정 뒤 실제 도착 가능 여부 미확인</Title>
     <div className="f-saydo2 b-in">
       <p className="h say">Say<span>담당자 답변</span></p><span /><p className="h do">Do<span>실제 기록</span></p>
       {SAYDO.map(([a, b]) => (
@@ -325,7 +325,7 @@ const PHASE = [
 ];
 export const Service = () => (
   <V id="v-service">
-    <Title eye="Service Overview">평시에 계산하고 발령 때 배정한 뒤 옮기지 못한 주민을 소방에 넘깁니다.</Title>
+    <Title eye="Service Overview">평시 계산과 발령 배정에서 소방 인계로 이어지는 흐름</Title>
     <div className="f-svc b-in">
       {PHASE.flatMap(([ph, who, av, items, desc], i) => [
         i ? <div key={ph + '-a'} className="ga"><Arrow len={64} /></div> : null,
@@ -347,7 +347,7 @@ export const Different = () => (
       <h3 className="o">기존 방식</h3><span /><h3 className="n">미리</h3>
       {[
         ['doc', '대피 기한 안|이송 가능 여부 미계산', 'split', '평시에 모자란 차와 사람 계산'],
-        ['car', '발령 뒤에야 차량 수배', 'tong', '발령 때 추천 배정으로|도우미와 차 확정'],
+        ['car', '협약 없이|발령 뒤에야 차량 수배', 'tong', '발령 때 추천 배정으로|도우미와 차 확정'],
         ['firetruck', '옮기지 못할 주민을|발령 뒤에 파악', 'firetruck', '옮기지 못할 주민을|소방에 먼저 인계'],
       ].map(([ia, ta, ib, tb]) => (
         <div key={ta} className="rw">
@@ -421,7 +421,6 @@ export const Arch = () => (
         </div>
         <Box ic="welf" k="공공데이터 API" s="산불위험예보와 장기요양기관 등 9종" x={1150} y={500} w={578} h={96} />
         <Box ic="car" k="카카오 길찾기 API" s="마을과 대피소 사이 도로 경로" x={1150} y={604} w={578} h={96} />
-        <p className="note"><Ic n="mask" c="s40" />AI에는 이름과 주소를 지운 글만 보냅니다.</p>
       </div>
     </div>
   </V>
@@ -459,7 +458,6 @@ export const Data = () => (
         {DATA2.map(([ic, src, k, use]) => (
           <div key={k} className="cd"><Ic n={ic} c="s56" /><div><p className="sr">{src}</p><b>{k}</b><p className="us">{use}</p></div></div>
         ))}
-        <p className="cs">출처: 공공데이터포털, 소방청<br />소방안전 빅데이터 플랫폼, 카카오모빌리티</p>
       </div>
     </div>
   </V>

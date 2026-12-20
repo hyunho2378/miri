@@ -1123,7 +1123,6 @@ function CaseDeck() {
         <D29.EvalPlan />
         <D29.EvalResult />
         <D29.CoCreate />
-        <D29.Impact />
         <D29.Scale />
         <D29.Feasibility />
       </D23.StageCtx.Provider>

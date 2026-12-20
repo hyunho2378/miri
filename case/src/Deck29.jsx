@@ -103,7 +103,7 @@ const BA = [
 ];
 export const AIBefore = () => (
   <V id="v-ai-ba">
-    <Title eye="Before & After">몸 상태가 바뀌어도 명부는 1년에 1번만 고쳐졌습니다.</Title>
+    <Title eye="Before & After">손으로 옮겨 적던 명부에서 AI 판독과 즉시 재계산 명부로 전환</Title>
     <div className="g-ba b-in">
       <div className="hd"><span /><p>Before<span>AI 없이 손으로 옮겨 적던 방식</span></p><span /><p className="af">After<span>보고가 올 때마다 AI가 읽는 방식</span></p></div>
       {BA.map(([a, b], i) => (
@@ -117,13 +117,13 @@ export const AIBefore = () => (
 // ───── AI 기능: 거동 변화 보고 ─────
 export const AINotes = () => (
   <V id="v-ai-notes">
-    <Title eye="AI Feature">요양보호사가 보낸 보고로 명부의 이송 등급이 바뀝니다.</Title>
+    <Title eye="AI Feature">요양보호사 보고 기반 명부 이송 등급 변경</Title>
     <div className="g-notes b-in">
-      <figure className="shot"><img src="/v3/notes-ai.jpg" alt="거동 변화 보고 화면: 보고 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>거동 변화 보고 화면의 AI 변경 후보</figcaption></figure>
+      <figure className="shot"><img src="/v3/notes-ai2.jpg" alt="거동 변화 보고 화면: 보고 원문에서 AI가 찾은 근거 문구와 부축에서 휠체어로 바뀐 등급" /><figcaption>거동 변화 보고 화면의 AI 변경 후보</figcaption></figure>
       <ol>
-        <li><p className="tg">01 받은 보고</p><p className="q"><K t="“지난주 화장실에서 넘어지신 뒤로는|혼자 서지 못하세요.|이제 휠체어를 타고 이동하시고”" /></p><cite>요양보호사</cite></li>
-        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />02 AI 변경 후보</p><p><K t="부축에서 휠체어로 등급을 올리고|근거 문구가 보고 원문에 있는지 확인합니다." /></p></li>
-        <li><p className="tg">03 담당자 반영</p><p><K t="등급을 낮추는 보고는 일치도를 1단계 내려|담당자가 반드시 직접 확인합니다." /></p></li>
+        <li><p className="tg">받은 보고</p><p className="q"><K t="“지난주 화장실에서 넘어지신 뒤로는|혼자 서지 못하세요.|이제 휠체어를 타고 이동하시고”" /></p><cite>요양보호사</cite></li>
+        <li className="ai"><p className="tg"><Ic n="sparkle" c="s40" />AI 변경 후보</p><p><K t="부축에서 휠체어로 등급 상향|근거 문구의 보고 원문 존재 확인" /></p></li>
+        <li><p className="tg">담당자 반영</p><p><K t="등급 하향 보고는 일치도 1단계 하향|담당자의 직접 확인 필수" /></p></li>
       </ol>
     </div>
   </V>
@@ -132,9 +132,9 @@ export const AINotes = () => (
 // ───── AI 역할 ─────
 export const AIWhy = () => (
   <V id="v-ai-why">
-    <Title eye="AI Role">AI는 서류와 보고를 읽고 계산과 결정은 규칙과 담당자가 맡습니다.</Title>
+    <Title eye="AI Role">AI는 서류와 보고 판독, 계산과 결정은 규칙과 담당자 몫</Title>
     <div className="g-why b-in">
-      <figure className="shot"><img src="/v3/ai-intake.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
+      <figure className="shot"><img src="/v3/ai-intake2.jpg" alt="서류 읽기 화면: 서류 사진 속 근거 문구와 AI가 읽은 이송 등급 대조" /><figcaption>서류 읽기 화면</figcaption></figure>
       <div className="roles">
         {[['AI', 'sparkle', '서류와 거동 변화 보고 읽기', 'CLOVA OCR과 CLOVA Speech|HyperCLOVA X로 서류와 음성 보고 판독|이송 등급 초안 작성'], ['규칙', 'shield', '부족분 계산과 배정', '같은 입력에 같은 결과가 필요한 일이라|AI 대신 규칙으로 계산'], ['사람', 'approve', '등급 확정과 발령', '책임지고 결정하는 일은|담당자가 직접 판단']].map(([t, ic, k, v], i) => (
           <section key={t} className={i === 0 ? 'ai' : ''}>
@@ -152,15 +152,18 @@ export const AI = () => {
   const zone = { img: '서류 이미지', srv: '서버 규칙', llm: '언어 모델', hum: '담당자' };
   return (
     <V id="v-ai">
-      <Title eye="AI Pipeline">서류 사진은 글자 인식에만 보내고 언어 모델에는 이름과 주소를 지운 글만 보냅니다.</Title>
+      <Title eye="AI Pipeline">서류 사진은 글자 인식에만, 언어 모델에는 이름과 주소를 지운 글만 전송</Title>
       <div className="g-pipe b-in">
         <ol>
           {AI2.steps.map((st, i) => (
             <li key={st.t} className={`z-${st.zone}`}>
-              <p className="zn">{zone[st.zone]}</p>
-              <Ic n={['scan', 'mask', 'shield', 'split', 'sparkle', 'search', 'approve'][i]} c="s72" />
-              <b>{nn(i)} {st.t}</b>
-              <p><K t={st.v} /></p>
+              <div className="cd">
+                <p className="stg">{i + 1}단계</p>
+                <p className="zn">{zone[st.zone]}</p>
+                <Ic n={['scan', 'mask', 'shield', 'split', 'sparkle', 'search', 'approve'][i]} c="s72" />
+                <b>{st.t}</b>
+                <p><K t={st.v} /></p>
+              </div>
               {st.f ? <p className="stop"><em>멈춤 조건</em>{st.f}</p> : <span className="stop-none" />}
             </li>
           ))}
@@ -207,9 +210,9 @@ export const EvalResult = () => (
 
 // ───── 공동창의 ─────
 const CO_MAIN = [
-  ['av-prof', '한림대학교', '유재용 교수', '의견 14건', '“정답지가 있어야지 사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
-  ['av-dev', 'SafetyNevi', '이상혁 개발자', '의견 22건', '“발령 도중 새로고침하면 다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 검토'],
-  ['av-official', '망상동 행정복지센터', '배종수 주무관', '의견 11건', '“공무원들이 처음 사용하기 쉽게 설명할 수 있어야 해요”', ['화면별 코치마크 안내 추가', '대체 도우미 없을 때 다음 할 일 선택', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
+  ['av-prof', '한림대학교', '유재용 교수', '의견 14건', '“정답지가 있어야지|사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
+  ['av-dev', 'SafetyNevi', '이상혁 개발자', '의견 22건', '“발령 도중 새로고침하면|다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 검토'],
+  ['av-official', '망상동 행정복지센터', '배종수 주무관', '의견 11건', '“공무원들이 처음 사용하기 쉽게|설명할 수 있어야 해요”', ['화면별 코치마크 안내 추가', '대체 도우미 없을 때 다음 할 일 선택', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
 ];
 const CO_MORE = [
   ['한림대학교 방기석 교수', '도우미 수락 확정과 거절 불이익 없음 안내'],
@@ -228,14 +231,14 @@ export const CoCreate = () => (
         {CO_MAIN.map(([av, org, who, cnt, q, fixes, re]) => (
           <section key={who}>
             <header><Ic n={av} c="s72" /><div><span>{org}</span><b>{who}</b></div><em>{cnt}</em></header>
-            <p className="q">{q}</p>
+            <p className="q"><K t={q} /></p>
             <ul>{fixes.map((f) => <li key={f}>{f}</li>)}</ul>
             <p className="re"><em>이후 참여</em>{re}</p>
           </section>
         ))}
       </div>
       <div className="more">
-        <p className="tg">함께 다듬은 기능</p>
+        <p className="tg">추가 자문 반영 기능</p>
         <ul>{CO_MORE.map(([who, fix]) => <li key={who}><span>{who}</span><b>{fix}</b></li>)}</ul>
       </div>
     </div>
@@ -314,14 +317,19 @@ export const Impact = () => (
 // ───── 확산 계획과 다음 확장 ─────
 const SPREAD = [['동해시 탁상 훈련에서|훈련 발령 시범 운영', ''], ['공공기관용 클라우드 이전과|차량 사전 협약 체결', '보안인증 CSAP'], ['강원 동해안 산불|위험 시군으로 확대', '2027 한림 G-Lab@동해 연구과제와 연계'], ['강원 18개 시군에|같은 방식 적용', '']];
 const EXT = [['doc', '명부 연계', '개인정보 영향 검토 뒤|읍면동 명부 연계', '동해시'], ['car', '차량 협약', '공용차량과 기관 차량의|약속 여부와 협약 규모', '동해시 교통 담당'], ['shield', '정원 설정값', '소방과 요양시설 협의로|정원과 탑승 시간 갱신', '동해소방서와 요양시설'], ['sparkle', 'AI 판독', '전문가 라벨 정답 확대와|판정 기준표 고도화', '개발팀과 자문 전문가']];
-const GAIN = [['av-official', '동해시', '협약할 차 대수를|산불 전에 확정'], ['av-fire', '소방', '옮기지 못할 주민을|기한 전에 위치와 함께 인수'], ['av-elder', '주민과 도우미', '설치 없이 이동 지원 사전 확인|도우미는 불이익 없이 수락 결정'], ['av-taxi', '운수회사와 돌봄 기관', '필요 대수 평시 확인과|시와 사전 협약 협의']];
+const GAIN = [
+  ['av-official', '동해시', ['산불 전 마을별 이동 불가 인원과 부족 차량 파악', '이송 기록 기반 다음 해 협약 대수 산정']],
+  ['av-fire', '소방', ['옮기지 못할 주민의 위치와 이송 등급 사전 인수', '침상과 휠체어 등 필요 장비 출동 전 준비']],
+  ['av-elder', '주민과 도우미', ['앱 설치 없이 문자로 데리러 올 사람과 차 확인', '도우미의 불이익 없는 수락과 거절']],
+  ['av-taxi', '운수회사와 돌봄 기관', ['필요 차량 대수 평시 확인과 사전 협약', '돌봄 기관 보고의 명부 등급 즉시 반영']],
+];
 export const Scale = () => (
   <V id="v-scale">
     <Title eye="Next Steps">동해시 훈련에서 시작해 강원 18개 시군으로 확산</Title>
     <div className="g-scale2 b-in">
       <section>
         <p className="cap">이해관계자별 기대 효과</p>
-        <ol className="cards">{GAIN.map(([ic, k, v]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b><p><K t={v} /></p></div></li>)}</ol>
+        <ol className="cards">{GAIN.map(([ic, k, v]) => <li key={k}><Ic n={ic} c="s48" /><div><b>{k}</b>{v.map((x) => <p key={x}>{x}</p>)}</div></li>)}</ol>
       </section>
       <section>
         <p className="cap">확산 계획</p>
