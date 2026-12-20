@@ -394,3 +394,9 @@
 .g-scale2 .cap { border-bottom: 0; padding-bottom: 8px; }
 .g-scale2 ol.cards { row-gap: 14px; }
 .g-scale2 ol.cards li { border: 2px solid var(--blue); border-radius: 16px; padding: 0 20px; }
+.g-scale2 ol { height: 100%; align-content: stretch; }
+.g-scale2 ol.cards { margin-top: 12px; height: calc(100% - 12px); }
+.g-scale2 ol.cards li { align-self: stretch; }
+.g-scale2 ol.cards li b { font-size: 24px; }
+.g-scale2 ol.cards li p { font-size: 19px; }
+.g-res .facts .t .kc { display: block; }
