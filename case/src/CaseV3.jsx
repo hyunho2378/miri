@@ -1115,7 +1115,6 @@ function CaseDeck() {
         <D29.AINotes />
         <D29.AIWhy />
         <D29.AI />
-        <D27.AIRule />
         <D27.Arch />
         <D27.Data />
         <D27.AICheck />
