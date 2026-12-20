@@ -14,6 +14,8 @@
     <script>
       (function () {
         if (!/[?&]play=/.test(location.search)) return;
+        // 덱 안에 띄운 창은 포커스를 가져가지 않는다(가져가면 덱 방향키가 먹지 않음)
+        try { if (window.top !== window) { HTMLElement.prototype.focus = function () {}; SVGElement.prototype.focus = function () {}; } } catch (e) { /* 무시 */ }
         var m = {};
         var mem = { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; }, clear: function () { m = {}; }, key: function (i) { return Object.keys(m)[i] || null; } };
         Object.defineProperty(mem, 'length', { get: function () { return Object.keys(m).length; } });

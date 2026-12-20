@@ -55,14 +55,11 @@ export const EMBED_SCENES = {
     { t: { text: '차량 지원' }, do: 'click', max: 1500, ms: 1500 },
     { t: { text: '동의하고 시작' }, do: 'point', ms: 1500 }
   ] },
-  assign: { settle: 1500, hold: 2500, steps: [
-    ...toNow.slice(0, 3),
+  assign: { settle: 1500, hold: 2500, pre: toNow.slice(0, 3), steps: [
     { t: { text: '훈련 배정 받기' }, do: 'click', ms: 2600 },
     { t: { text: '수락', exact: true }, do: 'click', ms: 2500 }
   ] },
-  report: { settle: 1500, hold: 2500, steps: [
-    ...toNow,
-    { t: { text: '수락', exact: true }, do: 'click', ms: 1200 },
+  report: { settle: 1500, hold: 2500, pre: [...toNow, { t: { text: '수락', exact: true }, ms: 1200 }], steps: [
     { t: { text: '출발 완료' }, do: 'click', ms: 1200 },
     { t: { text: '확인 후 출발' }, do: 'click', ms: 1400 },
     { t: { text: '도착 완료' }, do: 'click', max: 3000, ms: 1300 },
