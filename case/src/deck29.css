@@ -296,7 +296,7 @@
 
 /* 드롭섀도우 전부 제거, 파란 프라이머리 테두리 2px로 교체 */
 #v-hmw .hm li, #v-converge .cbox, #v-ai .facts p, #v-arch .bx, #v-arch .row, #v-ai-check .set,
-#v-cover .c-cv-shot, #v-ai-notes figure.shot, #v-ai-why figure.shot, #v-eval-analysis figure, #v-award .ph { box-shadow: none !important; border: 2px solid var(--blue) !important; }
+#v-cover .c-cv-shot, #v-eval-analysis figure, #v-award .ph { box-shadow: none !important; border: 2px solid var(--blue) !important; }
 #v-blueprint .bp-lane { box-shadow: none !important; }
 #v-blueprint .bp-row .cell { box-shadow: none !important; border: 2px solid var(--blue); }
 #v-blueprint .bp-row .cell.ai { background: var(--blue); border-color: var(--blue); }
@@ -445,3 +445,7 @@
 #v-cocreate .g-co .main section { justify-content: center; }
 #v-lessons .g-les2 b { font-size: 36px; }
 #v-lessons .g-les2 li > p { font-size: 25px; }
+/* 12. 20. AI 장 화면: 잘림 없이 전체, 설명은 사진 아래 일반 글씨 */
+#v-ai-notes .shot, #v-ai-why .shot { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; aspect-ratio: auto; overflow: visible; border: 0 !important; border-radius: 0; box-shadow: none !important; background: none; min-height: 0; }
+#v-ai-notes .shot img, #v-ai-why .shot img { width: auto; height: auto; max-width: 100%; max-height: calc(100% - 44px); min-height: 0; object-fit: contain; border: 2px solid var(--blue); border-radius: 20px; }
+#v-ai-notes .shot figcaption, #v-ai-why .shot figcaption { position: static !important; inset: auto !important; transform: none !important; margin: 0; padding: 0 !important; background: none !important; color: var(--ink) !important; font-size: 18px; font-weight: 600; border-radius: 0; }
