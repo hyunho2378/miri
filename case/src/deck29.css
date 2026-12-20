@@ -293,3 +293,17 @@
 .g-conv .to { grid-row: 5; margin-top: 28px; align-self: center; }
 .g-prom section { box-shadow: none; border: 2px solid var(--blue); }
 .g-ba .hd, .g-ba .row { border: 0; }
+
+/* 드롭섀도우 전부 제거, 파란 프라이머리 테두리 2px로 교체 */
+#v-hmw .hm li, #v-converge .cbox, #v-ai .facts p, #v-arch .bx, #v-arch .row, #v-ai-check .set,
+#v-cover .c-cv-shot, #v-ai-notes figure.shot, #v-ai-why figure.shot, #v-eval-analysis figure, #v-award .ph { box-shadow: none !important; border: 2px solid var(--blue) !important; }
+#v-blueprint .bp-lane { box-shadow: none !important; }
+#v-blueprint .bp-row .cell { box-shadow: none !important; border: 2px solid var(--blue); }
+#v-blueprint .bp-row .cell.ai { background: var(--blue); border-color: var(--blue); }
+#v-blueprint .bp-row .cell.ai span { color: #fff; }
+#v-blueprint .bp-row .cell.red { border-color: var(--red); }
+#v-mandala .d-md .g span { box-shadow: none !important; border: 2px solid var(--blue); }
+#v-mandala .d-md .g span.c { border-color: var(--blue); }
+#v-mandala .d-manda.used .d-md .g span.ok { border-width: 4px; color: var(--blue); }
+#v-mandala .d-manda.used .d-md .g span.drop { border-color: var(--red); color: var(--ink); }
+.g-hmw .hm .lead { color: var(--blue); }

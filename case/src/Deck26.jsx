@@ -269,14 +269,14 @@ export function Map3D() {
       {MLINKS.map(([, , , , c, t, x, y, a]) => <text key={t} className={`lb ${c}`} x={x} y={y} textAnchor={a}>{t}</text>)}
       {Object.entries(MN).map(([id, [x, y, name, w = TW]]) => (
         <g key={id} className="tile">
-          <rect x={x} y={y} width={w} height={TH} rx="22" fill="url(#tile-g)" filter="url(#tile-sh)" />
+          <rect x={x} y={y} width={w} height={TH} rx="22" fill="#FFFFFF" stroke="#1E6EF4" strokeWidth="2" />
           <foreignObject x={x} y={y} width={w} height={TH}>
             <div className="tile-in"><img src={`/v3/ic/${id}.png`} alt="" /><span>{name}</span></div>
           </foreignObject>
         </g>
       ))}
       <g className="hub">
-        <circle cx={HUB[0]} cy={HUB[1]} r={HUB[2]} fill="url(#hub-g)" filter="url(#hub-sh)" />
+        <circle cx={HUB[0]} cy={HUB[1]} r={HUB[2]} fill="url(#hub-g)" />
         <image href="/v3/ic/av-official.png" x={HUB[0] - 30} y={HUB[1] - 70} width="60" height="60" />
         <text x={HUB[0]} y={HUB[1] + 24} textAnchor="middle">동 재난</text>
         <text x={HUB[0]} y={HUB[1] + 56} textAnchor="middle">담당자</text>
