@@ -55,15 +55,14 @@ export const Converge = () => (
       <p className="crit">바람직성과 실현 가능성과 지속 가능성 3가지 기준</p>
       <div className="cols">
         {[
-          ['가명정보로|명부 계산', '지속 가능성', '가명정보 특례|적용이 어렵다는 안내', '본인 동의서로|정보 수집'],
+          ['가명정보로 명부 계산', '지속 가능성', '가명정보 특례|적용이 어렵다는 안내', '본인 동의서로|정보 수집'],
           ['택시와 버스를|확정 차량으로 계산', '바람직성', '산불 뒤 요청하는 차라|도착 여부 불확실', '미확정 차량으로|따로 계산'],
-          ['주민 개인|차량 등록', '실현 가능성', '기술고문 자문으로|계산 대상 제외', '협약 승용차로|계산'],
+          ['주민 개인 차량 등록', '실현 가능성', '기술고문 자문으로|계산 대상 제외', '협약 승용차로|계산'],
           ['AI가 차량과|도우미 직접 배정', '바람직성', '담당자가 원문 대조 뒤|확정 필요', 'AI는 판독만|배정은 계산 규칙'],
         ].map(([idea, c, why, to]) => (
           <section key={idea}>
             <em className="tg">{c}</em>
-            <b className="idea"><K t={idea} /></b>
-            <p className="why"><K t={why} /></p>
+            <div className="cbox"><b className="idea"><K t={idea} /></b><p className="why"><K t={why} /></p></div>
             <span className="ld" />
             <p className="tl">대체 방법</p>
             <b className="to"><K t={to} /></b>
@@ -163,14 +162,14 @@ export const AI = () => {
               <p className="zn">{zone[st.zone]}</p>
               <Ic n={['scan', 'mask', 'shield', 'split', 'sparkle', 'search', 'approve'][i]} c="s72" />
               <b>{nn(i)} {st.t}</b>
-              <p>{st.v}</p>
+              <p><K t={st.v} /></p>
               {st.f ? <p className="stop"><em>멈춤 조건</em>{st.f}</p> : null}
             </li>
           ))}
         </ol>
         <div className="facts">
-          <p><Ic n="mask" c="s48" /><span><K t="판독한 서류 26장에서 언어 모델로 넘어간|개인정보 문자열은 0건입니다." /></span></p>
-          <p><Ic n="search" c="s48" /><span><K t="AI가 낸 근거 문구가 원문에 그대로 없으면|등급을 비우고 담당자 확인으로 넘깁니다." /></span></p>
+          <p><Ic n="mask" c="s48" /><span><K t="판독한 서류 26장 중|언어 모델로 넘어간 개인정보 0건" /></span></p>
+          <p><Ic n="search" c="s48" /><span><K t="원문에 없는 근거 문구는|등급을 비우고 담당자 확인으로 전달" /></span></p>
         </div>
       </div>
     </V>

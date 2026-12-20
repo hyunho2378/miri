@@ -262,3 +262,24 @@
 .g-conv .idea, .g-conv .to { font-size: 40px; }
 .c-title .c-hl { font-style: normal; color: var(--blue); }
 .g-why section p .kc { display: block; }
+
+/* 파이프라인: 줄 단위로 끊고 모델명은 한 덩어리, 아래 사실 2개는 위 열과 같은 격자에 가운데 정렬 */
+.g-pipe li p .kc { display: block; white-space: nowrap; }
+.g-pipe .zn { color: var(--ink); }
+.g-pipe .facts { grid-template-columns: 1fr 1fr; gap: 36px; }
+.g-pipe .facts p { justify-content: center; padding: 28px 36px; border-radius: 20px; box-shadow: 0 8px 32px rgba(17, 18, 20, 0.10); font-size: 26px; }
+.g-pipe .facts p span .kc { display: block; }
+
+/* 수렴: 위 아이디어를 흰 상자에, 상자 안 세로와 가로 가운데. 회색 글자 금지 */
+.g-conv .crit { color: var(--ink); }
+.g-conv .cbox { grid-row: 2 / span 2; align-self: stretch; justify-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px 24px; border-radius: 22px; background: #fff; box-shadow: 0 8px 32px rgba(17, 18, 20, 0.10); text-align: center; }
+.g-conv .cbox .idea, .g-conv .cbox .why { margin: 0; }
+.g-conv .why { color: var(--ink); }
+.g-conv .why .kc, .g-conv .idea .kc { display: block; }
+.g-conv .cols { grid-template-rows: auto auto auto 180px auto auto; }
+
+/* 비포 애프터: 원선을 짧게, 칸 가운데 */
+.g-ba .hd, .g-ba .row { grid-template-columns: 90px 1fr 120px 1fr; }
+.g-ba .row .f-arw { width: 96px !important; justify-self: center; }
+.g-conv .ld { width: 4px; border-radius: 2px; background: linear-gradient(180deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
+.g-conv .ld::after { width: 18px; height: 18px; bottom: -9px; }

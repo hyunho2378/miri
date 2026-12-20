@@ -310,3 +310,18 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-svc .fs .f-arw { align-self: center; }
 .f-diff2 { flex: 1; min-height: 0; margin-top: 48px; }
 .f-diff2 .rw { min-height: 190px; }
+
+/* Say vs Do: 원선을 짧게, 두 칸 사이 가운데 */
+.f-saydo { grid-template-columns: 1fr 160px 1fr; column-gap: 40px; }
+.f-saydo .row .f-arw { width: 120px !important; justify-self: center; }
+
+/* 원선 최종: 흰색 0%에서 연파랑(8AB6FF 50%) 26%를 지나 파랑 100%로, 선 4px, 끝 점 18px */
+.f-arw.r { height: 18px; }
+.f-arw.u, .f-arw.d { width: 18px; }
+.f-arw.r::before { left: 0; right: 9px; top: 7px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
+.f-arw.d::before { top: 0; bottom: 9px; left: 7px; width: 4px; border-radius: 2px; background: linear-gradient(180deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
+.f-arw.u::before { top: 9px; bottom: 0; left: 7px; width: 4px; border-radius: 2px; background: linear-gradient(0deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
+.f-arw i, .f-arw.r i, .f-arw.u i, .f-arw.d i { width: 18px; height: 18px; }
+.f-diff2 .ln { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #FFFFFF 0%, rgba(138, 182, 255, 0.5) 26%, var(--blue) 100%); }
+.f-diff2 .ln::before { display: none; }
+.f-diff2 .ln::after { width: 18px; height: 18px; right: -9px; }

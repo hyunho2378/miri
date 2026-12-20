@@ -71,6 +71,8 @@ export function useV23Motion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const ctx = gsap.context(() => {
       gsap.utils.toArray('.b-sec').forEach((sec) => {
+        // 아래에서 올라오는 등장 효과는 간지(장 구분) 장에만 쓴다
+        if (!['empathize', 'define', 'ideate', 'prototype', 'evaluate', 'lessons-ch'].includes(sec.id)) return;
         if (sec.hasAttribute('data-static')) return;
         const ins = sec.querySelectorAll('.b-in, .v-in');
         const bars = sec.querySelectorAll('.b-bar i, .c-hbar i');
