@@ -1080,7 +1080,7 @@ function CaseDeck() {
       <D29.Topic />
       <D26.DD />
 
-      <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Empathize" />
+      <D26.Chapter id="empathize" photo="/v3/real/fire-sancheong.webp" n="01" en="Discover" />
       <D23.StageCtx.Provider value="Empathize">
         <D27.DeskTopic />
         <D27.WhyDonghae />
@@ -1099,7 +1099,7 @@ function CaseDeck() {
         <D29.Hmw />
       </D23.StageCtx.Provider>
 
-      <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Ideate" />
+      <D26.Chapter id="ideate" photo="/v3/mock-desk.webp" n="03" en="Develop" />
       <D23.StageCtx.Provider value="Ideate">
         <D27.Method />
         <D26.Manda />
@@ -1110,7 +1110,7 @@ function CaseDeck() {
         <D27.Different />
       </D23.StageCtx.Provider>
 
-      <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Prototype" />
+      <D26.Chapter id="prototype" photo="/v3/scr-cover.webp" n="04" en="Deliver" />
       <D23.StageCtx.Provider value="Prototype">
         <D29.AIBefore />
         <D29.AINotes />
@@ -1123,8 +1123,6 @@ function CaseDeck() {
         <D23.Demo />
         {SCREENS.filter((sc) => ['dash', 'intake', 'dispatch', 'helper'].includes(sc.id)).map((sc) => <ScreenSection key={sc.id} sc={sc} />)}
       </D23.StageCtx.Provider>
-
-      <D26.Chapter id="evaluate" photo="/v3/mock-hand.webp" n="05" en="Evaluate" />
       <D23.StageCtx.Provider value="Evaluate">
         <D29.EvalPlan />
         <D29.EvalResult />
@@ -1135,7 +1133,7 @@ function CaseDeck() {
         <D29.Scale />
       </D23.StageCtx.Provider>
 
-      <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="06" en="Lessons Learned" />
+      <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="05" en="Lessons Learned" />
       <D29.Lessons2 />
       <D29.Contributors />
       <D23.Award />

@@ -27,8 +27,8 @@ export const Topic = () => (
 const DD_COLS = [
   ['Discover', ['산불 기록 조사', '대피 체계 문헌 조사', '이해관계자 지도', '관찰과 인터뷰']],
   ['Define', ['들은 문제와 진짜 문제 비교', '5 Whys 원인 분석', '진짜 문제 정의', 'POV와 HMW']],
-  ['Develop', ['What If 발산', '만다라트 발산', '기준별 아이디어 수렴', '공동창의와 프로토타이핑']],
-  ['Deliver', ['실제 작동 서비스 구현', '서비스 청사진', '사용성 평가', '평가 결과 반영']],
+  ['Develop', ['What If 발산', '만다라트 발산', '기준별 아이디어 수렴', '서비스 청사진']],
+  ['Deliver', ['실제 작동 서비스 구현', 'AI 판독 검증', '사용성 평가', '공동창의와 결과 반영']],
 ];
 export const DD = () => (
   <V id="v-process">
@@ -375,9 +375,9 @@ export const Manda = () => {
     return () => el.removeEventListener('deckstep', on);
   }, []);
   return (
-    <V id="v-mandala" steps={2}>
-      <Title eye="Mandal-Art">{st ? '만다라트 아이디어 24개 중 22개를 미리에 반영' : '만다라트'}</Title>
-      <div className={`d-manda b-in${st ? ' used' : ''}`}>
+    <V id="v-mandala">
+      <Title eye="Mandal-Art">만다라트</Title>
+      <div className="d-manda b-in">
         {MANDA.map(([c, cells], i) => {
           const g = [...cells.slice(0, 4), c, ...cells.slice(4)];
           return (

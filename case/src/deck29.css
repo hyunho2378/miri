@@ -307,3 +307,11 @@
 #v-mandala .d-manda.used .d-md .g span.ok { border-width: 4px; color: var(--blue); }
 #v-mandala .d-manda.used .d-md .g span.drop { border-color: var(--red); color: var(--ink); }
 .g-hmw .hm .lead { color: var(--blue); }
+
+/* 회색 글자 금지: 보조 글자색도 검정으로 */
+.c-sec:not(.t-dark):not(.t-blue):not(.t-photo) { --sub: #111214; --mute: #111214; }
+.auto-notes p, .auto-notes li { color: #111214 !important; }
+#v-blueprint .bp-line span, #v-blueprint .bp-row .lab small { color: #111214 !important; }
+#v-award * { --sub: #111214; }
+.portfolio .auto-notes li p { color: #111214 !important; }
+.portfolio .live-box { background: #FFFFFF; }
