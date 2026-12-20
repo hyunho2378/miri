@@ -213,7 +213,7 @@ export const Voices = () => (
     <div className="f-voice b-in">
       <section className="big">
         <Ic n="av-official" c="s96" />
-        <p className="q"><K t="“각 마을마다 방송 시스템이 다 돼 있어요.|근데 이제 만약에|연락이 안되면 더 이상 할 방도가 없죠”" /></p>
+        <p className="q"><K t="“각 마을마다|방송 시스템이 다 돼 있어요.|근데 이제 만약에 연락이 안되면|더 이상 할 방도가 없죠”" /></p>
         <p className="who"><b>배종수</b>망상동 행정복지센터 주무관</p>
       </section>
       <div className="side">

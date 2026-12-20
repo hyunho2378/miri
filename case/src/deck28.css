@@ -469,3 +469,4 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-real .s3 .lb { line-height: 1.4; }
 .f-saydo2 .ln, .f-diff2 .ln { width: min(560px, calc(100% - 160px)); }
 .f-saydo2 .rw, .f-diff2 .rw { grid-template-columns: subgrid; }
+.f-voice .big .q { font-size: 54px; } .f-voice .big .q .kc { white-space: nowrap; }
