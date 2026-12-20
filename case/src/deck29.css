@@ -558,3 +558,4 @@
 #v-lessons .g-les2 li > .in { width: max-content; max-width: 100%; }
 #v-lessons .g-les2 li > .in > p.d .kc { display: block; }
 #v-lessons .g-les2 li { grid-template-rows: 1fr; gap: 0; }
+#v-lessons .g-les2 li, #v-lessons .g-les2 li:nth-child(n+4) { grid-column: span 3; }
