@@ -208,9 +208,9 @@ export const EvalResult = () => (
 
 // ───── 공동창의 ─────
 const CO_MAIN = [
-  ['av-prof', '한림대학교', '유재용 교수', '지적 14건', '“정답지가 있어야지 사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
-  ['av-dev', 'SafetyNevi', '이상혁 개발자', '지적 22건', '“발령 도중 새로고침하면 다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 재검토'],
-  ['av-official', '망상동 행정복지센터', '배종수 주무관', '지적 11건', '“만약에 연락이 안되면 더 이상 할 방도가 없죠”', ['대체 도우미 없을 때 다음 할 일 선택', '명부 확인자에 통장과 반장 추가', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
+  ['av-prof', '한림대학교', '유재용 교수', '의견 14건', '“정답지가 있어야지 사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
+  ['av-dev', 'SafetyNevi', '이상혁 개발자', '의견 22건', '“발령 도중 새로고침하면 다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 검토'],
+  ['av-official', '망상동 행정복지센터', '배종수 주무관', '의견 11건', '“만약에 연락이 안되면 더 이상 할 방도가 없죠”', ['대체 도우미 없을 때 다음 할 일 선택', '명부 확인자에 통장과 반장 추가', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
 ];
 const CO_MORE = [
   ['한림대학교 방기석 교수', '도우미 수락 확정과 거절 불이익 없음 안내'],
@@ -223,7 +223,7 @@ const CO_MORE = [
 ];
 export const CoCreate = () => (
   <V id="v-cocreate">
-    <Title eye="Co-Creation">자문 10곳의 지적 반영과 재검증</Title>
+    <Title eye="Co-Creation">현장과 전문가가 함께 다듬은 계산 규칙과 화면</Title>
     <div className="g-co b-in">
       <div className="main">
         {CO_MAIN.map(([av, org, who, cnt, q, fixes, re]) => (
@@ -231,12 +231,12 @@ export const CoCreate = () => (
             <header><Ic n={av} c="s72" /><div><span>{org}</span><b>{who}</b></div><em>{cnt}</em></header>
             <p className="q">{q}</p>
             <ul>{fixes.map((f) => <li key={f}>{f}</li>)}</ul>
-            <p className="re"><em>재검증</em>{re}</p>
+            <p className="re"><em>이후 참여</em>{re}</p>
           </section>
         ))}
       </div>
       <div className="more">
-        <p className="tg">그 밖의 반영 사항</p>
+        <p className="tg">함께 다듬은 기능</p>
         <ul>{CO_MORE.map(([who, fix]) => <li key={who}><span>{who}</span><b>{fix}</b></li>)}</ul>
       </div>
     </div>
@@ -273,7 +273,7 @@ const FEAS = [
 ];
 export const Feasibility = () => (
   <V id="v-feas">
-    <Title eye="Feasibility">전문가가 본 미리의 실현 가능성</Title>
+    <Title eye="Feasibility">전문가 평가로 본 미리의 실현 가능성</Title>
     <div className="g-feas b-in">
       {FEAS.map(([av, who, q]) => (
         <section key={who}><Ic n={av} c="s64" /><p>“{q}”</p><cite>{who}</cite></section>
@@ -290,7 +290,7 @@ const IMP = [
 ];
 export const Impact = () => (
   <V id="v-impact">
-    <Title eye="Impact">추천 배정 뒤에도 남는 부족분을 평시 협약 대수로 전환</Title>
+    <Title eye="Impact">추천 배정 뒤 남는 부족분의 평시 협약 대수 전환</Title>
     <div className="g-imp2 b-in">
       <div className="st">
         {IMP.flatMap(([k, d, v, c], i) => [
@@ -298,7 +298,7 @@ export const Impact = () => (
           <section key={k} className={c}><p className="tg">{k}</p><p className="d">{d}</p><b>{v}</b></section>,
         ])}
       </div>
-      <p className="band">추천 배정으로 24명이 줄어도 남는 267명을 산불 전 협약할 차 대수의 근거로 활용</p>
+      <p className="band">추천 배정 뒤 남는 267명, 산불 전 협약 차량 대수의 근거</p>
       <p className="basis">계산 기준: 동해 대피 구역 12개 마을 재가 요양 주민 848명(공개 통계 추정)</p>
     </div>
   </V>
@@ -381,10 +381,10 @@ export const Contributors = () => (
 
 // ───── 실제 화면(피그마 담당자 화면 장 형식) ─────
 const SCRS = [
-  ['scr-dash', 'Dashboard', '현황판에서 오늘 옮기지 못할 인원과 할 일 확인', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일'], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1]]],
-  ['scr-intake', 'AI Reading', 'AI가 찾은 이송 등급과 근거 문구를 담당자가 원본과 대조해 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', '서류 원본과 AI 판정 근거 문구 대조']]],
+  ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 막대, 할 일'], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '우리 동 대상자와 오늘 할 일', 1]]],
+  ['scr-intake', 'AI Reading', 'AI 판독 이송 등급과 근거 문구의 원본 대조 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', '서류 원본과 AI 판정 근거 문구 대조']]],
   ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 추천 배정표 발송과 미배정 인원 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인'], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1]]],
-  ['scr-helper', 'Helper Mobile', '도우미는 문자 링크로 배정을 받고 출발과 도착, 인계를 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1]]],
+  ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1]]],
 ];
 export const Screens = () => SCRS.map(([id, eye, t, shots]) => (
   <V key={id} id={id}>

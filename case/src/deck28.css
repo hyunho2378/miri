@@ -470,3 +470,13 @@ html.deck .c-sec p, html.deck .c-sec li, html.deck .c-sec dd, html.deck .c-sec s
 .f-saydo2 .ln, .f-diff2 .ln { width: min(560px, calc(100% - 160px)); }
 .f-saydo2 .rw, .f-diff2 .rw { grid-template-columns: subgrid; }
 .f-voice .big .q { font-size: 54px; } .f-voice .big .q .kc { white-space: nowrap; }
+
+/* 12. 20. 공통 12칸 그리드: 왼쪽 1~4칸, 원선 5~6칸, 오른쪽 7~12칸(화면 절반에서 시작) */
+.f-saydo2, .f-diff2 { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.f-saydo2 .rw, .f-diff2 .rw { grid-column: 1 / -1; grid-template-columns: subgrid; }
+.f-saydo2 .h.say, .f-diff2 h3.o { grid-column: 1 / 5; }
+.f-saydo2 > span, .f-diff2 > span { grid-column: 5 / 7; }
+.f-saydo2 .h.do, .f-diff2 h3.n { grid-column: 7 / 13; }
+.f-saydo2 .rw > :nth-child(1), .f-diff2 .rw > :nth-child(1) { grid-column: 1 / 5; }
+.f-saydo2 .rw > .ln, .f-diff2 .rw > .ln { grid-column: 5 / 7; width: calc(100% - 9px); justify-self: start; margin: 0; }
+.f-saydo2 .rw > :nth-child(3), .f-diff2 .rw > :nth-child(3) { grid-column: 7 / 13; }

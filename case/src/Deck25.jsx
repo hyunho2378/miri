@@ -699,7 +699,7 @@ export const Lessons = () => (
 );
 export const Award = () => (
   <V id="v-award">
-    <Title eye="Beyond the Class">공모전에서 끝나지 않고 지역혁신으로 이어지는 미리</Title>
+    <Title eye="Beyond the Class">공모전 이후 지역혁신 과제로의 확장</Title>
     <div className="d-award2 b-in">
       <dl className="info">
         <div><dt>Challenge</dt><dd>2026 AI 디지털 기반 사회문제 해결 챌린지</dd></div>
