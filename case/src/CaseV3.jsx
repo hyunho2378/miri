@@ -1132,6 +1132,7 @@ function CaseDeck() {
         <D29.CoCreate />
         <D29.VoiceToDesign />
         <D29.Impact />
+        <D29.Scale />
       </D23.StageCtx.Provider>
 
       <D26.Chapter id="lessons-ch" photo="/v3/award/hq-stand.jpg" n="06" en="Lessons Learned" />

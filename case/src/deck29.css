@@ -198,3 +198,21 @@
 .f-ana .hi figure img { object-fit: cover; object-position: left top; }
 .f-ana .lo figure img { object-fit: cover; object-position: center top; }
 .f-ana .lo figure img { object-position: right top; }
+
+/* AI 역할: 글 덩어리를 화면 캡처 위아래에 맞춤 */
+.g-why .roles { margin-top: 0; align-self: stretch; justify-content: space-between; padding: 28px 0; }
+
+/* 확산 계획과 다음 확장 */
+.g-scale { flex: 1; min-height: 0; margin-top: 48px; display: flex; flex-direction: column; justify-content: space-evenly; }
+.g-scale .cap { font-size: 22px; font-weight: 700; color: var(--blue); margin-bottom: 28px; }
+.g-scale ol { display: flex; align-items: flex-start; padding: 0; margin: 0; list-style: none; }
+.g-scale ol li { flex: 1; min-width: 0; }
+.g-scale ol .f-arw { margin: 34px 32px 0; flex: none; }
+.g-scale ol em { display: block; font-style: normal; font-size: 40px; font-weight: 800; color: var(--blue); letter-spacing: -0.02em; }
+.g-scale ol b { display: block; margin-top: 12px; font-size: 28px; font-weight: 800; line-height: 1.4; letter-spacing: -0.03em; color: var(--ink); }
+.g-scale ol span { display: block; margin-top: 10px; font-size: 21px; font-weight: 500; color: var(--sub); }
+.g-scale .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 64px; }
+.g-scale .cols b { display: block; margin-top: 18px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+.g-scale .cols p { margin-top: 10px; font-size: 22px; font-weight: 500; line-height: 1.6; color: var(--ink); }
+.g-scale .cols em { display: block; margin-top: 16px; font-style: normal; font-size: 20px; font-weight: 700; color: var(--blue); }
+.g-scale .cols em span { color: var(--sub); margin-right: 10px; }

@@ -283,6 +283,32 @@ export const Impact = () => (
   </V>
 );
 
+// ───── 확산 계획과 다음 확장 ─────
+export const Scale = () => (
+  <V id="v-scale">
+    <Title eye="Next Steps">동해시 훈련에서 시작해 강원 18개 시군으로 넓힙니다.</Title>
+    <div className="g-scale b-in">
+      <div className="road">
+        <p className="cap">확산 계획</p>
+        <ol>
+          {[['동해시 탁상 훈련에서|훈련 발령 시범 운영', ''], ['공공기관용 클라우드로 옮기고|차량 사전 협약 체결', '보안인증 CSAP'], ['강원 동해안|산불 위험 시군으로 확대', '2027 한림 G-Lab@동해 연구과제와 연계'], ['강원 18개 시군에|같은 방식 적용', '']].flatMap(([k, v], i) => [
+            ...(i ? [<Arrow key={`a${i}`} len={48} />] : []),
+            <li key={k}><em>{String(i + 1).padStart(2, '0')}</em><b><K t={k} /></b>{v ? <span>{v}</span> : null}</li>,
+          ])}
+        </ol>
+      </div>
+      <div className="next">
+        <p className="cap">다음 확장</p>
+        <div className="cols">
+          {[['doc', '명부 연계', '개인정보 영향 검토 뒤|읍면동 명부 연계', '동해시'], ['car', '차량 협약', '공용차량과 기관 차량과|교통 부서 요청 차량의|약속 여부와 협약 규모', '동해시 교통 담당'], ['shield', '정원 설정값', '소방과 요양시설 협의로|정원과 탑승 시간 갱신', '동해소방서와 요양시설'], ['sparkle', 'AI 판독', '전문가 라벨을 더한 정답 확대와|판정 기준표 고도화', '개발팀과 자문 전문가']].map(([ic, k, v, who]) => (
+            <section key={k}><Ic n={ic} c="s72" /><b>{k}</b><p><K t={v} /></p><em><span>협의할 곳</span>{who}</em></section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </V>
+);
+
 // ───── 배운 점 ─────
 export const Lessons2 = () => (
   <V id="v-lessons">
