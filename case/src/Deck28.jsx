@@ -393,7 +393,7 @@ const Box = ({ ic, k, s, x, y, w, h }) => (
 const AIROW = [['scan', 'CLOVA OCR', '서류 사진 글자 인식'], ['sparkle', 'HyperCLOVA X', '이송 등급과 근거 판독'], ['pulse', 'CLOVA Speech', '현장 녹음 글자 변환'], ['doc', 'Object Storage', '공개 화면 사본 보관']];
 export const Arch = () => (
   <V id="v-arch">
-    <Title eye="System Architecture">화면과 서버와 AI가 모두 네이버 클라우드 국내에서 돌아갑니다.</Title>
+    <Title eye="System Architecture">개인정보가 외부로 나가지 않는 네이버 클라우드 국내 처리 구조</Title>
     <div className="f-arch b-in">
       <div className="cv">
         <svg viewBox="0 0 1728 700" aria-hidden="true">
