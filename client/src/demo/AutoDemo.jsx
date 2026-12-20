@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DEMO_SCENES } from './demoSteps.js'
+import { clearRemote, loadRemote } from '../lib/dispatchSync.js'
 
 const FLAG = 'miri:autodemo'
 const FIRST = DEMO_SCENES[0].go
@@ -10,14 +11,22 @@ const FIRST = DEMO_SCENES[0].go
 // /demo 입구: 탭 저장소를 비우고 처음 화면을 새로 불러온다(앞선 조작이 남지 않게)
 export function DemoStart() {
   useEffect(() => {
-    try {
+    // 앞선 시연에서 서버에 남은 발령 상태를 먼저 지운다(그대로 두면 발령 장면이 진행 중 화면에서 시작된다). 3초 안에 끝나지 않으면 그대로 진행
+    const clearServer = (async () => {
+      try { const r = await loadRemote(); if (r?.state || r?.dispatchId) await clearRemote(r.dispatchId) } catch { /* 서버가 없으면 이 브라우저 안에서만 진행 */ }
+    })()
+    Promise.race([clearServer, new Promise((ok) => setTimeout(ok, 3000))]).then(start)
+  }, [])
+  return <div className="min-h-screen bg-canvas" aria-busy="true" />
+}
+
+function start() {
+  try {
       sessionStorage.clear()
       for (const k of Object.keys(localStorage)) if (k.startsWith('miri') && !/region|mobile\.device/.test(k)) localStorage.removeItem(k)
       sessionStorage.setItem(FLAG, new URLSearchParams(location.search).get('auto') === '1' ? 'auto' : 'wait')
-    } catch { /* 저장소를 못 쓰면 그대로 진행 */ }
-    window.location.replace(FIRST)
-  }, [])
-  return <div className="min-h-screen bg-canvas" aria-busy="true" />
+  } catch { /* 저장소를 못 쓰면 그대로 진행 */ }
+  window.location.replace(FIRST)
 }
 
 // 화면 안(같은 출처 iframe 포함)에서 글자나 선택자로 대상을 찾는다
