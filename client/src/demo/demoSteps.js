@@ -28,7 +28,7 @@ export const DEMO_SCENES = [
       { t: { text: '예시 서류 읽기', in: '[role="dialog"] button' }, do: 'click', ms: 400 },
       { until: noDialog, max: 15000, ms: 1200 },
       { t: { text: 'AI가 읽은 결과', in: 'main p, main span, main h2, main h3' }, do: 'point', ms: 5000 },
-      { t: { text: '확인', exact: true, in: 'main button' }, do: 'click', ms: 2500 }
+      { t: { text: '확인', exact: true, in: 'main button' }, do: 'click', ms: 5500 }
     ]
   },
   {
