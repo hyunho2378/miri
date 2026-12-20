@@ -1,11 +1,19 @@
-// 자동 시연 순서. 장면마다 첫 화면(go)과 누를 대상(t), 누른 뒤 머무는 시간(ms)을 적는다. 전체 4분 안쪽.
+// 자동 시연 순서. 장면마다 첫 화면(go)과 누를 대상(t), 누른 뒤 머무는 시간(ms)을 적는다. 현황판에서 시작해 메뉴를 눌러 넘어간다. 전체 3분 안쪽.
 // t.text: 버튼이나 항목 글자(aria-label 포함), t.in: 찾을 범위, t.exact: 글자 전체 일치, t.sel: CSS 선택자
 const P = '[data-tour="dispatch-primary"]'
 const noDialog = () => !document.querySelector('[role="dialog"]')
 
 export const DEMO_SCENES = [
   {
-    name: '부족분 계산', go: '/console/shortage', settle: 3000,
+    name: '현황판', go: '/console', settle: 2500,
+    steps: [
+      { t: { text: '부축 291', in: '[role="radio"]' }, do: 'click', ms: 2500 },
+      { t: { text: '전체 291', in: '[role="radio"]' }, do: 'click', ms: 1500 },
+      { t: { text: '부족분 계산', exact: true, in: 'main a' }, do: 'click', ms: 800 }
+    ]
+  },
+  {
+    name: '부족분 계산', link: '부족분 계산', go: '/console/shortage', settle: 3000,
     steps: [
       { t: { text: '승용차 1대 추가', in: '[role="option"]' }, do: 'click', ms: 4000 },
       { t: { text: '미확정 차량 11대 제외', in: '[role="option"]' }, do: 'click', ms: 4000 },
@@ -13,7 +21,7 @@ export const DEMO_SCENES = [
     ]
   },
   {
-    name: '서류 읽기', go: '/console/intake', settle: 2000,
+    name: '서류 읽기', link: '서류 읽기', go: '/console/intake', settle: 2000,
     steps: [
       { t: { text: '서류 올리기', exact: true, in: 'main button' }, do: 'click', ms: 1200 },
       { t: { text: '개인정보 가림 후 AI 읽기에 동의', in: 'label' }, do: 'click', ms: 900 },
@@ -24,14 +32,14 @@ export const DEMO_SCENES = [
     ]
   },
   {
-    name: '현장 소식', go: '/console/notes', settle: 2000,
+    name: '현장 소식', link: '현장 소식', go: '/console/notes', settle: 2000,
     steps: [
       { t: { text: '천곡동 002', in: '[role="option"]' }, do: 'point', ms: 3500 },
       { t: { text: '명부에 반영', exact: true, in: 'main button' }, do: 'click', ms: 2500 }
     ]
   },
   {
-    name: '상황판', go: '/console/map', settle: 4000,
+    name: '상황판', link: '상황판', go: '/console/map', settle: 4000,
     steps: [
       { t: { text: '천곡동, 대상자', in: 'button, [role="button"]' }, do: 'click', max: 8000, ms: 4500 },
       { t: { text: '부곡동, 대상자', in: 'button, [role="button"]' }, do: 'click', ms: 4500 }
@@ -50,7 +58,7 @@ export const DEMO_SCENES = [
     ]
   },
   {
-    name: '문서 센터', go: '/console/workspace', settle: 2000,
+    name: '문서 센터', link: '문서 센터', go: '/console/workspace', settle: 2000,
     steps: [
       { t: { text: '협조 요청 공문', in: 'main button' }, do: 'click', ms: 3000 },
       { t: { text: '한글 미리보기', in: 'button' }, do: 'click', ms: 7000 },

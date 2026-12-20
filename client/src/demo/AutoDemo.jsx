@@ -1,5 +1,5 @@
 // 발표용 자동 시연. /demo로 들어오면 저장된 상태를 비우고 첫 화면을 연 뒤, 스페이스를 누르면 정해 둔 순서대로 화면을 눌러 나간다.
-// 발표자는 옆에서 설명만 한다. 스페이스: 시작과 일시정지, 오른쪽 화살표: 다음 동작, 숫자 1~7: 그 장면으로 이동, Esc: 끝내기.
+// 발표자는 옆에서 설명만 한다. 스페이스: 시작과 일시정지, 오른쪽 화살표: 다음 동작, 숫자 1~8: 그 장면으로 이동, Esc: 끝내기. 다 끝나면 손을 떼고 평소처럼 직접 조작한다.
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DEMO_SCENES } from './demoSteps.js'
@@ -66,7 +66,7 @@ export default function AutoDemo() {
 
   // 키보드
   useEffect(() => {
-    if (!mode) return
+    if (!mode || mode === 'done') return
     const onKey = (e) => {
       if (e.target?.closest?.('input, textarea, [contenteditable="true"]') && e.key !== 'Escape') return
       const c = ctl.current
@@ -115,7 +115,13 @@ export default function AutoDemo() {
         const sc = DEMO_SCENES[si]
         setScene(si)
         c.skip = false
-        if (sc.go) { nav(sc.go); await pausable(sc.settle ?? 1200) }
+        if (sc.go && location.pathname !== sc.go) {
+          // 메뉴가 보이면 메뉴를 눌러 넘어가고, 없으면 주소로 연다
+          const link = sc.link ? find({ text: sc.link, in: 'nav a, aside a' }) : null
+          if (link) { await moveTo(link); setCur((p) => ({ ...p, tap: p.tap + 1 })); await pausable(120); link.click(); await pausable(300) }
+          if (location.pathname !== sc.go) nav(sc.go)
+        }
+        if (sc.go) await pausable(sc.settle ?? 1200)
         for (const st of sc.steps) {
           if (c.stop || c.jump != null) break
           c.skip = false
