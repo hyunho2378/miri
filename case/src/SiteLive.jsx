@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 
 export const SITE = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('site')) || 'https://miri-indol.vercel.app';
 
-export function SiteLive({ path, play, kind = 'desktop', crop, title = '미리 실제 화면' }) {
+export function SiteLive({ path, play, kind = 'desktop', crop, title = '미리 실제 화면', delay = 0 }) {
   const ref = useRef(null);
   const fr = useRef(null);
   const [near, setNear] = useState(false);
@@ -30,7 +30,13 @@ export function SiteLive({ path, play, kind = 'desktop', crop, title = '미리 �
     return () => { ro.disconnect(); ioNear.disconnect(); ioOn.disconnect(); img.removeEventListener('load', measure); };
   }, []);
 
-  const start = () => { try { fr.current?.contentWindow?.postMessage({ miriPlay: 'start' }, '*'); st.current.started = true; } catch { /* 없음 */ } };
+  // delay: 같은 장 안 여러 화면이 한꺼번에 움직이지 않게 시작을 늦춘다
+  const tm = useRef(0);
+  const start = () => {
+    st.current.started = true;
+    clearTimeout(tm.current);
+    tm.current = setTimeout(() => { if (st.current.on) { try { fr.current?.contentWindow?.postMessage({ miriPlay: 'start' }, '*'); } catch { /* 없음 */ } } }, delay);
+  };
   useEffect(() => {
     const s = st.current;
     s.on = on;
@@ -47,6 +53,15 @@ export function SiteLive({ path, play, kind = 'desktop', crop, title = '미리 �
     };
     window.addEventListener('message', onMsg);
     return () => window.removeEventListener('message', onMsg);
+  }, []);
+  useEffect(() => {
+    const back = () => setTimeout(() => {
+      const a = document.activeElement;
+      if (a && a.tagName === 'IFRAME' && a.classList.contains('slv-f')) { a.blur(); window.focus(); }
+    }, 0);
+    window.addEventListener('blur', back);
+    const iv = setInterval(back, 500);
+    return () => { window.removeEventListener('blur', back); clearInterval(iv); };
   }, []);
   useEffect(() => { if (!near) { st.current.ready = false; st.current.started = false; } }, [near]);
 

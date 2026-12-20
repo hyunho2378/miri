@@ -211,9 +211,9 @@ export const EvalResult = () => (
 
 // ───── 공동창의 ─────
 const CO_MAIN = [
-  ['av-prof', '한림대학교', '유재용 교수', '의견 14건', '“정답지가 있어야지|사실 우리가 학습이 되는 거잖아요.”', ['라벨링 지침과 정답지 제작', '판정 기준표 6차원 도입', '같은 서류 5회 반복 판독 시험'], '고친 화면으로 사용성 평가 참여'],
-  ['av-dev', 'SafetyNevi', '이상혁 개발자', '의견 22건', '“발령 도중 새로고침하면|다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 검토'],
-  ['av-official', '망상동 행정복지센터', '배종수 주무관', '의견 11건', '“공무원들이 처음 사용하기 쉽게|설명할 수 있어야 해요”', ['화면별 코치마크 안내 추가', '대체 도우미 없을 때 다음 할 일 선택', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
+  ['av-prof', '한림대학교', '유재용 교수', '', '“똑같은 인풋을 넣었으면은|똑같은 결과가 나와야 되잖아”', ['서류마다 맞는 이송 등급을 적은 예시 답안', '판정 기준표 6차원 도입', '같은 서류를 5번 읽혀 결과가 같은지 시험'], '고친 화면으로 사용성 평가 참여'],
+  ['av-dev', 'SafetyNevi', '이상혁 개발자', '', '“발령 도중 새로고침하면|다시 평시로 돌아갑니다.”', ['발령 상태 서버 저장', '도우미별 서명 링크', '미배정자 소방 지원 요청 단계'], '고친 화면 검토'],
+  ['av-official', '망상동 행정복지센터', '배종수 주무관', '', '“공무원들이 처음 사용하기 쉽게|설명할 수 있어야 해요”', ['화면별 코치마크 안내 추가', '대체 도우미 없을 때 다음 할 일 선택', '발령 판단 순서 명시'], '고친 화면으로 사용성 평가 과제 4개 완료'],
 ];
 const CO_MORE = [
   ['한림대학교 방기석 교수', '도우미 수락 확정과 거절 불이익 없음 안내'],
@@ -231,7 +231,7 @@ export const CoCreate = () => (
       <div className="main">
         {CO_MAIN.map(([av, org, who, cnt, q, fixes]) => (
           <section key={who}>
-            <header><Ic n={av} c="s72" /><div><span>{org}</span><b>{who}</b></div><em>{cnt}</em></header>
+            <header><Ic n={av} c="s72" /><div><span>{org}</span><b>{who}</b></div></header>
             <p className="q"><K t={q} /></p>
             <ul>{fixes.map((f) => <li key={f}>{f}</li>)}</ul>
           </section>
@@ -395,8 +395,8 @@ export const Contributors = () => (
 const SCRS = [
   ['scr-dash', 'Dashboard', '현황판의 이동 불가 인원과 오늘 할 일', [['/v3/live/d1.jpg', '시 담당자 컴퓨터 현황판', '맨 위 이동 불가 인원과 마을별 그래프, 처리할 일', 0, ['/console', 'dash']], ['/v3/phone-dong.webp', '동 담당자 휴대폰', '담당 동 대상자와 오늘 할 일', 1, ['/m/f', 'dong']]]],
   ['scr-intake', 'AI Reading', 'AI가 읽은 이송 등급을 담당자가 원본과 맞춰 보고 확정', [['/v3/live/i2.jpg', '서류 읽기 화면', 'AI가 찾은 근거 문장을 서류 원본과 비교', 0, ['/console/intake', 'intake']], ['/v3/live/i2-ai.jpg', 'AI 판독 결과', '읽지 못한 글씨는 휠체어로 계산하고 담당자가 확인', 2, ['/console/intake', 'intake-ai', { x: 942, y: 212, w: 436 }]]]],
-  ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 배정표 발송과 차를 구하지 못한 주민 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인', 0, ['/console/dispatch', 'dispatch']], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1, ['/m/h/demo', 'assign']]]],
-  ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1, ['/m/h/demo', 'consent']], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1, ['/m/h/demo', 'assign']], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1, ['/m/h/demo', 'report']]]],
+  ['scr-dispatch', 'Dispatch to Handover', '훈련 발령 뒤 배정표 발송과 차를 구하지 못한 주민 소방 인계', [['/v3/live/p2.jpg', '발령 운영 화면', '기존 배정 대비 추천 배정 확인', 0, ['/console/dispatch', 'dispatch']], ['/v3/phone-assign.webp', '도우미 배정 알림', '만날 곳과 기한 확인', 1, ['/m/h/demo', 'assign', null, 1800]]]],
+  ['scr-helper', 'Helper Mobile', '문자 링크 기반 도우미 배정 수락과 이송 보고', [['/v3/phone-consent.webp', '참여 동의', '거절해도 불이익 없음 안내', 1, ['/m/h/demo', 'consent']], ['/v3/phone-helper.webp', '배정 확인', '만날 곳과 기한, 대상자 정보', 1, ['/m/h/demo', 'assign', null, 1800]], ['/v3/phone-accepted.webp', '이송 보고', '출발과 도착, 인계 버튼', 1, ['/m/h/demo', 'report', null, 3600]]]],
 ];
 export const Screens = () => SCRS.map(([id, eye, t, shots]) => (
   <V key={id} id={id}>
@@ -405,7 +405,7 @@ export const Screens = () => SCRS.map(([id, eye, t, shots]) => (
       {shots.map(([src, k, v, ph, lv]) => (
         <figure key={src} className={ph === 1 ? 'ph' : ph === 2 ? 'pc ai' : 'pc'}>
           {ph === 1
-            ? <div className="im"><div className="iphone"><div className="ip-scr"><img src={src} alt={k} />{lv ? <SiteLive path={lv[0]} play={lv[1]} kind="phone" title={k} /> : null}</div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div></div>
+            ? <div className="im"><div className="iphone"><div className="ip-scr"><img src={src} alt={k} />{lv ? <SiteLive path={lv[0]} play={lv[1]} kind="phone" title={k} delay={lv[3] || 0} /> : null}</div><img className="ip-bz" src="/v3/ip18pro_black.webp" alt="" width="900" height="1840" /></div></div>
             : <div className="im"><img src={src} alt={k} />{lv ? <SiteLive path={lv[0]} play={lv[1]} crop={lv[2]} title={k} /> : null}</div>}
           <figcaption><b>{k}</b><span>{v}</span></figcaption>
         </figure>

@@ -593,3 +593,16 @@ img:has(+ .slv) { opacity: 0 !important; }
 #v-scale .g-scale2 { grid-template-columns: 580px max-content max-content; justify-content: center; column-gap: 160px; }
 /* 12. 21. 39장: 열 간격 160px 그대로, 묶음을 왼쪽(제목 줄)에 맞춤 */
 #v-scale .g-scale2 { justify-content: start; }
+/* 12. 21. 38장: 의견 건수 지우고 카드 글자 키움 */
+#v-cocreate .g-co header b { font-size: 34px; }
+#v-cocreate .g-co header span { font-size: 21px; }
+#v-cocreate .g-co .q { font-size: 28px; }
+#v-cocreate .g-co li { font-size: 25px; line-height: 1.4; }
+#v-cocreate .g-co section { gap: 22px; }
+/* 12. 21. 27장 휴대폰 사이 간격 넓힘 */
+#scr-helper .g-scr { gap: 96px; }
+#v-cocreate .g-co header b { font-size: 38px; }
+#v-cocreate .g-co header span { font-size: 22px; }
+#v-cocreate .g-co .q { font-size: 31px; }
+#v-cocreate .g-co li { font-size: 28px; }
+#v-cocreate .g-co section { gap: 26px; }
