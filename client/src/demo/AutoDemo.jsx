@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { DEMO_SCENES } from './demoSteps.js'
-import { clearRemote, loadRemote } from '../lib/dispatchSync.js'
 
 const FLAG = 'miri:autodemo'
 const FIRST = DEMO_SCENES[0].go
@@ -11,11 +10,15 @@ const FIRST = DEMO_SCENES[0].go
 // /demo 입구: 탭 저장소를 비우고 처음 화면을 새로 불러온다(앞선 조작이 남지 않게)
 export function DemoStart() {
   useEffect(() => {
-    // 앞선 시연에서 서버에 남은 발령 상태를 먼저 지운다(그대로 두면 발령 장면이 진행 중 화면에서 시작된다). 3초 안에 끝나지 않으면 그대로 진행
+    // 앞선 시연에서 서버에 남은 발령 상태를 먼저 지운다(그대로 두면 발령 장면이 진행 중 화면에서 시작된다). 8초 안에 끝나지 않으면 그대로 진행
     const clearServer = (async () => {
-      try { const r = await loadRemote(); if (r?.state || r?.dispatchId) await clearRemote(r.dispatchId) } catch { /* 서버가 없으면 이 브라우저 안에서만 진행 */ }
+      try {
+        const r = await fetch('/api/dispatch?action=state', { credentials: 'same-origin' })
+        const j = r.ok ? await r.json() : null
+        if (j?.dispatchId) await fetch(`/api/dispatch?dispatchId=${encodeURIComponent(j.dispatchId)}`, { method: 'DELETE', credentials: 'same-origin' })
+      } catch { /* 서버가 없으면 이 브라우저 안에서만 진행 */ }
     })()
-    Promise.race([clearServer, new Promise((ok) => setTimeout(ok, 3000))]).then(start)
+    Promise.race([clearServer, new Promise((ok) => setTimeout(ok, 8000))]).then(start)
   }, [])
   return <div className="min-h-screen bg-canvas" aria-busy="true" />
 }
