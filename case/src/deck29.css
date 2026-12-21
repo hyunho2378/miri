@@ -606,3 +606,13 @@ img:has(+ .slv) { opacity: 0 !important; }
 #v-cocreate .g-co .q { font-size: 31px; }
 #v-cocreate .g-co li { font-size: 28px; }
 #v-cocreate .g-co section { gap: 26px; }
+/* 12. 21. What If 장: 4열 2줄 카드 */
+.g-wif { flex: 1; min-height: 0; margin: 48px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 32px; }
+.g-wif li { padding: 36px 36px; border: 2px solid var(--blue); border-radius: 24px; background: #fff; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.g-wif .tg { font-size: 22px; font-weight: 800; color: var(--blue); }
+.g-wif .q { font-size: 30px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--ink); word-break: keep-all; }
+.g-wif .a { font-size: 24px; font-weight: 700; color: var(--blue); word-break: keep-all; }
+.g-wif { flex: 1; min-height: 0; margin-top: 48px; display: flex; align-items: center; }
+.g-wif ol { width: 100%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; gap: 40px 32px; }
+.g-wif li { min-height: 300px; padding: 40px 40px; }
+.g-wif .q .kc { display: block; white-space: nowrap; }

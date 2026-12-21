@@ -1101,6 +1101,7 @@ function CaseDeck() {
       <D26.Chapter id="ideate" photo="/v3/scr-cover.webp" n="03" en="Develop" />
       <D23.StageCtx.Provider value="Ideate">
         <D27.Method />
+        <D29.WhatIf />
         <D26.Manda />
         <D29.Converge />
         <D29.Promise4 />
