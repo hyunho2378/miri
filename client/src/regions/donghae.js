@@ -99,40 +99,41 @@ function intakeDocs(at, DAY) {
         // 근거 문구가 전사문에 없는 결과. 손글씨 수정 칸을 잘못 읽은 사례로, 원문 대조에서 신뢰도 하로 떨어진다
         { personCode: 'SH-03-902', grade: 'wheelchair', tags: [], quote: '휠체어로 이동', confidence: 'high', box: [15, 52, 76, 7.5] }
       ]
-    },
-    // 물에 젖어 거동 칸이 번진 카드. 번진 칸은 판독 불가로 두고 배정 계산은 휠체어로 잡는다
-    {
-      id: 'DOC-0004', kind: 'card', name: '부곡동 대피 지원 카드', villageCode: 'BG-01',
-      image: '/images/intake/docs/doc-a-wet.webp', uploadedAt: at, status: 'pending',
-      transcript: '재난취약자 대피 지원 카드 성명 주소 거동 상태 보호자 연락 비고 [이름 가림] 거동 상태 (물 얼룩으로 번져 읽을 수 없음) 비고 혼자 사심 [이름 가림] 거동 상태 걸을 수 있으나 치매 증상 있음 인솔 필요',
-      results: [
-        { personCode: 'BG-01-905', grade: 'unknown', tags: [], quote: '물 얼룩으로 번진 칸 판독 불가', confidence: 'low', box: [35.5, 31.5, 17, 11] },
-        { personCode: 'BG-01-906', grade: 'walk', tags: ['dementia'], quote: '걸을 수 있으나 치매 증상 있음 인솔 필요', confidence: 'mid', box: [36, 42.5, 24, 9] }
-      ]
-    },
-    // 흔들리고 어둡게 찍힌 사진. 글자 전체를 읽지 못해 다시 찍기를 요청한다
-    {
-      id: 'DOC-0005', kind: 'etc', name: '평릉동 방문 상담 일지', villageCode: 'CG-02',
-      image: '/images/intake/docs/doc-b-blur.webp', uploadedAt: at, status: 'pending',
-      transcript: '노인맞춤돌봄서비스 방문 상담 일지 (사진이 흔들리고 어두워 글자 판독 불가)',
-      results: [
-        { personCode: 'CG-02-905', grade: 'unknown', tags: [], quote: '사진 흔들림으로 글자 판독 불가', confidence: 'low', box: [20, 38, 50, 30] }
-      ]
-    },
-    // 쪽지 손글씨를 덧써서 알아보기 어려운 신청서. AI가 쪽지에 없는 문장을 근거로 내 원문 대조에서 걸린다
-    {
-      id: 'DOC-0006', kind: 'etc', name: '송정동 이웃 돌봄 신청서와 쪽지', villageCode: 'SJ-01',
-      image: '/images/intake/docs/doc-d-scrawl.webp', uploadedAt: at, status: 'pending',
-      transcript: '이웃 돌봄 지원 신청서 신청인 [이름 가림] 대상자 [이름 가림] 신청 사유 3층에 거주하시는 어르신이 최근에 거동이 불편해지셔서 일상생활에 도움이 필요해 보여 신청합니다 요청 내용 안부 확인 외출 및 이동 지원 쪽지 3층 할머니 (덧쓴 글씨) 엘리베이터 없음',
-      results: [
-        { personCode: 'SJ-01-905', grade: 'assist', tags: [], quote: '지팡이 짚고 이동', confidence: 'mid', box: [58.5, 43.5, 17, 6] }
-      ]
     }
   ]
 }
 
-// 예시 서류 읽기용 서류 3종. 누를 때마다 차례로 바뀐다. 판독 실행 시 이 응답을 모의 AI 결과로 사용
+// 예시 서류 읽기용 서류 6종. 누를 때마다 차례로 바뀐다. 판독 실행 시 이 응답을 모의 AI 결과로 사용
+// 읽기 어려운 사진 3종이 앞 차례다. 올리기 전에는 명부와 확인 대기 수에 더하지 않는다
 const SAMPLE_UPLOADS = [
+  // 물에 젖어 거동 칸이 번진 카드. 번진 칸은 판독 불가로 두고 배정 계산은 휠체어로 잡는다
+  {
+    kind: 'card', name: '부곡동 대피 지원 카드', villageCode: 'BG-01',
+    image: '/images/intake/docs/doc-a-wet.webp',
+    transcript: '재난취약자 대피 지원 카드 성명 주소 거동 상태 보호자 연락 비고 [이름 가림] 거동 상태 (물 얼룩으로 번져 읽을 수 없음) 비고 혼자 사심 [이름 가림] 거동 상태 걸을 수 있으나 치매 증상 있음 인솔 필요',
+    results: [
+      { personCode: 'BG-01-915', grade: 'unknown', tags: [], quote: '물 얼룩으로 번진 칸 판독 불가', confidence: 'low', box: [35.5, 31.5, 17, 11] },
+      { personCode: 'BG-01-916', grade: 'walk', tags: ['dementia'], quote: '걸을 수 있으나 치매 증상 있음 인솔 필요', confidence: 'mid', box: [36, 42.5, 24, 9] }
+    ]
+  },
+  // 흔들리고 어둡게 찍힌 사진. 글자 전체를 읽지 못해 다시 찍기를 요청한다
+  {
+    kind: 'etc', name: '평릉동 방문 상담 일지', villageCode: 'CG-02',
+    image: '/images/intake/docs/doc-b-blur.webp',
+    transcript: '노인맞춤돌봄서비스 방문 상담 일지 (사진이 흔들리고 어두워 글자 판독 불가)',
+    results: [
+      { personCode: 'CG-02-915', grade: 'unknown', tags: [], quote: '사진 흔들림으로 글자 판독 불가', confidence: 'low', box: [20, 38, 50, 30] }
+    ]
+  },
+  // 쪽지 손글씨를 덧써서 알아보기 어려운 신청서. AI가 쪽지에 없는 문장을 근거로 내 원문 대조에서 걸린다
+  {
+    kind: 'etc', name: '송정동 이웃 돌봄 신청서와 쪽지', villageCode: 'SJ-01',
+    image: '/images/intake/docs/doc-d-scrawl.webp',
+    transcript: '이웃 돌봄 지원 신청서 신청인 [이름 가림] 대상자 [이름 가림] 신청 사유 3층에 거주하시는 어르신이 최근에 거동이 불편해지셔서 일상생활에 도움이 필요해 보여 신청합니다 요청 내용 안부 확인 외출 및 이동 지원 쪽지 3층 할머니 (덧쓴 글씨) 엘리베이터 없음',
+    results: [
+      { personCode: 'SJ-01-915', grade: 'assist', tags: [], quote: '지팡이 짚고 이동', confidence: 'mid', box: [58.5, 43.5, 17, 6] }
+    ]
+  },
   {
     kind: 'card', name: '어달동 대피 지원 카드', villageCode: 'MH-02', image: '/images/intake/docs/doc-a.webp',
     transcript: '재난취약자 대피 지원 카드 성명 주소 거동 상태 보호자 연락 비고 [이름 가림] 거동 상태 휠체어 타고 계심 계단 있음 비고 혼자 사심 [이름 가림] 거동 상태 걸을 수 있으나 치매 증상 있음 인솔 필요',

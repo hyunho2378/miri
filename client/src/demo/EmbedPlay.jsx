@@ -1,6 +1,7 @@
 // 케이스 스터디 장 안 자동 재생. 주소에 ?play=장면 이 붙으면 그 장면 순서를 눌러 나가고, 끝나면 처음 화면을 다시 불러와 되풀이한다.
 // 안내 글과 단추 없이 손 모양 표시만 움직인다. 저장소는 index.html에서 이 창 전용 임시 저장소로 바뀐다.
 import { useEffect, useState } from 'react'
+import { colors } from '../tokens.js'
 import { useNavigate } from 'react-router-dom'
 import { EMBED_SCENES } from './embedScenes.js'
 
@@ -92,10 +93,10 @@ export default function EmbedPlay() {
   return (
     <div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 2147483000 }}>
       <svg width="28" height="28" viewBox="0 0 28 28" style={{ position: 'absolute', left: 0, top: 0, transformOrigin: '4px 3px', transform: `translate(${cur.x - 4}px, ${cur.y - 3}px) scale(${big})`, transition: 'transform .65s cubic-bezier(.3,.7,.2,1), opacity .3s', opacity: cur.show ? 1 : 0, filter: 'drop-shadow(0 1px 1px rgba(0,0,0,.35))' }}>
-        <path d="M4 3 L4 23 L9.5 18 L13 26 L16.5 24.5 L13 16.8 L20.5 16.8 Z" fill="#111" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M4 3 L4 23 L9.5 18 L13 26 L16.5 24.5 L13 16.8 L20.5 16.8 Z" fill="#000" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
       </svg>
       {cur.tap > 0 && <span key={cur.tap} className="miri-embed-tap" style={{ position: 'absolute', left: cur.x - 26 * big, top: cur.y - 26 * big, width: 52 * big, height: 52 * big }} />}
-      <style>{'.miri-embed-tap{border-radius:50%;border:4px solid var(--color-primary,#2563eb);animation:miriEmbedTap .55s ease-out forwards}@keyframes miriEmbedTap{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}'}</style>
+      <style>{`.miri-embed-tap{border-radius:50%;border:4px solid ${colors.primary.DEFAULT};animation:miriEmbedTap .55s ease-out forwards}@keyframes miriEmbedTap{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}`}</style>
     </div>
   )
 }

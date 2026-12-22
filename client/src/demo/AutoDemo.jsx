@@ -1,6 +1,7 @@
 // 발표용 자동 시연. /demo로 들어오면 저장된 상태를 비우고 첫 화면을 연 뒤, 스페이스를 누르면 정해 둔 순서대로 화면을 눌러 나간다.
 // 발표자는 옆에서 설명만 한다. 스페이스: 시작과 일시정지, 오른쪽 화살표: 다음 동작, 숫자 1~8: 그 장면으로 이동, Esc: 끝내기. 다 끝나면 손을 떼고 평소처럼 직접 조작한다.
 import { useEffect, useRef, useState } from 'react'
+import { colors } from '../tokens.js'
 import { useNavigate } from 'react-router-dom'
 import { DEMO_SCENES } from './demoSteps.js'
 
@@ -164,17 +165,17 @@ export default function AutoDemo() {
   const total = DEMO_SCENES.length
   return (
     <div aria-hidden="true" style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 2147483000 }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, height: 3, width: `${((scene + (mode === 'wait' ? 0 : 1)) / total) * 100}%`, background: 'var(--color-primary, #2563eb)', transition: 'width .4s' }} />
+      <div style={{ position: 'absolute', left: 0, top: 0, height: 3, width: `${((scene + (mode === 'wait' ? 0 : 1)) / total) * 100}%`, background: colors.primary.DEFAULT, transition: 'width .4s' }} />
       <svg width="28" height="28" viewBox="0 0 28 28" style={{ position: 'absolute', left: 0, top: 0, transform: `translate(${cur.x - 4}px, ${cur.y - 3}px)`, transition: 'transform .65s cubic-bezier(.3,.7,.2,1), opacity .3s', opacity: cur.show ? 1 : 0, filter: 'drop-shadow(0 1px 1px rgba(0,0,0,.35))' }}>
-        <path d="M4 3 L4 23 L9.5 18 L13 26 L16.5 24.5 L13 16.8 L20.5 16.8 Z" fill="#111" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M4 3 L4 23 L9.5 18 L13 26 L16.5 24.5 L13 16.8 L20.5 16.8 Z" fill="#000" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
       </svg>
       {cur.tap > 0 && <span key={cur.tap} className="miri-demo-tap" style={{ position: 'absolute', left: cur.x - 22, top: cur.y - 22 }} />}
       {(mode === 'wait' || mode === 'pause') && (
-        <span style={{ position: 'absolute', right: 16, bottom: 16, padding: '6px 10px', borderRadius: 8, background: 'rgba(17,17,17,.72)', color: '#fff', fontSize: 13 }}>
+        <span style={{ position: 'absolute', right: 16, bottom: 16, padding: '6px 10px', borderRadius: 8, background: 'rgba(0,0,0,.72)', color: '#fff', fontSize: 13 }}>
           {mode === 'wait' ? '스페이스로 시작' : '일시정지'}
         </span>
       )}
-      <style>{'.miri-demo-tap{width:44px;height:44px;border-radius:50%;border:3px solid var(--color-primary,#2563eb);animation:miriTap .55s ease-out forwards}@keyframes miriTap{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}'}</style>
+      <style>{`.miri-demo-tap{width:44px;height:44px;border-radius:50%;border:3px solid ${colors.primary.DEFAULT};animation:miriTap .55s ease-out forwards}@keyframes miriTap{from{transform:scale(.4);opacity:1}to{transform:scale(1.4);opacity:0}}`}</style>
     </div>
   )
 }
