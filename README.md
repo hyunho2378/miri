@@ -52,11 +52,11 @@
 ```mermaid
 flowchart TD
   A[담당자 화면] --> C[브라우저 계산 모듈]
-  B[도우미 화면] --> D[Vercel 서버 함수]
+  B[도우미 화면] --> D[네이버 클라우드 서버 함수]
   A --> D
   C --> E[공개 데이터 정적 파일]
   D --> F[네이버 클라우드 AI]
-  D --> G[Upstash Redis]
+  D --> G[Redis 발령 저장소]
 ```
 
 ## 개발 환경
@@ -65,7 +65,8 @@ flowchart TD
 | --- | --- |
 | 화면 | React와 Vite |
 | 지도 | three.js와 MapLibre |
-| 서버 | Vercel 서버 함수 |
+| 서버 | 네이버 클라우드 서버 |
+| 화면 배포 | Vercel |
 | AI | CLOVA OCR과 HyperCLOVA X |
 | 음성 | CLOVA Speech Recognition |
 | 한글 문서 | kordoc |
