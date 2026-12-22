@@ -56,7 +56,7 @@ export const useMiriStore = create((set, get) => ({
       return { grade: p.grade, tags: p.uncertain ? [...tags, 'gradeUncertain'] : tags, aiGrade: r.aiGrade || r.grade }
     }
     const persons = doc.results.map((r, i) => ({
-      // 등급 미확정은 낮은 쪽(부축) 대신 휠체어로 잡고 확인 필요 태그(회신 R36, lib/intake.planningGrade)
+      // 등급 미확정은 낮은 쪽(부축) 대신 휠체어로 잡고 확인 필요 태그
       code: r.personCode, villageCode: doc.villageCode, ...planOf(r), gradeSource: 'ai', review: 'pending', docId: doc.id, docPos: i + 1, updatedAt: s.today
     }))
     return { intakeDocs: [doc, ...s.intakeDocs], persons: [...s.persons, ...persons] }

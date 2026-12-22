@@ -1,4 +1,4 @@
-// 도우미 모바일 화면 흐름 규칙(docs/MOBILE_UI.md 4-2 H0~H9). 화면 부품과 떼어 시험할 수 있게 순수 함수로 둔다.
+// 도우미 모바일 화면 흐름 규칙. 화면 부품과 떼어 시험할 수 있게 순수 함수로 둔다.
 export const NEXT_STEP = {
   wait: { step: 'depart', label: '출발' },
   depart: { step: 'arrive', label: '도착' },

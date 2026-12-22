@@ -1,4 +1,4 @@
-// 회신 R34 반영 B: 도우미 서명 링크, 발령 서버 저장과 복원, 보고 재전송 대기열, 소방 지원 요청
+// 서버 기능: 도우미 서명 링크, 발령 서버 저장과 복원, 보고 재전송 대기열, 소방 지원 요청
 import assert from 'node:assert/strict'
 process.env.MIRI_SESSION_SECRET = 'test-secret-0123456789abcdef'
 process.env.MIRI_DEMO_CODE = 'demo-code'

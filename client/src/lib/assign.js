@@ -174,7 +174,7 @@ export function scorePlan(plan) {
   }
 }
 
-// 목적함수(회신 R45): 기본은 등급 가중 미이송 최소(침상, 휠체어를 먼저). 비교용 'count' 는 옮기는 인원 최대(미이송 인원 최소)를 먼저 본다.
+// 목적함수: 기본은 등급 가중 미이송 최소(침상, 휠체어를 먼저). 비교용 'count' 는 옮기는 인원 최대(미이송 인원 최소)를 먼저 본다.
 // 차량 정원과 회차, 도우미 수락과 자격, 대피소 자리, 마을 기한은 목적이 아니라 지켜야 할 제약으로 simulate 안에서만 다룬다
 const betterWeighted = (a, b) => {
   if (a.weightedUnserved !== b.weightedUnserved) return a.weightedUnserved < b.weightedUnserved
@@ -206,7 +206,7 @@ export function runBaseline(ctx) {
   return { ...plan, rule: 'seq', metrics: scorePlan(plan) }
 }
 
-// 탐색 횟수와 난수 씨앗이 같으면 기기 속도와 상관없이 같은 결과(회신 R34: 화면마다 추천 배정 효과가 다르던 원인이 시간 제한이었음).
+// 탐색 횟수와 난수 씨앗이 같으면 기기 속도와 상관없이 같은 결과.
 // budgetMs 는 안전장치로만 남기고 기본값은 제한 없음
 export const OPT_ITERATIONS = 300
 export function runOptimize(ctx, { iterations = OPT_ITERATIONS, seed = 20261214, budgetMs = Infinity, objective = 'weighted' } = {}) {
@@ -333,7 +333,7 @@ export function helperQualifies(h, grades) {
   return crewEligible(h) && Array.isArray(h.grades) && grades.every((g) => h.grades.includes(g))
 }
 
-// 동승 후보(회신 R12): 활동 중이고, 동의를 철회하지 않았고, 역할을 정했다면 '차량 동행'을 고른 사람만. 역할 칸이 없는 옛 자료는 그대로 후보
+// 동승 후보: 활동 중이고, 동의를 철회하지 않았고, 역할을 정했다면 '차량 동행'을 고른 사람만. 역할 칸이 없는 옛 자료는 그대로 후보
 export function crewEligible(h) {
   if (!h || h.active === false || h.consent === false) return false
   return !Array.isArray(h.roles) || h.roles.length === 0 || h.roles.includes('ride')

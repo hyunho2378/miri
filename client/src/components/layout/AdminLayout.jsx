@@ -44,7 +44,7 @@ export default function AdminLayout() {
 
   return (
     <div className="flex h-dvh overflow-hidden bg-mute" style={{ '--admin-gutter': `${gutter}px` }}>
-      {/* KWCAG 반복 영역 건너뛰기(회신 R14 지침 자체 점검) */}
+      {/* KWCAG 반복 영역 건너뛰기 */}
       <a href="#main" onClick={(e) => { e.preventDefault(); mainRef.current?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-md focus:bg-text-pri focus:px-4 focus:py-2 focus:font-bold focus:text-text-inverse">본문 바로가기</a>
       {isDesktop && (
         <aside className="shrink-0" style={{ width: panelOpen ? NAV_WIDTH : NAV_WIDTH_COLLAPSED }}>

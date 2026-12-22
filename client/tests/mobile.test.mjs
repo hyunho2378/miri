@@ -1,4 +1,4 @@
-// 모바일 플랫폼 결정 규칙(docs/MOBILE_UI.md 5장): 주소 값 → 저장값 → User-Agent → 기본 iOS
+// 모바일 플랫폼 결정 규칙: 주소 값 → 저장값 → User-Agent → 기본 iOS
 import assert from 'node:assert/strict'
 import { resolvePlatform, normalizePlatform, bodyClassFor } from '../src/mobile/platform.js'
 

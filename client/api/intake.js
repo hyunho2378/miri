@@ -102,7 +102,7 @@ export function itemsOf(out) {
   }))
 }
 
-// 모델 응답 형식 오류는 한 번만 다시 묻고, 그래도 틀리면 422 확인 요청(회신 R36 홀드아웃 HO-04)
+// 모델 응답 형식 오류는 한 번만 다시 묻고, 그래도 틀리면 422 확인 요청
 export async function askItems(system, user, ask = hcxJson) {
   for (let k = 0; k < 2; k++) {
     try { return itemsOf(await ask(system, user)) } catch (e) {
@@ -131,7 +131,7 @@ export function judgeRubric(it, segText, personHint, box, free = false) {
 
 export const useRubric = (body) => body?.rubric === true || process.env.INTAKE_RUBRIC === '1'
 
-// 자유 서술 문서에서 모델이 빠뜨린 대상자를 확인 필요로 채운다(회신 R36). 근거: 번호 매긴 줄 수, P 번호 빈자리
+// 자유 서술 문서에서 모델이 빠뜨린 대상자를 확인 필요로 채운다. 근거: 번호 매긴 줄 수, P 번호 빈자리
 export function fillMissing(persons, items, masked) {
   const ids = items.map((x) => /^P(\d+)$/.exec(x.id || '')?.[1]).filter(Boolean).map(Number)
   const numbered = masked.filter((l) => /^\s*\d{1,2}\s*[.)]\s*\S/.test(l) && /가림|거\s*동|걸|휠체|침상|와상|부축|보행/.test(l)).length

@@ -1,4 +1,4 @@
-// _helperToken.js 도우미별 서명 링크(회신 R34: 도우미별 접근 권한).
+// _helperToken.js 도우미별 서명 링크.
 // 토큰 = 발령 ID . 도우미 코드 . 만료(초) . HMAC-SHA256(서버 비밀값 MIRI_SESSION_SECRET).
 // 서버 비밀값 없이는 만들 수 없고, 한 토큰으로는 그 도우미에게 배정된 회차만 조회하고 응답한다.
 import { createHmac, timingSafeEqual } from 'node:crypto'

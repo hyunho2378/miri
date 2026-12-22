@@ -1,4 +1,4 @@
-// node tests/fixesA.test.mjs 회신 R34(외부 개발자 사용 의견) 화면 간 숫자 통일과 지도 라벨 겹침 회귀 시험
+// node tests/fixesA.test.mjs  화면 간 숫자 통일과 지도 라벨 겹침 회귀 시험
 import assert from 'node:assert/strict'
 import { runOptimize, planDispatch } from '../src/lib/assign.js'
 import { calcTiming, calcVehicles, computeShortage, optimizedUnserved, scenarioArrivals, scopeInput } from '../src/lib/shortageCalc.js'

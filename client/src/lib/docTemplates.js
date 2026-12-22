@@ -15,7 +15,7 @@ const P = (text) => `<p>${text}</p>`
 const NOTE = (text) => `<p class="gm-note">${text}</p>`
 const T = (head, rows) => `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 const join = (...xs) => xs.join('')
-// 소방 기관 제공 고지 다섯 가지(개인정보 보호법 제17조 제2항). 근거는 docs/LEGAL_REVIEW.md와 PrivacyPage의 제3자 제공 항목
+// 소방 기관 제공 고지 다섯 가지(개인정보 보호법 제17조 제2항). 근거는 PrivacyPage의 제3자 제공 항목
 const FIRE_CONSENT_NOTICE = [
   ['제공받는 자', '소방 기관(긴급구조기관)'],
   ['이용 목적', '기한 안에 옮기지 못한 구조 대상을 알려 구조를 요청하기 위함'],
@@ -424,7 +424,7 @@ export const DOC_TEMPLATES = [
         ['상태 악화', '의식, 호흡, 안색 변화', '이동 중단, 119 신고', '발생 시각, 관찰, 조치'],
         ['낙상', '통증, 일어서지 못함', '움직이지 않게 함, 119 신고', '발생 시각, 부위, 조치']
       ]),
-      NOTE('간호학 자문의 대응 흐름과 상황별 안내 반영. 안내 순서는 유지영 교수 자문(R39) 의견 반영. 교육 운영은 자원봉사센터와 협의')
+      NOTE('간호학 자문의 대응 흐름과 상황별 안내 반영. 교육 운영은 자원봉사센터와 협의')
     )
   },
   {

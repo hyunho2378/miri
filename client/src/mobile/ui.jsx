@@ -1,4 +1,4 @@
-// 미리 모바일 공용 부품. 같은 API, 플랫폼별 모양(docs/MOBILE_UI.md 5장 부품 대응).
+// 미리 모바일 공용 부품. 같은 API, 플랫폼별 모양.
 // 모양 차이는 mobile.css 의 .mob-root.platform-ios / .platform-android 토큰이 맡고,
 // 구조 차이(앱 바 큰 제목, 대화상자 버튼 배치, 토스트 위치, 물결)는 여기서 나눈다.
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
@@ -518,7 +518,7 @@ export const FilledTextarea = ({className='', ...props}) => <textarea {...props}
 
 
 
-// ===== 벤치마크 공통 규칙 부품(공모전/모바일UI/벤치마크_20261022.md, 부품표_20261022.md) =====
+// ===== 벤치마크 공통 규칙 부품(사용성 진단 반영) =====
 // 화면 아래 주 동작. 주 버튼은 한 순간에 하나(채움, 전체 폭), 보조 동작은 그 아래 글자 버튼(약하게).
 // iOS: Toolbar - Bottom - iPhone 4:55732 + Button Large 50(5473:21667), Android: Bottom app bar 51159:5105 + Button 57994:2227
 export function BottomAction({ primary, secondary }) {

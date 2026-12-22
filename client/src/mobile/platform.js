@@ -1,4 +1,4 @@
-// 모바일 플랫폼 결정. docs/MOBILE_UI.md 5장 순서를 따른다.
+// 모바일 플랫폼 결정. 정해진 순서를 따른다.
 // 1) 주소 값 ?platform=ios|android  2) sessionStorage 저장값(수동 전환 포함)  3) User-Agent 의 Android 감지  4) 기본 iOS
 // 순수 함수라 node 시험에서 그대로 부른다.
 export const PLATFORMS = ['ios', 'android']

@@ -1,4 +1,4 @@
-// reportQueue.js 도우미 보고 전송 대기열(회신 R34: 통신이 끊겨도 보고를 잃지 않게).
+// reportQueue.js 도우미 보고 전송 대기열.
 // 보고마다 고유 key 를 붙여 휴대폰 저장소(localStorage)에 넣고, 보내기에 성공한 것만 지운다.
 // 서버는 같은 key 를 한 번만 저장하므로 다시 보내도 중복으로 쌓이지 않는다.
 const PREFIX = 'miri.reportQueue.'

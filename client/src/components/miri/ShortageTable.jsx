@@ -13,7 +13,7 @@ const STEPS = ['bg-mute text-text-meta', 'bg-chart-heatDanger-1 text-text-pri', 
 export default function ShortageTable({ title = '마을별 부족분', basis, headingLevel = 2, villages, dongs, byVillage, arrivals, t0, initialView = 'table', pageSize = 20, className, tone, compact = false }) {
   const [view, setView] = useState(initialView)
   const dongName = (c) => dongs.find((d) => d.code === c)?.name || c
-  // 회신 R27(최충익): 산불 위험(도달 시각)과 대피 취약성(침상과 휠체어 인원)을 따로 본다
+  // 산불 위험(도달 시각)과 대피 취약성(침상과 휠체어 인원)을 따로 본다
   const hours = (code) => (arrivals && t0 != null && arrivals[code] != null ? (arrivals[code] - t0) / 3600000 : null)
   const rows = useMemo(() => villages.map((v) => ({ ...v, ...byVillage[v.code], arrivalH: hours(v.code), vulnerable: (byVillage[v.code]?.targets?.bed || 0) + (byVillage[v.code]?.targets?.wheelchair || 0) }))
     .sort((a, b) => b.total - a.total || a.code.localeCompare(b.code)), [villages, byVillage, arrivals, t0]) // eslint-disable-line react-hooks/exhaustive-deps

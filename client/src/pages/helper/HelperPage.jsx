@@ -249,7 +249,7 @@ function DemoHelperPage() {
   )
 }
 
-// /h/demo 는 이 브라우저 안 시연, 그 밖의 토큰은 서버 서명 링크(회신 R34)
+// /h/demo 는 이 브라우저 안 시연, 그 밖의 토큰은 서버 서명 링크
 export default function HelperPage() {
   const { token } = useParams()
   const to = typeof window !== 'undefined' ? mobilePathFor(token, { width: window.innerWidth, search: window.location.search }) : null

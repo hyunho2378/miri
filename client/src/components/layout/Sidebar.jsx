@@ -14,7 +14,7 @@ export const NAV_WIDTH_COLLAPSED = 80
 
 export function SideNav({ collapsed = false, onNavigate, showHeader = true }) {
   const role = useAuthStore((s) => s.user?.role)
-  // 메뉴 배지는 서류와 현장 소식을 더한 값. 내역은 말풍선 이름으로 함께 단다(회신 R34)
+  // 메뉴 배지는 서류와 현장 소식을 더한 값. 내역은 말풍선 이름으로 함께 단다
   const pendingDocs = useMiriStore((s) => s.persons.filter((p) => p.review === 'pending').length)
   const pendingNotes = useMiriStore((s) => s.fieldNotes.filter((n) => n.status === 'pending').length)
   const pending = pendingDocs + pendingNotes

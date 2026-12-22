@@ -1,4 +1,4 @@
-// 회신 R30(치매 전문 언론), R34(재난문자 지도 서비스 개발자) 반영 회귀 시험: 돌봄과 의사소통 항목, 대피소 확인 칸, 직선 경로 확인
+// 돌봄 항목 회귀 시험: 돌봄과 의사소통 항목, 대피소 확인 칸, 직선 경로 확인
 import assert from 'node:assert/strict'
 import { personCare, routeCrossesHazard, shelterAccess, tripChecks, UNKNOWN } from '../src/lib/tripChecks.js'
 import { buildSeed } from '../src/mock/seed.js'

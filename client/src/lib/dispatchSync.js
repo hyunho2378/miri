@@ -1,4 +1,4 @@
-// dispatchSync.js 발령 상태 서버 저장, 복원, 도우미 보고 주기 조회(회신 R34).
+// dispatchSync.js 발령 상태 서버 저장, 복원, 도우미 보고 주기 조회.
 // 서버(api/dispatch)는 시연 세션이 있을 때만 쓴다. 세션이나 저장소가 없으면 이 브라우저 안에서만 진행하고 사유를 상태로 남긴다.
 import { locationsForHelpers } from './locationDisclosure.js'
 import { helperBrief } from './dispatchSim.js'

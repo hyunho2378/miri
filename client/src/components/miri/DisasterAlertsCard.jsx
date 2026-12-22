@@ -1,6 +1,6 @@
 // 현황판 재난문자 카드. 행정안전부 긴급재난문자(재난안전데이터공유플랫폼 dataSn 228)에서 수신지역에 동해시가 들어간 문자만 보인다.
 // 단계는 공식 송출 단계(위급, 긴급, 안전안내)를 그대로 쓰고 AI 로 위험도를 판단하지 않는다
-// (회신: 재난문자 지도 서비스 개발자, AI 위험도 모델의 과경보 사례). 승인 전에는 승인 대기와 신청일을 보인다.
+// 승인 전에는 승인 대기와 신청일을 보인다.
 import { MessageSquareWarning } from 'lucide-react'
 import clsx from 'clsx'
 import Card from '../ui/Card.jsx'

@@ -1017,7 +1017,7 @@ export default class Region3D {
       if (v.z > 1) continue
       taken.push({ x: ((v.x + 1) / 2) * W - 30, y: ((1 - v.y) / 2) * H - 8, w: 60, h: 16 })
     }
-    // 마을 인원 라벨 겹침 회피(회신 R34, 3D). 선택한 마을, 인원 많은 순으로 놓고 겹치면 숨김. 선택한 마을은 항상 표시
+    // 마을 인원 라벨 겹침 회피. 선택한 마을, 인원 많은 순으로 놓고 겹치면 숨김. 선택한 마을은 항상 표시
     const pills = []
     for (const s of (this.pillars || new Map()).values()) {
       if (!s.baseVisible) { s.label.visible = false; continue }

@@ -1,4 +1,4 @@
-// 회신 R36: 등급 미확정은 낮은 쪽이 아니라 휠체어와 확인 필요로
+// 등급 미확정은 낮은 쪽이 아니라 휠체어와 확인 필요로
 import assert from 'node:assert/strict'
 import { verifyResult, planningGrade } from '../src/lib/intake.js'
 let n = 0

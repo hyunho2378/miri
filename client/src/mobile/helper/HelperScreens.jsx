@@ -1,4 +1,4 @@
-// 도우미 휴대폰 화면(docs/MOBILE_UI.md 4-2). 재구성 2a(공모전/모바일UI/퍼소나_사용성진단_20261022.md 도우미 절, 벤치마크_20261022.md 공통 규칙 8개).
+// 도우미 휴대폰 화면. 재구성 2a(사용성 진단 반영).
 // 화면 하나에 할 일 하나, 주 버튼 하나(아래 전체 폭), 문단 없이 큰 값 하나와 한 줄 몇 개. 긴 설명은 한 줄 행 뒤 시트(InfoSheet),
 // 응급 대응은 늘 같은 자리의 작은 빨간 버튼(EmergencyButton) 뒤 시트. 부품은 부품표(kitParts.js)의 키트 부품만 쓴다.
 import { EXP_NOTICE, expSource, useExpScreen } from '../../lib/expTrack.js'
@@ -19,7 +19,7 @@ import { CONSENT_KEY, DECLINE_REASONS_M, FAIL_REASONS_M, NEXT_STEP, PREDEPARTURE
 import { startDemoDispatch, useDemoModel, useRemoteModel } from './useHelperModel.js'
 import './helper.css'
 
-// 수락 안내 한 문장(멘토링 녹취의 수락 필요, 한림봉사센터 회신 R12 196행의 불이익 없음, 버튼 말은 수락과 불가)
+// 수락 안내 한 문장(멘토링 녹취의 수락 필요, 불가 선택 시 불이익 없음, 버튼 말은 수락과 불가)
 const ACK_NOTE = '수락 시 배정 확정, 불가 선택 시 불이익 없음, 다른 도우미에게 전환'
 const ROLES_KEY = 'miri.m.roles.'
 const PREDEP_KEY = 'miri.m.predep.'

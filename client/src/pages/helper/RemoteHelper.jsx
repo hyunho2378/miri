@@ -1,4 +1,4 @@
-// 도우미 서명 링크 화면(회신 R34: 도우미별 접근 권한, 저장과 재전송).
+// 도우미 서명 링크 화면.
 // 본인 배정만 서버에서 받고, 수락과 단계 보고는 휴대폰 대기열에 먼저 넣은 뒤 보낸다. 끊기면 '전송 대기 n건'으로 남겼다가 다시 보낸다.
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CircleCheck, CircleX, CloudOff, Truck } from 'lucide-react'

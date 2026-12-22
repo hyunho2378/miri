@@ -1,6 +1,6 @@
 // regions/index.js 지역 설정 등록부. 앱은 지역마다 달라지는 값을 여기서 고른 REGION 하나만 읽는다.
 // 지역 고르기 순서: 주소 인자 ?region=<id>(탭 단위로 기억) > 저장된 탭 값 > 환경 변수(VITE_REGION, 서버와 시험은 MIRI_REGION) > 동해시.
-// 새 시군은 이 폴더에 <id>.js 하나를 만들고 아래 REGIONS 에 한 줄 더한다. 절차는 docs/REGION_GUIDE.md.
+// 새 시군은 이 폴더에 <id>.js 하나를 만들고 아래 REGIONS 에 한 줄 더한다.
 import donghae from './donghae.js'
 import samcheok from './samcheok.js'
 

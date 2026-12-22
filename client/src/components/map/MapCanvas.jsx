@@ -110,7 +110,7 @@ export default function MapCanvas({
   const [tip, setTip] = useState(null)
   propsRef.current = { theme, mode, layers, villages, vehicles, shelters, routes, ltc, agingStops, fire, selected, onSelect, padding, scopeBounds }
 
-  // 2D 인원 라벨 겹침 회피(회신 R34). 3D 는 막대 윗면에 붙으므로 모두 보인다
+  // 2D 인원 라벨 겹침 회피. 3D 는 막대 윗면에 붙으므로 모두 보인다
   const layoutRef = useRef(() => {})
   layoutRef.current = () => {
     const map = mapRef.current

@@ -57,7 +57,7 @@ export function careOf(tags, grade, k, ltcGrade) {
   if (tags.includes('hearing')) comm.push('청각')
   if (tags.includes('dementia')) comm.push('인지')
   if (k % 11 === 0) comm.push('언어')
-  // 회신 R37: 돌봄 있음 분기 안에서 유형만 구분. 난수와 연락 여부, 배정 수치는 유지한다
+  // 돌봄 있음 분기 안에서 유형만 구분. 난수와 연락 여부, 배정 수치는 유지한다
   const caregiverType = tags.includes('guardian') ? '가족' : k % 3 === 0 ? (ltcGrade ? '요양보호사' : '확인 필요') : k % 3 === 1 ? '이웃' : '없음'
   const caregiverReachable = caregiverType === '없음' ? null : k % 7 === 0 ? false : true
   const aids = []
@@ -105,7 +105,7 @@ export function buildSeed() {
       if (r() < 0.1) tags.push('hearing')
       if (r() < 0.2) tags.push('medication')
       if (r() < 0.12) tags.push('pet')
-      // 회신 R17(한국척수장애인협회): 전동과 수동 휠체어 구분, 욕창 확인 필요. 난수 순서를 바꾸지 않도록 k로 정함
+      // 전동과 수동 휠체어 구분, 욕창 확인 필요. 난수 순서를 바꾸지 않도록 k로 정함
       if (grade === 'wheelchair') tags.push(k % 3 === 0 ? 'wheelPower' : 'wheelManual')
       if (grade === 'bed' && k % 2 === 0) tags.push('pressureSore')
       const code = `${v.code}-${String(k).padStart(3, '0')}`
@@ -114,7 +114,7 @@ export function buildSeed() {
         gradeSource: r() < 0.6 ? 'ai' : 'manual', review: 'confirmed',
         docId: `DOC-${String(docSeq).padStart(4, '0')}`, docPos: k,
         updatedAt: TODAY - intIn(r, 3, 60) * DAY,
-        // 회신 R28(최정원): 당사자와 계획 확인 상태와 마지막 확인 날짜, 이동 경로 항목. 모두 가상 값
+        // 당사자와 계획 확인 상태와 마지막 확인 날짜, 이동 경로 항목. 모두 가상 값
         // 시연 명부 마지막 확인: 대부분 최근 두 달 안, 12명 중 1명은 기록 없음, 12명 중 1명은 90일 넘음(8회차 교차 점검). 기준일은 오늘(시드 TODAY 이후면 오늘)로 굴려 시연 시점과 무관하게 같은 분포. 난수를 쓰지 않아 다른 시드 값은 그대로
         // 위치 정보 별도 동의(개인정보 보호법 제17조 제1항 제1호, 26회차): 가상 값. 대부분 동의, 8명 중 1명 미동의. 난수를 쓰지 않아 다른 시드 값은 그대로
         locConsent: k % 8 !== 0,
@@ -125,7 +125,7 @@ export function buildSeed() {
           vehicle: k % 2 === 0 ? '대문 앞까지 차량 진입 가능' : '골목 입구에서 하차, 30미터 도보',
           comm: tags.includes('hearing') ? '글로 써서 설명' : tags.includes('dementia') ? '보호자가 먼저 설명' : '말로 설명'
         },
-        // 치매 전문 언론 자문 회신: 평소 돌봄 담당자, 의사소통 특성, 보조기구. 모두 가상 값이고 이름은 두지 않음
+        // 돌봄 정보: 평소 돌봄 담당자, 의사소통 특성, 보조기구. 모두 가상 값이고 이름은 두지 않음
         // 난수 순서를 바꾸지 않도록 태그와 k로 정함
         care: careOf(tags, grade, k, ltcGrade),
         ...(boardingNoteOf(grade, k) ? { boardingNote: boardingNoteOf(grade, k) } : {})
@@ -140,7 +140,7 @@ export function buildSeed() {
     docSeq += 1
   }
 
-  // 회신 R24(김현규): 주야간보호 이용자는 낮에는 집이 아니라 센터에 있다. 이용자 수는 공단 통계(LTC.dayCareUsers 계)를 쓰고,
+  // 주야간보호 이용자는 낮에는 집이 아니라 센터에 있다. 이용자 수는 공단 통계(LTC.dayCareUsers 계)를 쓰고,
   // 누가 이용자인지는 가상이라 코드의 고정 해시 순서로 고른다(난수 순서를 바꾸지 않음)
   const dayCareN = LTC.dayCareUsers?.['계'] || 0
   const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i += 1) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
@@ -205,12 +205,12 @@ export function buildSeed() {
     const extra = VILLAGES[(i * 7 + 3) % VILLAGES.length].code
     const list = r() < 0.3 && !vs.includes(extra) ? [...vs, extra] : vs
     const grades = i % 4 === 0 ? ['wheelchair', 'assist', 'walk'] : i % 3 === 0 ? ['assist', 'walk'] : ['wheelchair', 'assist', 'walk']
-    // 회신 R12, R06, R24: 사전 동의한 사람만 배정 후보. 역할(차량 동행 등), 기본소생술 교육, 봉사 상해보험은 가상 값
+    // 사전 동의한 사람만 배정 후보. 역할(차량 동행 등), 기본소생술 교육, 봉사 상해보험은 가상 값
     helpers.push({
       code: `H-${String(i + 1).padStart(3, '0')}`, villages: list, grades, channel: 'sms', active: true,
       consent: true, consentAt: TODAY - (30 + (i % 60)) * DAY,
       roles: i % 5 === 0 ? ['ride', 'contact'] : ['ride', 'walk'], bls: i % 3 !== 1, insured: i % 7 !== 3,
-      // 회신 R43: 시 지정 1대1 매칭 소속(가상 값, 난수 순서에 영향 없게 번호로 정함)
+      // 시 지정 1대1 매칭 소속(가상 값, 난수 순서에 영향 없게 번호로 정함)
       affiliation: ['leader', 'disasterCorps', 'civic', 'leader', 'volunteer'][i % 5]
     })
   })

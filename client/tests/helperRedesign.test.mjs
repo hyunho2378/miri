@@ -1,4 +1,4 @@
-// 도우미 화면 재구성 2a(공모전/모바일UI/벤치마크_20261022.md 공통 규칙, 퍼소나_사용성진단_20261022.md 도우미 절)
+// 도우미 화면 재구성 2a(사용성 진단 반영)
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'

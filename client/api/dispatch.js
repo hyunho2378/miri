@@ -1,5 +1,5 @@
 import { cleanPreference } from '../src/lib/helperConsent.js'
-// api/dispatch.js 발령 상태 서버 저장과 도우미 보고(회신 R34: 데이터 저장과 재전송, 도우미별 접근 권한).
+// api/dispatch.js 발령 상태 서버 저장과 도우미 보고.
 // 담당자(시연 세션 필요)
 //   POST ?action=save    { state, briefs }  발령 상태 저장, 도우미별 서명 링크 발급
 //   GET  ?action=state   저장한 발령 상태와 도우미 보고 목록, 도우미 동의 상태(prefs, 발령과 별도 수명)
@@ -58,7 +58,7 @@ export function parsePrefs(hash) {
   return out
 }
 
-// 인계 기록(회신 R06): 상태 변화 발생 시각, 관찰 내용, 수행한 조치. 소방과 의료진 인계용으로 글자 수를 제한해 받는다
+// 인계 기록: 상태 변화 발생 시각, 관찰 내용, 수행한 조치. 소방과 의료진 인계용으로 글자 수를 제한해 받는다
 export function cleanCare(care) {
   if (!care || typeof care !== 'object') return null
   const t = typeof care.symptomAt === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(care.symptomAt) ? care.symptomAt : undefined

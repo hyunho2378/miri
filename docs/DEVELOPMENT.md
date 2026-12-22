@@ -1,6 +1,6 @@
 # 미리 개발 안내
 
-[README](../README.md)에서 옮긴 개발자용 안내입니다. 품질 관리, 기술 스택, 실행과 환경 변수, 배포, 개방 API, 저장소 구조, 자료 생성 스크립트, 인수인계, 참고 산출물과 라이선스를 담습니다. 서비스 설명은 [OVERVIEW.md](OVERVIEW.md)에 있습니다.
+[README](../README.md)를 보충하는 개발자용 안내입니다. 품질 관리, 기술 스택, 실행과 환경 변수, 배포, 개방 API, 저장소 구조, 자료 생성 스크립트, 참고 산출물과 라이선스를 담습니다.
 
 ## 목차
 
@@ -15,7 +15,7 @@
 
 | 항목 | 내용 |
 | --- | --- |
-| 자동 시험 | `npm test` 하나로 `client/tests` 전체 266개를 돌립니다(계산 규칙, 회귀, 서버 권한, 체험 기록, 디자인 토큰, 화면 크기 규격). 푸시할 때마다 GitHub Actions(`.github/workflows/test.yml`)가 같은 시험을 돌립니다. |
+| 자동 시험 | `npm test` 하나로 `client/tests` 전체를 돌립니다(계산 규칙, 회귀, 서버 권한, 체험 기록, 디자인 토큰, 화면 크기 규격). 푸시할 때마다 GitHub Actions(`.github/workflows/test.yml`)가 같은 시험을 돌립니다. |
 | 계산 기준 | 평일 낮 발령 기준선 216명(평시 계산과 차량 조건 통일) |
 | 한글 파일 | 저장 전 구조 검사(validateHwpx, kordoc 조판) |
 | 배포 | main 푸시 시 Vercel 자동 배포, GitHub 커밋 상태 확인 |
@@ -49,8 +49,8 @@ git clone https://github.com/hyunho2378/miri.git
 cd miri/client
 npm install
 npm run dev        # http://localhost:5173
-npm test           # 자동 시험 266개
-node --test        # 같은 266개
+npm test           # 자동 시험
+node --test        # 같은 시험
 npm run build
 ```
 
@@ -106,8 +106,8 @@ client/            서비스
   tests/           계산 규칙과 회귀 시험
 case/              사례 소개 사이트
 tools/             바탕 지도와 건물 생성 스크립트
-docs/              기획, 설계, 보고서, 공모전, 사용자 체험 자료
-server/            백엔드 확장 자리(계약 docs/API_CONTRACT.md)
+docs/              개발 안내와 API 계약, 도식
+server/            자체 서버 실행 코드(계약 docs/API_CONTRACT.md)
 ```
 
 ### 자료 생성 스크립트
@@ -120,14 +120,6 @@ server/            백엔드 확장 자리(계약 docs/API_CONTRACT.md)
 | 건물 196,111동 | `tools/bake-buildings/extract.cjs` |
 | 한글 양식 치수(`hwpMetrics.json`) | `client/scripts/bake-hwp-metrics.mjs` |
 | 핵심 법령 11개 1,026조문(`public/law/core.json`) | `client/scripts/bake-law-core.mjs` |
-
-### 인수인계
-
-| 순서 | 문서 |
-| --- | --- |
-| 1 | 문서함 상단 프로젝트 인수인계서(원본 `client/src/lib/handoverDoc.js`) |
-| 2 | 디자인 기준 `docs/DESIGN.md`, 화면 경로 `docs/ROUTES.md`, 주의 사항 `docs/PITFALLS.md` |
-| 3 | 작업 단위별 인수인계서 판 번호 갱신과 변경 이력 기록 |
 
 ---
 

@@ -1,4 +1,4 @@
-// 회신 R30~R35 반영 회귀 시험: 도우미 배정 안내, 배정 문자, 기준 시각 형식
+// 화면 안내 회귀 시험: 도우미 배정 안내, 배정 문자, 기준 시각 형식
 import assert from 'node:assert/strict'
 import { dispatchSms, helperBrief, smsBytes } from '../src/lib/dispatchSim.js'
 

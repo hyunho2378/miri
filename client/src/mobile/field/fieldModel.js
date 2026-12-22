@@ -145,7 +145,7 @@ export function scopeDispatch(d, persons, codes) {
   return { d: { ...d, result, arrivals, fireRequests }, persons: persons.filter((p) => codes.has(p.villageCode)) }
 }
 
-// ===== 재설계 2b(공모전/모바일UI/퍼소나_사용성진단_20261022.md 8-3, 벤치마크_20261022.md) =====
+// ===== 재설계 2b(사용성 진단 반영) =====
 // 평시 홈의 큰 숫자: 담당 범위 미이송 예상. 시 관리자는 시 전체(콘솔 현황판과 같은 computeShortage 결과 그대로),
 // 동 담당자는 결과의 마을별 값(byVillage)을 담당 동 마을만 더한다. 숫자를 새로 계산하지 않는다.
 export function scopedShortage(result, inScope) {

@@ -1,6 +1,6 @@
 // 개인정보 처리방침. 개인정보 보호법 제30조 항목을 공공기관 처리방침의 조문 순서(제1조 처리 목적부터)로 쓴다.
 // 구조는 행정안전부, 동해시의회, 동해시시설관리공단 처리방침(2026. 10. 27. 확인)의 목차와 조 제목을 따른다.
-// 처리 사실은 docs/OVERVIEW.md 개인정보 보호 설계와 docs/LEGAL_REVIEW.md 에 적힌 것만 쓴다. 조문 인용은 2026. 10. 6. 실존 확인한 것만 둔다.
+// 처리 사실은 확인한 것만 쓴다. 조문 인용은 2026. 10. 6. 실존 확인한 것만 둔다.
 import { useState } from 'react'
 import clsx from 'clsx'
 import usePageTitle from '../../hooks/usePageTitle.js'

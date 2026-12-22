@@ -105,7 +105,7 @@ export function useDemoModel() {
   }, [d, data, vnow])
 }
 
-// 실제 링크: 본인 배정만 서버에서 받고, 보고는 대기열에 먼저 넣은 뒤 보낸다(회신 R34)
+// 실제 링크: 본인 배정만 서버에서 받고, 보고는 대기열에 먼저 넣은 뒤 보낸다
 export function useRemoteModel(token) {
   const scope = useMemo(() => String(token || '').split('.').slice(0, 2).join('.'), [token])
   const [res, setRes] = useState(null)

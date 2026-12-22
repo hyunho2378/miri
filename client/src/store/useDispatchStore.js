@@ -82,7 +82,7 @@ export const useDispatchStore = create((set, get) => ({
     })
     // 처음 추천 지표는 따로 보관하고, 재배정 뒤에는 현재 계획 지표를 다시 계산한다
     result.initialMetrics = { ...result.metrics }
-    // 계산 기준(회신 R34): 발령 운영 값은 발령 개시 뒤 흐른 시간만큼 남은 시간이 줄어 평시 값과 다르다. 화면에 기준을 함께 보인다
+    // 계산 기준: 발령 운영 값은 발령 개시 뒤 흐른 시간만큼 남은 시간이 줄어 평시 값과 다르다. 화면에 기준을 함께 보인다
     const at = vnowOf(d)
     result.basis = { at, elapsedMin: Math.max(0, Math.round((at - (d.issuedAt || d.vStart)) / MIN)), targets: persons.length, villages: codes.size }
     set({ result, status: 'assigned', scopeCodes: persons.map((p) => p.code) })
@@ -277,7 +277,7 @@ export const useDispatchStore = create((set, get) => ({
   },
 
 
-  // 서버 저장(회신 R34). 실패하면 이 브라우저 안에서만 진행하고 사유를 남긴다
+  // 서버 저장. 실패하면 이 브라우저 안에서만 진행하고 사유를 남긴다
   syncSave: async (opts = {}) => {
     const d = get()
     if (d.kind !== 'drill' || !['standby', 'assigned', 'sent'].includes(d.status)) return null
@@ -347,7 +347,7 @@ export const useDispatchStore = create((set, get) => ({
       return 0
     }
   },
-  // 차량 부족, 도우미 부족, 대피소 정원 부족 미배정자를 기한까지 기다리지 않고 소방에 지원 요청(회신 R34)
+  // 차량 부족, 도우미 부족, 대피소 정원 부족 미배정자를 기한까지 기다리지 않고 소방에 지원 요청
   requestFireSupport: () => {
     const d = get()
     if (!d.result) return null

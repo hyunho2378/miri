@@ -80,7 +80,7 @@ export default function ShortagePage() {
   const result = useMemo(() => computeShortage(input), [persons, villages, vehicles, helpers, settings, draft, today]) // eslint-disable-line react-hooks/exhaustive-deps
   const extra = useMemo(() => requiredExtraVehicles(input, result), [result]) // eslint-disable-line react-hooks/exhaustive-deps
   const compare = useMemo(() => scenarios.map((sc) => ({ sc, r: computeShortage({ ...input, scenario: sc }) })), [scenarios, persons, villages, vehicles, helpers, settings, today]) // eslint-disable-line react-hooks/exhaustive-deps
-  // 계산 방법과 근거(회신 R17, R24, R27). 지금 조건에서 시간대와 탑승 시간만 바꿔 다시 계산한다
+  // 계산 방법과 근거. 지금 조건에서 시간대와 탑승 시간만 바꿔 다시 계산한다
   const bandCompare = useMemo(() => TIME_BANDS.map((b) => ({ b, r: computeShortage({ ...input, scenario: { ...draft, timeBand: b.value } }) })), [persons, villages, vehicles, helpers, settings, draft, today]) // eslint-disable-line react-hooks/exhaustive-deps
   const boardingNow = settings.boardingMinutes ?? 20
   const boardingCompare = useMemo(() => [...new Set([...BOARDING_STEPS, boardingNow])].sort((a, b) => a - b).map((m) => ({ m, r: computeShortage({ ...input, settings: { ...settings, boardingMinutes: m } }) })), [persons, villages, vehicles, helpers, settings, draft, today]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -92,14 +92,14 @@ export default function ShortagePage() {
     const slow = boardingCompare.find((x) => x.m === Math.round(boardingNow * 1.5))
     return now1 && slow && slow.m !== now1.m ? `태우고 내리는 시간이 ${slow.m}분으로 1.5배가 되면 못 옮기는 사람이 ${now1.r.total}명에서 ${slow.r.total}명으로 늘어납니다.` : ''
   })()
-  // 차량 가용 확실성(회신 R01): 약속된 차량만 쓸 때의 결과를 나란히 본다
+  // 차량 가용 확실성: 약속된 차량만 쓸 때의 결과를 나란히 본다
   const agreedCompare = useMemo(() => {
     const agreed = vehicles.filter((v) => commitmentOf(v) !== 'unconfirmed')
     return { all: result.total, agreed: computeShortage({ ...input, vehicles: agreed }).total, unconfirmed: vehicles.length - agreed.length }
   }, [result, persons, villages, vehicles, helpers, settings, draft, today]) // eslint-disable-line react-hooks/exhaustive-deps
   // 약속된 차량만 쓸 때 필요한 협약 구성(플랫폼 46회차, 1026 복지관 면담)
   const agreedPlan = useMemo(() => agreedOnlyPlan(input), [persons, villages, vehicles, helpers, settings, draft, today]) // eslint-disable-line react-hooks/exhaustive-deps
-  // 병목 확인(회신 R45): 차량 1대와 도우미 1명을 각각 더해 같은 규칙으로 다시 계산
+  // 병목 확인: 차량 1대와 도우미 1명을 각각 더해 같은 규칙으로 다시 계산
   const neck = useMemo(() => bottleneck(input), [persons, villages, vehicles, helpers, settings, draft, today]) // eslint-disable-line react-hooks/exhaustive-deps
   const dirty = JSON.stringify(draft) !== JSON.stringify(base)
 

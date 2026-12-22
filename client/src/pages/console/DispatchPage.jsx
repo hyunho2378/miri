@@ -319,7 +319,7 @@ function AssignedPanel({ meta }) {
   )
 }
 
-// 서버 저장 상태와 도우미별 서명 링크(회신 R34)
+// 서버 저장 상태와 도우미별 서명 링크
 function RemoteStatus() {
   const remote = useDispatchStore((s) => s.remote)
   const result = useDispatchStore((s) => s.result)
@@ -373,7 +373,7 @@ function SentPanel({ now, meta }) {
   const [followAsk, setFollowAsk] = useState(null)
   const authUser = useAuthStore((s) => s.user)
   const pollReports = useDispatchStore((s) => s.pollReports)
-  // 도우미 보고를 일정 간격으로 받아 온다(회신 R34)
+  // 도우미 보고를 일정 간격으로 받아 온다
   useEffect(() => {
     pollReports()
     const t = setInterval(pollReports, 10_000)
@@ -651,7 +651,7 @@ function CloseControl({ status }) {
 
 export default function DispatchPage() {
   const restoreRemote = useDispatchStore((s) => s.restoreRemote)
-  // 새로고침 뒤 서버에 저장한 발령 복원(회신 R34)
+  // 새로고침 뒤 서버에 저장한 발령 복원
   useEffect(() => { restoreRemote() }, [restoreRemote])
   const status = useDispatchStore((s) => s.status)
   const hasResult = useDispatchStore((s) => !!s.result)

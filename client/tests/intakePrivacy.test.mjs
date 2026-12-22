@@ -1,4 +1,4 @@
-// 회신 R36 홀드아웃 후속 4건 행동 시험: 칸 이름 없는 이름 가림, 빠진 대상자 채움, 형식 오류 1회 재요청 뒤 422, 보조 단서 도보 판정 확인 필요
+// 홀드아웃 후속 4건 행동 시험: 칸 이름 없는 이름 가림, 빠진 대상자 채움, 형식 오류 1회 재요청 뒤 422, 보조 단서 도보 판정 확인 필요
 import assert from 'node:assert/strict'
 import { maskLines, residualPII } from '../api/_ncp.js'
 import { askItems, fillMissing } from '../api/intake.js'
