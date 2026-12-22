@@ -38,13 +38,13 @@ test('태울 차종이 없는 등급은 noCompatibleVehicle(필요 차종 없음
   assert.equal(UNSERVED_REASON.noCompatibleVehicle, '필요 차종 없음')
 })
 
-test('기준 시나리오: 경고 목록은 비어 있고 숫자는 그대로(291/267, 평일 낮 216/200)', () => {
+test('기준 시나리오: 경고 목록은 비어 있고 숫자는 그대로(291/267, 평일 낮 218/204)', () => {
   const r = computeShortage(inp())
   assert.equal(r.total, 291); assert.equal(optimizedUnserved(r), 267)
   assert.deepEqual(r.routeMissing, [])
   assert.equal(Object.values(r.noVehicleType).reduce((a, b) => a + b, 0), 0)
   assert.deepEqual(r.unservedReasons, { capacity: 291 })
   const day = computeShortage(inp({ timeBand: 'day' }))
-  assert.equal(day.total, 216); assert.equal(optimizedUnserved(day), 200)
-  assert.equal(r.scopeTargets, 848)
+  assert.equal(day.total, 218); assert.equal(optimizedUnserved(day), 204)
+  assert.equal(r.scopeTargets, 851)
 })

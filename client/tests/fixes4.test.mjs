@@ -9,10 +9,10 @@ const ok = (name, fn) => { fn(); n += 1; console.log('ok', name) }
 const seed = buildSeed()
 const sc = seed.scenarios[0]
 
-ok('발령 기준 칸은 대피 대상 구역 대상자(848명)와 명부 전체(2,013건)를 나눠 센다', () => {
+ok('발령 기준 칸은 대피 대상 구역 대상자(851명)와 명부 전체(2,017건)를 나눠 센다', () => {
   const s = scopeSummary({ persons: seed.persons, villages: seed.villages, scenario: sc, settings: seed.settings })
-  assert.equal(s.targets, 848); assert.equal(s.villages, 12); assert.equal(s.roster, 2013)
-  assert.equal(s.pending, 4); assert.equal(s.rosterPending, 7)
+  assert.equal(s.targets, 851); assert.equal(s.villages, 12); assert.equal(s.roster, 2017)
+  assert.equal(s.pending, 7); assert.equal(s.rosterPending, 11)
 })
 
 ok('현황판과 부족분 화면의 확인 대기 잠정값은 같은 범위(대피 대상 구역)로 센다', () => {

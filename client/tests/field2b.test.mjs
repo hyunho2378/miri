@@ -13,10 +13,10 @@ const r = computeShortage({ persons: s.persons, villages: s.villages, vehicles: 
 const scopeCodes = new Set(Object.keys(r.arrivals || {}))
 const dong = new Set(s.villages.filter((v) => v.dongCode === 'MS').map((v) => v.code))
 
-test('평시 홈 큰 숫자: 시 관리자는 콘솔과 같은 291명, 848명, 추천 배정 267명 유지', () => {
+test('평시 홈 큰 숫자: 시 관리자는 콘솔과 같은 291명, 851명, 추천 배정 267명 유지', () => {
   const city = scopedShortage(r, () => true)
   assert.equal(city.unserved, 291)
-  assert.equal(city.targets, 848)
+  assert.equal(city.targets, 851)
   assert.equal(optimizedUnserved(r), 267)
 })
 
@@ -29,12 +29,12 @@ test('평시 홈 큰 숫자: 동 담당자는 결과의 마을별 값을 담당 
   function city() { return scopedShortage(r, () => true) }
 })
 
-test('확인할 서류: 홈 건수와 목록이 같은 기준(대피 대상 구역 4건, 명부 전체 7건)', () => {
+test('확인할 서류: 홈 건수와 목록이 같은 기준(대피 대상 구역 7건, 명부 전체 11건)', () => {
   const pc = pendingCounts({ persons: s.persons, fieldNotes: s.fieldNotes, scopeVillageCodes: scopeCodes })
   assert.equal(docQueue(s.intakeDocs, s.persons, () => true, scopeCodes).length, pc.docsInScope)
-  assert.equal(pc.docsInScope, 4)
+  assert.equal(pc.docsInScope, 7)
   assert.equal(docQueue(s.intakeDocs, s.persons, () => true, null).length, pc.docsAll)
-  assert.equal(pc.docsAll, 7)
+  assert.equal(pc.docsAll, 11)
   for (const q of docQueue(s.intakeDocs, s.persons, (c) => dong.has(c), scopeCodes)) assert.ok(dong.has(q.person.villageCode))
 })
 

@@ -19,7 +19,7 @@ await ok('S1 평일 낮 발령 기준선이 평시 부족분과 같다(차량 �
   const arrivals = scenarioArrivals(sc, sp.villages, seed.today)
   const p = planDispatch({ persons: sp.persons, villages: sp.villages, vehicles: calcVehicles(seed.vehicles, sc), helpers: seed.helpers, t0: seed.today, arrivals, ...calcTiming(sc, seed.settings) })
   assert.equal(p.baseline.metrics.unserved, sh.total)
-  assert.equal(sh.total, 216)
+  assert.equal(sh.total, 218)
   assert.equal(p.ctx.vehicles.length, 30)
 })
 
@@ -97,7 +97,7 @@ await ok('S5, M1, M6 발령 저장소: 실제 발령 차단, 종료 집계는 �
   assert.equal(D.getState().start({ kind: 'real' }), false)
   D.getState().start({ kind: 'drill', speed: 60 })
   const r = D.getState().runAssign()
-  assert.equal(D.getState().scopeCodes.length, 848)
+  assert.equal(D.getState().scopeCodes.length, 851)
   assert.equal(r.initialMetrics.unserved, r.metrics.unserved)
   D.getState().confirmAndSend()
   const code = r.unassigned[0]?.personCode
@@ -106,8 +106,8 @@ await ok('S5, M1, M6 발령 저장소: 실제 발령 차단, 종료 집계는 �
   D.getState().close()
   const recs = useMiriStore.getState().records || []
   const rec = recs.find((x) => x.id === D.getState().closedRecordId)
-  assert.equal(rec.targets, 848)
-  assert.equal(Object.values(rec.counts).reduce((a, b) => a + b, 0), 848)
+  assert.equal(rec.targets, 851)
+  assert.equal(Object.values(rec.counts).reduce((a, b) => a + b, 0), 851)
 })
 
 console.log(`\n${n}개 시험 통과`)

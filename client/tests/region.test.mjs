@@ -80,14 +80,14 @@ test('지역 전환: 기본은 동해시, 시험 프로세스도 동해시로 �
   assert.equal(REGION.codes.sgg, '51170')
 })
 
-test('지역 전환: 동해시 기준 수치(848명, 산식) 그대로', () => {
+test('지역 전환: 동해시 기준 수치(851명, 산식) 그대로', () => {
   const d = runIn('donghae')
   assert.equal(d.id, 'donghae')
   assert.equal(d.org, '동해시')
   assert.equal(d.dongs.length, 10)
   assert.equal(d.villages.length, 37)
   assert.equal(d.shelters.length, 27)
-  assert.equal(d.scopeTargets, 848)
+  assert.equal(d.scopeTargets, 851)
   assert.equal(d.total, 291)
   assert.deepEqual(d.addresses, ['동해시'])
   assert.equal(d.records, 8)

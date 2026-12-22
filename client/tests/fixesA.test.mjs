@@ -53,7 +53,7 @@ await ok('A1 발령 운영 계산 결과에 기준(개시 시각, 경과 분, �
   const res = useDispatchStore.getState().runAssign()
   assert.ok(res.basis)
   assert.equal(res.basis.villages, 12)
-  assert.equal(res.basis.targets, 848)
+  assert.equal(res.basis.targets, 851)
   assert.ok(res.basis.elapsedMin >= 0 && res.basis.elapsedMin < 5)
 })
 
@@ -70,7 +70,7 @@ await ok('A3 확인 대기 건수는 범위별로 나눠 센다(대피 대상 �
   const r = computeShortage({ ...seed, scenario: sc, t0: seed.today })
   const scopeCodes = new Set(Object.entries(r.byVillage).filter(([, x]) => x.inScope).map(([c]) => c))
   const pc = pendingCounts({ persons: seed.persons, fieldNotes: seedFieldNotes(seed.persons, seed.today), scopeVillageCodes: scopeCodes })
-  assert.deepEqual(pc, { docsAll: 7, docsInScope: 4, notes: 3, total: 10 })
+  assert.deepEqual(pc, { docsAll: 11, docsInScope: 7, notes: 3, total: 14 })
   const provisional = Object.values(r.byVillage).filter((x) => x.inScope).reduce((s, x) => s + x.provisional, 0)
   assert.equal(provisional, pc.docsInScope)
 })

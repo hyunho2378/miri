@@ -21,7 +21,7 @@ test('서식 변수: 차량 현황은 공용 함수, 명부 현황은 건과 확
   const v = computeVars(s, scenario)
   assert.equal(v.vehicleSummaryLong, vehicleSummaryLong(s.vehicles))
   assert.match(v.vehicleSummaryLong, /^등록 42대 중 가용 39대/)
-  assert.equal(v.rosterSummary, '명부 2,013건(확인 2,006명, 확인 대기 7건)')
+  assert.equal(v.rosterSummary, '명부 2,017건(확인 2,006명, 확인 대기 11건)')
 })
 
 test('서식 본문에 등록 대상자 숫자와 옛 차량 문장이 남지 않음', () => {

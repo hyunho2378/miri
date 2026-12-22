@@ -28,7 +28,7 @@ test('이송 진행 카드 분모 줄: 카드 합과 배정 인원을 천 단위
   assert.equal(progressBasisLine({ a: 1000 }, 0), '대상 1,000명, 배정 0명')
 })
 
-test('기준 시나리오 추천 배정에서 배정표 인원과 미배정 인원을 더하면 대상 848명(카드 합과 같은 분모)', async () => {
+test('기준 시나리오 추천 배정에서 배정표 인원과 미배정 인원을 더하면 대상 851명(카드 합과 같은 분모)', async () => {
   const { planDispatch } = await import('../src/lib/assign.js')
   const { calcTiming, calcVehicles, scenarioArrivals, scopeInput } = await import('../src/lib/shortageCalc.js')
   const { buildSeed } = await import('../src/mock/seed.js')
@@ -37,7 +37,7 @@ test('기준 시나리오 추천 배정에서 배정표 인원과 미배정 인�
   const sp = scopeInput({ persons: seed.persons, villages: seed.villages, scenario: sc, settings: seed.settings })
   const p = planDispatch({ persons: sp.persons, villages: sp.villages, vehicles: calcVehicles(seed.vehicles, sc), helpers: seed.helpers, t0: seed.today, arrivals: scenarioArrivals(sc, sp.villages, seed.today), ...calcTiming(sc, seed.settings) })
   const assigned = Object.keys(indexStops(p)).length
-  assert.equal(assigned + p.unassigned.length, 848)
+  assert.equal(assigned + p.unassigned.length, 851)
   assert.equal(p.unassigned.length, 267)
   assert.equal(p.baseline.metrics.unserved, 291)
 })

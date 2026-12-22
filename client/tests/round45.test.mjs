@@ -11,12 +11,12 @@ import { FOLLOW_UPS, followUpKindFor, lastFollowUp, needsFollowUp } from '../src
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8')
 
-test('R45 숫자 산식 그대로: 기준 291, 추천 267, 대상 848', () => {
+test('R45 숫자 산식 그대로: 기준 291, 추천 267, 대상 851', () => {
   const seed = buildSeed()
   const r = computeShortage({ ...seed, scenario: seed.scenarios[0], t0: seed.today })
   assert.equal(r.total, 291)
   assert.equal(optimizedUnserved(r), 267)
-  assert.equal(r.scopeTargets, 848)
+  assert.equal(r.scopeTargets, 851)
 })
 
 test('R45 탑승 메모: 시연 일부에만 값, 돌봄 정보가 없어도 메모는 보이고 이름은 없음', () => {

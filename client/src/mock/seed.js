@@ -12,6 +12,7 @@ import { HOUR, MIN } from '../lib/time.js'
 import { citywideScenario, hazardScenario, fireScenario } from '../lib/scenario.js'
 import { REGION } from '../regions/index.js'
 import { withShelterChecks } from '../lib/tripChecks.js'
+import { planningGrade } from '../lib/intake.js'
 
 const DAY = 24 * HOUR
 // 지역 설정(regions/). 기본은 동해시이고 실제 공개 자료 파일(donghaeData.js)을 그대로 가리킨다
@@ -162,7 +163,8 @@ export function buildSeed() {
     doc.results.forEach((res, i) => {
       const code = res.personCode
       persons.push({
-        code, villageCode: doc.villageCode, grade: res.grade, tags: res.tags,
+        // 읽지 못한 등급은 업로드 서류와 같은 규칙으로 휠체어 계산(lib/intake.js planningGrade)
+        code, villageCode: doc.villageCode, grade: planningGrade(res).grade, tags: res.tags,
         gradeSource: 'ai', review: 'pending', docId: doc.id, docPos: i + 1,
         updatedAt: doc.uploadedAt
       })
