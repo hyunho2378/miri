@@ -198,11 +198,13 @@ export function useDeckNav() {
       }
     };
     let lock = 0;
-    const onWheel = (e) => { if (e.target.closest?.('.layer-scroll')) return; e.preventDefault(); const now = Date.now(); if (now - lock < 250 || Math.abs(e.deltaY) < 12) return; lock = now; step(e.deltaY > 0 ? 1 : -1); };
+    // 휴대폰에서는 장을 작게 줄여 아래로 이어 보므로 한 장씩 넘기지 않는다
+    const small = () => window.innerWidth < 900;
+    const onWheel = (e) => { if (small() || e.target.closest?.('.layer-scroll')) return; e.preventDefault(); const now = Date.now(); if (now - lock < 250 || Math.abs(e.deltaY) < 12) return; lock = now; step(e.deltaY > 0 ? 1 : -1); };
     let ty = null;
     const onTs = (e) => { ty = e.touches[0].clientY; };
-    const onTe = (e) => { if (ty == null) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) step(d > 0 ? 1 : -1); ty = null; };
-    const onTm = (e) => { if (!e.target.closest?.('input') && !e.target.closest?.('.layer-scroll')) e.preventDefault(); };
+    const onTe = (e) => { if (ty == null || small()) return; const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 40) step(d > 0 ? 1 : -1); ty = null; };
+    const onTm = (e) => { if (!small() && !e.target.closest?.('input') && !e.target.closest?.('.layer-scroll')) e.preventDefault(); };
     window.addEventListener('keydown', onKey, true);
     // 시연 화면(같은 출처 iframe)에 초점이 들어가도 화살표가 먹도록 안쪽 창에도 같은 키를 건다
     const hook = (f) => { try { const w = f.contentWindow; if (w && !w.__deckHooked) { w.__deckHooked = true; w.addEventListener('keydown', onKey, true); } } catch (err) { /* 다른 출처 */ } };

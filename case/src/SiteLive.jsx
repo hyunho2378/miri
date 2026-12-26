@@ -72,8 +72,8 @@ export function SiteLive({ path, play, kind = 'desktop', crop, title = '미리 �
     const baseW = crop ? crop.w : kind === 'phone' ? 390 : 1440;
     const s = g.w / baseW;
     const fw = crop ? 1440 : baseW;
-    // 자른 화면은 사이트 창 높이를 자른 영역 아래 끝까지로 줄여, 아래쪽 내용은 사이트가 스스로 내려 보이게 한다
-    const fh = crop ? Math.round(crop.y + g.h / s) : Math.round(g.h / s);
+    // 자른 화면도 사이트 창 높이를 900 아래로 줄이지 않는다. 더 낮추면 안쪽 칸이 잘려 아래가 하얗게 빈다
+    const fh = crop ? Math.max(900, Math.round(crop.y + g.h / s)) : Math.round(g.h / s);
     frame = { width: fw, height: fh, transform: crop ? `scale(${s}) translate(${-crop.x}px, ${-crop.y}px)` : `scale(${s})` };
   }
   return (

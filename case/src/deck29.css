@@ -616,3 +616,21 @@ img:has(+ .slv) { opacity: 0 !important; }
 .g-wif ol { width: 100%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; gap: 40px 32px; }
 .g-wif li { min-height: 300px; padding: 40px 40px; }
 .g-wif .q .kc { display: block; white-space: nowrap; }
+
+/* 2026. 12. 25. 세로로 긴 화면에서는 장 높이를 1200까지만 늘려 좌우가 잘리지 않게 하고, 휴대폰에서는 장을 줄여 아래로 잇는다 */
+@media (max-width: 899px) { html.deck .portfolio > section.b-sec, .b-sec { height: 56.25vw; } }
+/* 화면 묶음 폭이 좌우 여백(96)을 넘지 않게 높이를 함께 제한한다. AI 판독 결과 칸은 결과 카드 끝까지 보인다 */
+.g-scr figure.pc:not(.ai) .im img { height: min(100cqh - 80px, (100cqw - 48px) / 2.1); }
+#scr-intake .g-scr figure.pc:not(.ai) .im img { height: min(100cqh - 80px, (100cqw - 568px) / 1.6); }
+#scr-intake .g-scr figure.pc.ai .im img { aspect-ratio: 1.12; object-fit: cover; }
+@media (max-width: 899px) { .dk-nav { display: none !important; } }
+#scr-intake .g-scr figure.pc:not(.ai) .im { flex: 1; }
+/* 옆으로 넓은 화면에서 시연 묶음이 장 아래로 넘치지 않게 높이로 폭을 묶는다 */
+.g-demo { container-type: size; }
+.g-demo .dm-mock { width: 100%; max-width: calc((100cqh - 40px) * 1.55 + 150px); }
+/* 현장 소식 화면은 판독 결과 줄까지만 보이게 자른다. 더 내리면 다음 글자가 반만 걸린다 */
+#v-ai-notes .shot { align-self: center; }
+#v-ai-notes .g-notes { container-type: size; flex: 1; min-height: 0; }
+#v-ai-notes .shot img { width: min(100%, calc((100cqh - 56px) * 1.475)); height: auto; flex: none; aspect-ratio: 1.475; }
+/* 휴대폰은 화살표로 단계를 넘기지 않으므로 3단계를 모두 펼친다 */
+@media (max-width: 899px) { #v-problem .f-real .s2, #v-problem .f-real .s3 { opacity: 1; transform: none; } }

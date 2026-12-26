@@ -17,7 +17,7 @@ export const TEAM23 = { no: '5', name: '오아시스', people: ['주현호', '�
 function useFit() {
   const [f, setF] = useState({ k: 1, w: 1920, h: 1080 });
   useEffect(() => {
-    const run = () => { const W = window.innerWidth; const H = window.innerHeight; const k = Math.min(W / 1920, H / 1080); setF({ k, w: W / k, h: H / k }); };
+    const run = () => { const W = window.innerWidth; const H = window.innerHeight; const k = W < 900 ? W / 1920 : Math.min(W / 1920, H / 1080); setF({ k, w: W < 900 ? 1920 : Math.min(2400, W / k), h: W < 900 ? 1080 : Math.min(1200, H / k) }); };
     run(); window.addEventListener('resize', run); return () => window.removeEventListener('resize', run);
   }, []);
   return f;
